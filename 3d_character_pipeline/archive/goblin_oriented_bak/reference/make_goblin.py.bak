@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""Procedural low-poly goblin -> goblin.glb (+ goblin.obj, preview.png).
+
+Units: metres, Y-up, facing +Z (glTF convention).  Each body part is a glTF node
+pivoted at its joint, so the hierarchy can be animated directly or used as a
+reference when building a skinned rig.  Only numpy is required.
+"""
+import json, struct, zlib, math, sys
+import numpy as np
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "."
+
+# ------------------------------------------------------------------ materials
+MATS = {
+    "skin":      ((0.38, 0.56, 0.20, 1), 0.85, 0.0),
+    "skin_dark": ((0.28, 0.42, 0.15, 1), 0.85, 0.0),
+    "cloth":     ((0.42, 0.27, 0.14, 1), 0.95, 0.0),
+    "leather":   ((0.22, 0.14, 0.08, 1), 0.9, 0.0),
+    "metal":     ((0.62, 0.64, 0.68, 1), 0.35, 0.9),
+    "bone":      ((0.90, 0.86, 0.72, 1), 0.7, 0.0),
+    "eye":       ((0.95, 0.80, 0.10, 1), 0.3, 0.0),
+    "pupil":     ((0.02, 0.02, 0.02, 1), 0.3, 0.0),
+    "mouth":     ((0.35, 0.08, 0.08, 1), 0.8, 0.0),
+}
+
+# ------------------------------------------------------------------ geometry
+class Mesh:
+    def __init__(self, v, f, uv=None):
+        self.v = np.asarray(v, float); self.f = np.asarray(f, int)
+        self.uv = np.zeros((len(self.v), 2)) if uv is None else np.asarray(uv, float)
+
+def grid_faces(nu, nv):
+    f = []
+    for j in range(nv):
+        for i in range(nu):
+            a = j * (nu + 1) + i; b = a + 1; c = a + nu + 1; d = c + 1
+            f += [[a, c, b], [b, c, d]]
+    return f
+
+def ellipsoid(rx, ry, rz, nu=12, nv=8):
+    vs, uvs = [], []
+    for j in range(nv + 1):
+        th = math.pi * j / nv
+        for i in range(nu + 1):
+            ph = 2 * math.pi * i / nu
+            vs.append([rx * math.sin(th) * math.sin(ph), ry * math.cos(th), rz * math.sin(th) * math.cos(ph)])
+            uvs.append([i / nu, 1 - j / nv])
+    return Mesh(vs, grid_faces(nu, nv), uvs)
+
+def frustum(r0, r1, h, nu=10, cap0=True, cap1=True, sx=1.0, sz=1.0):
+    """Tapered cylinder along +Y, base at y=0 (radius r0) to top y=h (radius r1)."""
+    vs, uvs = [], []
+    for j in range(2):
+        r = r0 if j == 0 else r1
+        for i in range(nu + 1):
+            a = 2 * math.pi * i / nu
+            vs.append([r * sx * math.sin(a), j * h, r * sz * math.cos(a)]); uvs.append([i / nu, j])
+    f = grid_faces(nu, 1)
+    f = [[t[0], t[2], t[1]] for t in f]  # outward winding
+    m = Mesh(vs, f, uvs)
+    for cap, y, r in ((cap0, 0, r0), (cap1, h, r1)):
+        if not cap or r == 0: continue
+        c = len(m.v)
+        m.v = np.vstack([m.v, [[0, y, 0]] + [[r * sx * math.sin(2 * math.pi * i / nu), y, r * sz * math.cos(2 * math.pi * i / nu)] for i in range(nu)]])
+        m.uv = np.vstack([m.uv, [[.5, .5]] + [[.5 + .5 * math.sin(2 * math.pi * i / nu), .5 + .5 * math.cos(2 * math.pi * i / nu)] for i in range(nu)]])
+        for i in range(nu):
+            a, b = c + 1 + i, c + 1 + (i + 1) % nu
+            m.f = np.vstack([m.f, [c, b, a] if y == 0 else [c, a, b]])
+    return m
+
+def cone(r, h, nu=8, sx=1.0, sz=1.0):
+    return frustum(r, 0.0, h, nu, cap0=True, cap1=False, sx=sx, sz=sz)
+
+def box(sx, sy, sz):
+    x, y, z = sx / 2, sy / 2, sz / 2
+    P = np.array([[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]])
+    quads = [(4,5,6,7),(1,0,3,2),(5,1,2,6),(0,4,7,3),(7,6,2,3),(0,1,5,4)]
+    v, f, uv = [], [], []
+    for q in quads:
+        b = len(v); v += [P[i] for i in q]; uv += [[0,0],[1,0],[1,1],[0,1]]
+        f += [[b, b+1, b+2], [b, b+2, b+3]]
+    return Mesh(v, f, uv)
+
+def rot(rx=0, ry=0, rz=0):
+    """Euler XYZ (degrees) -> 3x3 matrix, applied Z then Y then X."""
+    a, b, c = map(math.radians, (rx, ry, rz))
+    X = np.array([[1,0,0],[0,math.cos(a),-math.sin(a)],[0,math.sin(a),math.cos(a)]])
+    Y = np.array([[math.cos(b),0,math.sin(b)],[0,1,0],[-math.sin(b),0,math.cos(b)]])
+    Z = np.array([[math.cos(c),-math.sin(c),0],[math.sin(c),math.cos(c),0],[0,0,1]])
+    return X @ Y @ Z
+
+def T(m, pos=(0,0,0), r=(0,0,0), s=(1,1,1)):
+    R = rot(*r)
+    return Mesh((m.v * np.array(s)) @ R.T + np.array(pos), m.f.copy(), m.uv)
+
+def smooth_normals(m):
+    tri = m.v[m.f]
+    fn = np.cross(tri[:,1]-tri[:,0], tri[:,2]-tri[:,0])
+    acc = {}
+    key = lambda p: tuple(np.round(p, 5))
+    for n, f in zip(fn, m.f):
+        for i in f: acc[key(m.v[i])] = acc.get(key(m.v[i]), 0) + n
+    N = np.array([acc[key(p)] for p in m.v])
+    L = np.linalg.norm(N, axis=1, keepdims=True); L[L == 0] = 1
+    return N / L
+
+def flat_normals(m):
+    tri = m.v[m.f]
+    fn = np.cross(tri[:,1]-tri[:,0], tri[:,2]-tri[:,0])
+    N = np.zeros_like(m.v)
+    for n, f in zip(fn, m.f): N[f] += n
+    L = np.linalg.norm(N, axis=1, keepdims=True); L[L == 0] = 1
+    return N / L
+
+# ------------------------------------------------------------------ the goblin
+class Node:
+    def __init__(self, name, pos=(0,0,0), rot_deg=(0,0,0)):
+        self.name, self.pos, self.rot = name, np.array(pos, float), rot_deg
+        self.parts, self.kids = [], []   # parts: (Mesh, material, flat?)
+    def add(self, mesh, mat, flat=False): self.parts.append((mesh, mat, flat)); return self
+    def child(self, n): self.kids.append(n); return n
+
+# Body volumes (joint, centre, radii in that joint's local frame): the SINGLE source of truth,
+# used by build() to make the torso meshes and by pose_check.py for penetration tests.
+BODY_VOLUMES = [("Hips", (0, 0, 0), (0.17, 0.11, 0.13)),
+                ("Spine", (0, 0.15, 0.03), (0.19, 0.21, 0.17)),
+                ("Spine", (0, 0.04, 0.07), (0.20, 0.10, 0.13))]
+
+def build():
+    root = Node("Goblin_Root")
+    hips = root.child(Node("Hips", (0, 0.50, 0), (8, 0, 3)))   # y is re-solved by settle()
+    hips.add(T(ellipsoid(*BODY_VOLUMES[0][2]), BODY_VOLUMES[0][1]), "cloth")
+    # loincloth + belt
+    hips.add(T(frustum(0.175, 0.19, 0.04, 12), (0, 0.05, 0), s=(1, 1, 0.85)), "leather")
+    hips.add(T(box(0.07, 0.07, 0.01), (0, 0.07, 0.15)), "metal", True)
+    hips.add(T(box(0.19, 0.25, 0.02), (0, -0.115, 0.185), (-40, 0, 0)), "cloth", True)    # front flap
+    hips.add(T(box(0.17, 0.22, 0.02), (0, -0.10, -0.115), (-10, 0, 0)), "cloth", True)     # back flap
+
+    spine = hips.child(Node("Spine", (0, 0.08, 0), (18, 0, -4)))         # hunched, counter-tilted vs pelvis
+    spine.add(T(ellipsoid(*BODY_VOLUMES[1][2]), BODY_VOLUMES[1][1]), "skin")   # pot belly / chest
+    spine.add(T(ellipsoid(*BODY_VOLUMES[2][2]), BODY_VOLUMES[2][1]), "skin")
+    # ragged vest
+    spine.add(T(frustum(0.2, 0.17, 0.2, 12, cap0=False, cap1=False), (0, 0.06, 0.03), s=(1, 1, 0.85)), "leather")
+    # shoulder spikes / ridge on back
+    for i, (y, h) in enumerate([(0.30, 0.07), (0.20, 0.06), (0.10, 0.05)]):
+        spine.add(T(cone(0.025, h, 6), (0, y, -0.15), (-100 - 8 * i, 0, 0)), "skin_dark")
+
+    neck = spine.child(Node("Neck", (0, 0.34, 0.03), (-14, 0, 0)))
+    neck.add(T(frustum(0.06, 0.05, 0.07, 8), (0, 0, 0)), "skin")
+    head = neck.child(Node("Head", (0, 0.07, 0.03), (2, 0, 0)))
+    head.add(T(ellipsoid(0.15, 0.13, 0.15, 14, 10), (0, 0.10, 0)), "skin")                # cranium
+    head.add(T(ellipsoid(0.11, 0.07, 0.11, 12, 8), (0, 0.02, 0.05)), "skin")              # jaw / cheeks
+    head.add(T(ellipsoid(0.04, 0.035, 0.05, 8, 6), (0, 0.065, 0.16)), "skin")             # nose bulb
+    head.add(T(cone(0.035, 0.09, 8), (0, 0.075, 0.14), (90, 0, 0)), "skin")               # hooked nose
+    # brow ridge
+    head.add(T(box(0.26, 0.03, 0.05), (0, 0.155, 0.115), (-10, 0, 0)), "skin_dark", True)
+    # mouth + tusks
+    head.add(T(box(0.12, 0.018, 0.04), (0, -0.015, 0.145), (-4, 0, 0)), "mouth", True)
+    for s in (-1, 1):
+        head.add(T(cone(0.014, 0.065, 6), (s * 0.04, -0.012, 0.15), (-12, 0, s * -8)), "bone")
+    # eyes
+    for s in (-1, 1):
+        head.add(T(ellipsoid(0.035, 0.03, 0.03, 8, 6), (s * 0.065, 0.12, 0.125)), "eye")
+        head.add(T(ellipsoid(0.012, 0.018, 0.012, 6, 4), (s * 0.068, 0.12, 0.152)), "pupil")
+    # big pointy ears (swept out and slightly back)
+    for s in (-1, 1):
+        ear = Node("Ear_" + ("L" if s > 0 else "R"), (s * 0.14, 0.12, -0.01), (0, 0, 0))
+        ear.add(T(cone(0.06, 0.26, 8, sz=0.35), (0, 0, 0), (0, 0, -s * 78)), "skin")
+        ear.add(T(cone(0.04, 0.2, 8, sz=0.15), (s * 0.01, 0, 0.012), (0, 0, -s * 78)), "skin_dark")
+        head.child(ear)
+    # wispy tuft of hair
+    head.add(T(cone(0.03, 0.09, 6), (0, 0.22, -0.02), (-20, 0, 0)), "leather")
+
+    # arms
+    for s, side in ((1, "L"), (-1, "R")):
+        sh = spine.child(Node(f"Shoulder_{side}", (s * 0.22, 0.28, 0.0), (-40 if side == "R" else -30, 0, s * (13 if side == "R" else 17))))
+        sh.add(T(ellipsoid(0.065, 0.065, 0.065), (0, 0, 0)), "skin")
+        sh.add(T(frustum(0.032, 0.046, 0.22, 8), (0, -0.22, 0)), "skin")
+        el = sh.child(Node(f"Elbow_{side}", (0, -0.22, 0), (-80 if side == "R" else -56, 0, 0)))
+        el.add(T(ellipsoid(0.04, 0.04, 0.04, 8, 6)), "skin")
+        el.add(T(frustum(0.026, 0.036, 0.2, 8), (0, -0.2, 0)), "skin")
+        wr = el.child(Node(f"Hand_{side}", (0, -0.2, 0), (0, 0, 0)))
+        wr.add(T(ellipsoid(0.04, 0.05, 0.025, 8, 6), (0, -0.03, 0)), "skin")
+        for k, dx in enumerate((-0.022, 0, 0.022)):                                       # claws
+            wr.add(T(cone(0.01, 0.05, 5), (dx, -0.075, 0.005), (180, 0, 0)), "bone")
+        wr.add(T(cone(0.011, 0.045, 5), (s * -0.04, -0.045, 0.012), (160, 0, s * 35)), "bone")  # thumb claw
+        if side == "R":                                                                    # dagger
+            wr.add(T(frustum(0.014, 0.014, 0.1, 6), (0, -0.09, 0.0)), "leather")
+            wr.add(T(box(0.11, 0.015, 0.03), (0, -0.095, 0.0)), "metal", True)
+            wr.add(T(box(0.035, 0.26, 0.01), (0, -0.095, 0.0)), "metal", True)
+            wr.parts[-1] = (T(box(0.035, 0.26, 0.01), (0, -0.25, 0.0)), "metal", True)
+            wr.add(T(cone(0.0175, 0.07, 4, sz=0.3), (0, -0.38, 0.0), (180, 45, 0)), "metal")
+            wr.rot = (-18, 0, 0)
+
+    # legs
+    for s, side in ((1, "L"), (-1, "R")):
+        th = hips.child(Node(f"Thigh_{side}", (s * 0.11, -0.06, 0.0), (-33 if side == "L" else -46, 0, s * 8)))
+        th.add(T(frustum(0.044, 0.066, 0.24, 8), (0, -0.24, 0)), "skin")
+        th.add(T(ellipsoid(0.065, 0.07, 0.07, 8, 6), (0, 0, 0)), "skin")
+        kn = th.child(Node(f"Knee_{side}", (0, -0.24, 0.0), (56 if side == "L" else 76, 0, 0)))
+        kn.add(T(ellipsoid(0.048, 0.048, 0.048, 8, 6)), "skin")
+        kn.add(T(frustum(0.033, 0.046, 0.2, 8), (0, -0.2, 0)), "skin")
+        # wrapped boot cuff
+        kn.add(T(frustum(0.05, 0.05, 0.07, 8, cap0=False, cap1=False), (0, -0.19, 0)), "leather")
+        ft = kn.child(Node(f"Foot_{side}", (0, -0.2, 0.0), (0, 0, 0)))   # orientation solved by settle()
+        ft.add(T(ellipsoid(0.055, 0.04, 0.11, 8, 6), (0, -0.015, 0.045)), "skin")
+        for dx in (-0.028, 0, 0.028):
+            ft.add(T(ellipsoid(0.017, 0.016, 0.03, 6, 4), (dx, -0.03, 0.135)), "skin")
+            ft.add(T(cone(0.008, 0.03, 4), (dx, -0.03, 0.165), (90, 0, 0)), "bone")
+    settle(root)
+    return root
+
+
+def euler_from_matrix(R):
+    """Inverse of rot(): R = Rx(a) Ry(b) Rz(c), degrees."""
+    b = math.asin(max(-1, min(1, R[0, 2])))
+    a = math.atan2(-R[1, 2], R[2, 2]); c = math.atan2(-R[0, 1], R[0, 0])
+    return tuple(math.degrees(x) for x in (a, b, c))
+
+def _walk(root):
+    out = {}
+    def rec(n, P):
+        W = P @ trs(n); out[n.name] = (n, W)
+        for k in n.kids: rec(k, W)
+    rec(root, np.eye(4)); return out
+
+def settle(root, toe_out=12):
+    """Make the bind pose physically sensible: both feet at the same height, soles flat
+    (only yawed outward), and the whole goblin resting exactly on y=0."""
+    by = {k: v[0] for k, v in _walk(root).items()}
+    # 1. right knee: secant-solve so both foot joints sit at the same height
+    kn = by["Knee_R"]
+    def err():
+        w = _walk(root); return w["Foot_R"][1][1, 3] - w["Foot_L"][1][1, 3]
+    k0, k1 = kn.rot[0], kn.rot[0] + 5
+    kn.rot = (k0, 0, 0); e0 = err(); kn.rot = (k1, 0, 0); e1 = err()
+    for _ in range(12):
+        if abs(e1) < 1e-6 or e1 == e0: break
+        k2 = k1 - e1 * (k1 - k0) / (e1 - e0); k0, e0 = k1, e1; k1 = k2
+        kn.rot = (k1, 0, 0); e1 = err()
+    # 2. soles flat: foot world rotation = pure yaw (toes turned out)
+    w = _walk(root)
+    for s, side in ((1, "L"), (-1, "R")):
+        Rp = w["Knee_" + side][1][:3, :3]
+        by["Foot_" + side].rot = euler_from_matrix(Rp.T @ rot(0, s * toe_out, 0))
+    # 3. ground: lowest vertex of any part -> y = 0
+    lo = min((m.v @ W[:3, :3].T + W[:3, 3])[:, 1].min() for n, W in _walk(root).values() for m, *_ in n.parts)
+    by["Hips"].pos = by["Hips"].pos - np.array([0, lo, 0])
+
+# ------------------------------------------------------------------ flatten for OBJ/preview
+def trs(node):
+    R = rot(*node.rot); M = np.eye(4); M[:3, :3] = R; M[:3, 3] = node.pos
+    return M
+
+def world_meshes(node, parent=np.eye(4), out=None):
+    out = [] if out is None else out
+    W = parent @ trs(node)
+    for m, mat, flat in node.parts:
+        v = m.v @ W[:3, :3].T + W[:3, 3]
+        mm = Mesh(v, m.f, m.uv)
+        out.append((mm, mat, flat, flat_normals(mm) if flat else smooth_normals(mm)))
+    for k in node.kids: world_meshes(k, W, out)
+    return out
+
+# ------------------------------------------------------------------ GLB writer
+def quat_from_euler(r):
+    R = rot(*r)
+    t = np.trace(R)
+    if t > 0:
+        s = math.sqrt(t + 1) * 2; q = [(R[2,1]-R[1,2])/s, (R[0,2]-R[2,0])/s, (R[1,0]-R[0,1])/s, 0.25*s]
+    elif R[0,0] > R[1,1] and R[0,0] > R[2,2]:
+        s = math.sqrt(1 + R[0,0] - R[1,1] - R[2,2]) * 2; q = [0.25*s, (R[0,1]+R[1,0])/s, (R[0,2]+R[2,0])/s, (R[2,1]-R[1,2])/s]
+    elif R[1,1] > R[2,2]:
+        s = math.sqrt(1 + R[1,1] - R[0,0] - R[2,2]) * 2; q = [(R[0,1]+R[1,0])/s, 0.25*s, (R[1,2]+R[2,1])/s, (R[0,2]-R[2,0])/s]
+    else:
+        s = math.sqrt(1 + R[2,2] - R[0,0] - R[1,1]) * 2; q = [(R[0,2]+R[2,0])/s, (R[1,2]+R[2,1])/s, 0.25*s, (R[1,0]-R[0,1])/s]
+    q = np.array(q); return (q / np.linalg.norm(q)).tolist()
+
+def write_glb(root, path):
+    names = list(MATS)
+    materials = [{"name": n, "pbrMetallicRoughness": {"baseColorFactor": list(MATS[n][0]), "roughnessFactor": MATS[n][1], "metallicFactor": MATS[n][2]}, "doubleSided": False} for n in names]
+    blob = bytearray(); views, accs, nodes, meshes = [], [], [], []
+
+    def add_view(arr, target=None):
+        while len(blob) % 4: blob.append(0)
+        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": arr.nbytes, **({"target": target} if target else {})})
+        blob.extend(arr.tobytes()); return len(views) - 1
+
+    def add_acc(arr, ctype, atype, target=None, minmax=False):
+        bv = add_view(arr, target)
+        a = {"bufferView": bv, "componentType": ctype, "count": len(arr), "type": atype}
+        if minmax: a["min"] = arr.min(0).tolist(); a["max"] = arr.max(0).tolist()
+        accs.append(a); return len(accs) - 1
+
+    def walk(node):
+        idx = len(nodes); nodes.append(None)
+        d = {"name": node.name}
+        if np.any(node.pos): d["translation"] = node.pos.tolist()
+        if any(node.rot): d["rotation"] = quat_from_euler(node.rot)
+        if node.parts:
+            prims = []
+            for mat in names:
+                parts = [(m, fl) for m, mt, fl in node.parts if mt == mat]
+                if not parts: continue
+                V, N, UV, F = [], [], [], []
+                for m, fl in parts:
+                    n = flat_normals(m) if fl else smooth_normals(m)
+                    F.append(m.f + sum(len(x) for x in V)); V.append(m.v); N.append(n); UV.append(m.uv)
+                V = np.vstack(V).astype("<f4"); N = np.vstack(N).astype("<f4"); UV = np.vstack(UV).astype("<f4"); F = np.vstack(F).astype("<u4").reshape(-1)
+                prims.append({"attributes": {"POSITION": add_acc(V, 5126, "VEC3", 34962, True),
+                                             "NORMAL": add_acc(N, 5126, "VEC3", 34962),
+                                             "TEXCOORD_0": add_acc(UV, 5126, "VEC2", 34962)},
+                              "indices": add_acc(F, 5125, "SCALAR", 34963), "material": names.index(mat), "mode": 4})
+            meshes.append({"name": node.name + "_mesh", "primitives": prims}); d["mesh"] = len(meshes) - 1
+        kids = [walk(k) for k in node.kids]
+        if kids: d["children"] = kids
+        nodes[idx] = d; return idx
+
+    r = walk(root)
+    gltf = {"asset": {"version": "2.0", "generator": "procedural-goblin"}, "scene": 0, "scenes": [{"name": "Goblin", "nodes": [r]}],
+            "nodes": nodes, "meshes": meshes, "materials": materials, "accessors": accs, "bufferViews": views,
+            "buffers": [{"byteLength": len(blob)}]}
+    js = json.dumps(gltf, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    while len(blob) % 4: blob.append(0)
+    total = 12 + 8 + len(js) + 8 + len(blob)
+    with open(path, "wb") as f:
+        f.write(struct.pack("<III", 0x46546C67, 2, total))
+        f.write(struct.pack("<II", len(js), 0x4E4F534A)); f.write(js)
+        f.write(struct.pack("<II", len(blob), 0x004E4942)); f.write(bytes(blob))
+
+def write_obj(wm, path):
+    with open(path, "w") as f, open(path.replace(".obj", ".mtl"), "w") as g:
+        f.write("mtllib goblin.mtl\n")
+        for n, (c, *_ ) in MATS.items(): g.write(f"newmtl {n}\nKd {c[0]} {c[1]} {c[2]}\nKa 0 0 0\nKs 0.1 0.1 0.1\n\n")
+        off = 1; k = 0
+        for m, mat, fl, N in wm:
+            f.write(f"o part{k}\nusemtl {mat}\n"); k += 1
+            for v in m.v: f.write("v %.5f %.5f %.5f\n" % tuple(v))
+            for u in m.uv: f.write("vt %.5f %.5f\n" % tuple(u))
+            for n in N: f.write("vn %.4f %.4f %.4f\n" % tuple(n))
+            for t in m.f + off: f.write("f %d/%d/%d %d/%d/%d %d/%d/%d\n" % (t[0],t[0],t[0],t[1],t[1],t[1],t[2],t[2],t[2]))
+            off += len(m.v)
+
+# ------------------------------------------------------------------ preview renderer
+def render(wm, path, views=((20, 20), (20, 110), (20, 200)), size=520):
+    W = size * len(views); H = size
+    img = np.full((H, W, 3), (38, 42, 52), np.uint8)
+    allv = np.vstack([m.v for m, *_ in wm]); ctr = (allv.max(0) + allv.min(0)) / 2; scale = size * 0.46 / ((allv.max(0) - allv.min(0))[1] / 2)
+    for vi, (el, az) in enumerate(views):
+        ca, sa, ce, se = math.cos(math.radians(az)), math.sin(math.radians(az)), math.cos(math.radians(el)), math.sin(math.radians(el))
+        Ry = np.array([[ca, 0, sa], [0, 1, 0], [-sa, 0, ca]]); Rx = np.array([[1, 0, 0], [0, ce, -se], [0, se, ce]])
+        zb = np.full((H, size), -1e9); ox = vi * size
+        light = np.array([0.4, 0.7, 0.6]); light /= np.linalg.norm(light)
+        for m, mat, fl, N in wm:
+            P = ((m.v - ctr) @ Ry.T) @ Rx.T; Nn = (N @ Ry.T) @ Rx.T
+            sx = P[:, 0] * scale + size / 2; sy = H / 2 - P[:, 1] * scale; sz = P[:, 2]
+            base = np.array(MATS[mat][0][:3]);
+            for t in m.f:
+                a, b, c = t
+                x0, x1, x2 = sx[a], sx[b], sx[c]; y0, y1, y2 = sy[a], sy[b], sy[c]
+                area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+                if area >= 0: continue          # back-face cull (screen-space CW)
+                xmin = max(int(min(x0, x1, x2)), 0); xmax = min(int(max(x0, x1, x2)) + 1, size - 1)
+                ymin = max(int(min(y0, y1, y2)), 0); ymax = min(int(max(y0, y1, y2)) + 1, H - 1)
+                if xmin > xmax or ymin > ymax: continue
+                X, Y = np.meshgrid(np.arange(xmin, xmax + 1) + .5, np.arange(ymin, ymax + 1) + .5)
+                w0 = ((x1 - X) * (y2 - Y) - (x2 - X) * (y1 - Y)) / area
+                w1 = ((x2 - X) * (y0 - Y) - (x0 - X) * (y2 - Y)) / area
+                w2 = 1 - w0 - w1
+                inside = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+                if not inside.any(): continue
+                z = w0 * sz[a] + w1 * sz[b] + w2 * sz[c]
+                sub = zb[ymin:ymax + 1, xmin:xmax + 1]; ok = inside & (z > sub)
+                if not ok.any(): continue
+                n = w0[..., None] * Nn[a] + w1[..., None] * Nn[b] + w2[..., None] * Nn[c]
+                n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9
+                lam = np.clip(n @ light, 0, 1) * 0.75 + 0.30 + 0.12 * np.clip(n[..., 1], 0, 1)
+                col = np.clip(base * lam[..., None], 0, 1) * 255
+                sub[ok] = z[ok]; region = img[ymin:ymax + 1, ox + xmin:ox + xmax + 1]; region[ok] = col[ok].astype(np.uint8)
+    # PNG
+    raw = b"".join(b"\x00" + img[y].tobytes() for y in range(H))
+    def chunk(t, d): c = struct.pack(">I", len(d)) + t + d; return c + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+if __name__ == "__main__":
+    root = build()
+    write_glb(root, f"{OUT}/goblin.glb")
+    wm = world_meshes(root)
+    write_obj(wm, f"{OUT}/goblin.obj")
+    tris = sum(len(m.f) for m, *_ in wm); verts = sum(len(m.v) for m, *_ in wm)
+    print(f"parts={len(wm)} tris={tris} verts={verts}")
+    allv = np.vstack([m.v for m, *_ in wm]); print("bounds min", allv.min(0).round(3), "max", allv.max(0).round(3))
+    render(wm, f"{OUT}/preview.png")

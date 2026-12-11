@@ -1,0 +1,135 @@
+"""Pose diagnostics: arm/leg-vs-torso penetration + joint angles/foot contact, over bind pose and the animation."""
+import sys, math, numpy as np
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import importlib, make_goblin as G, rig_goblin as R
+
+# body volumes come from build()'s single source of truth
+VOLS = G.BODY_VOLUMES
+LIMBS = ("Elbow_", "Hand_", "Thigh_", "Knee_", "Shoulder_")   # shoulder: only the upper-arm tube (not the ball)
+
+def analyse(joints, W, label):
+    idx = {n.name: i for i, (n, _) in enumerate(joints)}
+    worst = {}
+    for jn, c, r in VOLS:
+        Wj = W[idx[jn]]; inv = np.linalg.inv(Wj)
+        for ji, (n, _) in enumerate(joints):
+            if not n.name.startswith(LIMBS): continue
+            for k, (m, mat, fl) in enumerate(n.parts):
+                if n.name.startswith("Shoulder_") and k == 0: continue          # the shoulder ball overlaps by design
+                if n.name.startswith("Thigh_") and jn == "Hips": continue         # thigh root sits inside the pelvis by design
+                v = m.v @ W[ji][:3, :3].T + W[ji][:3, 3]
+                loc = (v @ inv[:3, :3].T + inv[:3, 3] - np.array(c)) / np.array(r)
+                q = np.sqrt((loc ** 2).sum(1)); inside = q < 1
+                if inside.any():
+                    depth = ((1 - q[inside]).max()) * float(np.mean(r)) * 100       # ~cm
+                    key = n.name
+                    worst[key] = max(worst.get(key, 0), depth)
+                    worst[key + "_verts"] = worst.get(key + "_verts", 0) + int(inside.sum())
+    pen = {k: round(v, 1) for k, v in worst.items() if not k.endswith("_verts")}
+    print(f"[{label}] torso penetration (approx cm, deepest vertex):", pen if pen else "none")
+
+def report_angles(root):
+    for n, _ in R.flatten(root):
+        if n.name in ("Hips", "Spine", "Neck", "Head", "Thigh_L", "Knee_L", "Foot_L", "Thigh_R", "Knee_R", "Foot_R", "Shoulder_L", "Elbow_L", "Shoulder_R", "Elbow_R"):
+            print(f"   {n.name:11s} rot(deg) x={n.rot[0]:6.1f} y={n.rot[1]:6.1f} z={n.rot[2]:6.1f}")
+
+
+def _hull(pts):
+    P = sorted(map(tuple, pts)); cr = lambda o, a, b: (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    lo, up = [], []
+    for p in P:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    for p in reversed(P):
+        while len(up) >= 2 and cr(up[-2], up[-1], p) <= 0: up.pop()
+        up.append(p)
+    return np.array(lo[:-1] + up[:-1]), cr
+
+def balance(joints, W, contact_joints=("Foot_L", "Foot_R"), skip_mats=("metal",)):
+    """Check J (CRUDE): COM = mean of part centroids weighted by |signed mesh volume| (open meshes
+    give rough volumes); support polygon = convex hull of contact-joint vertices within 2 cm of
+    the ground. Returns (com, margin_m); margin > 0 means the COM projects inside the polygon."""
+    idx = {n.name: i for i, (n, _) in enumerate(joints)}; M = 0.0; C = np.zeros(3)
+    for ji, (n, _) in enumerate(joints):
+        for m, mat, fl in n.parts:
+            if mat in skip_mats: continue
+            t = (m.v @ W[ji][:3, :3].T + W[ji][:3, 3])[m.f]
+            vol = abs(np.einsum('ij,ij->i', t[:, 0], np.cross(t[:, 1], t[:, 2])).sum() / 6); M += vol; C += vol * t.mean((0, 1))
+    com = C / M; pts = []
+    for nm in contact_joints:
+        ji = idx[nm]
+        for m, *_ in joints[ji][0].parts:
+            v = m.v @ W[ji][:3, :3].T + W[ji][:3, 3]; pts.append(v[v[:, 1] < 0.02][:, [0, 2]])
+    hull, cr = _hull(np.vstack(pts))
+    marg = min(cr(hull[i], hull[(i + 1) % len(hull)], com[[0, 2]]) / np.linalg.norm(hull[(i + 1) % len(hull)] - hull[i]) for i in range(len(hull)))
+    return com, marg
+
+def rest_checks(joints, W):
+    """Checks B, D, F, H, J on the rest pose. Joint names are <Chain>_L/_R (replace for other characters).
+    In the renderer's front view the character's LEFT (+X) appears on the image's right."""
+    idx = {n.name: i for i, (n, _) in enumerate(joints)}; pos = lambda nm: W[idx[nm]][:3, 3]
+    for s in "LR":
+        for label, chain in (("leg", ("Thigh_", "Knee_", "Foot_")), ("arm", ("Shoulder_", "Elbow_", "Hand_"))):
+            a, b, c = (pos(k + s) for k in chain)
+            print(f"   D reach {label} {s}: {np.linalg.norm(a-c) / (np.linalg.norm(a-b) + np.linalg.norm(b-c)):.3f}")
+        for nm in ("Shoulder_", "Thigh_"):
+            d = W[idx[nm + s]][:3, :3] @ np.array([0, -1, 0]); out = d[0] * (1 if s == "L" else -1)
+            print(f"   B {nm}{s} axis world dir {d.round(2)}  outward component {out:+.2f}  (negative = points toward the body)")
+        n = W[idx["Foot_" + s]][:3, :3] @ np.array([0, 1, 0])
+        print(f"   F sole tilt {s}: {math.degrees(math.acos(max(-1, min(1, n[1])))):.1f} deg")
+    for nm in ("Shoulder", "Elbow", "Hand", "Thigh", "Knee", "Foot"):
+        l = joints[idx[nm + "_L"]][0].rot; r = joints[idx[nm + "_R"]][0].rot
+        mirror = all(abs(l[i] - m * r[i]) < 1e-6 for i, m in enumerate((1, -1, -1)))
+        print(f"   H {nm:9s} L {tuple(round(x, 1) for x in l)}  R {tuple(round(x, 1) for x in r)}  {'MIRROR-IDENTICAL' if mirror else 'differs'}")
+    com, marg = balance(joints, W)
+    print(f"   J balance (crude): COM (x,z) = ({com[0]:.3f}, {com[2]:.3f}); margin inside support polygon {marg*100:+.1f} cm")
+
+if __name__ == "__main__":
+    root = G.build(); joints = R.flatten(root); base = [(n.rot, n.pos.copy()) for n, _ in joints]
+    W = R.world_mats(joints); idx = {n.name: i for i, (n, _) in enumerate(joints)}
+    print("== bind pose =="); report_angles(root)
+    analyse(joints, W, "bind")
+    for s in "LR":
+        p = W[idx["Foot_" + s]][:3, 3]; print(f"   Foot_{s} joint world pos {p.round(3)}")
+    # lowest vertex of each foot, overall height
+    allv = np.vstack([m.v @ W[ji][:3, :3].T + W[ji][:3, 3] for ji, (n, _) in enumerate(joints) for m, *_ in n.parts])
+    print("   height (incl. ear tips/hair):", round(allv[:, 1].max() - allv[:, 1].min(), 3), " min y:", round(allv[:, 1].min(), 3))
+    # lean of spine+head: pitch of each joint's world up-axis
+    for nm in ("Hips", "Spine", "Head"):
+        up = W[idx[nm]][:3, 1]; print(f"   {nm} world pitch from vertical: {math.degrees(math.atan2(up[2], up[1])):.1f} deg")
+    rest_checks(joints, W)
+    worst = {}
+    for t in np.linspace(0, R.T_LOOP, 25)[:-1]:
+        R.apply_pose(joints, base, t); analyse(joints, R.world_mats(joints), f"t={t:.2f}") if t in (0.0, 1.2) else None
+
+# ---- animation-wide checks: foot slide, penetration, ground contact
+def anim_checks():
+    root = G.build(); joints = R.flatten(root); base = [(n.rot, n.pos.copy()) for n, _ in joints]
+    idx = {n.name: i for i, (n, _) in enumerate(joints)}
+    R.apply_pose(joints, base, 0.0)
+    ref = {sd: R.world_mats(joints)[idx["Foot_" + sd]] for sd in "LR"}
+    # bind (t=0 pose differs from bind by keyed offsets, so use the true bind)
+    for (n, _), (br, bp) in zip(joints, base): n.rot, n.pos = br, bp.copy()
+    bind = {sd: R.world_mats(joints)[idx["Foot_" + sd]] for sd in "LR"}
+    slide = {"L": 0, "R": 0}; rotdev = 0; pen = 0; miny = 9; maxy = -9
+    kneelo, kneehi = {"L": 999, "R": 999}, {"L": -999, "R": -999}
+    for t in np.linspace(0, R.T_LOOP, 73):
+        R.apply_pose(joints, base, t % R.T_LOOP); W = R.world_mats(joints)
+        for sd in "LR":
+            slide[sd] = max(slide[sd], np.linalg.norm(W[idx["Foot_" + sd]][:3, 3] - bind[sd][:3, 3]))
+            rotdev = max(rotdev, np.abs(W[idx["Foot_" + sd]][:3, :3] - bind[sd][:3, :3]).max())
+            k = joints[idx["Knee_" + sd]][0].rot[0]; kneelo[sd] = min(kneelo[sd], k); kneehi[sd] = max(kneehi[sd], k)
+        pts = np.vstack([m.v @ W[ji][:3, :3].T + W[ji][:3, 3] for ji, (n, _) in enumerate(joints) for m, *_ in n.parts])
+        miny = min(miny, pts[:, 1].min()); maxy = max(maxy, pts[:, 1].min())
+        # reuse the penetration test, silently collecting the worst depth
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): analyse(joints, W, "x")
+        if "none" not in buf.getvalue(): pen += 1
+    print("== whole loop (73 keys) ==")
+    print(f"   foot joint drift from planted position: L {slide['L']*1000:.3f} mm, R {slide['R']*1000:.3f} mm")
+    print(f"   foot orientation deviation (max matrix element): {rotdev:.2e}")
+    print(f"   lowest vertex over loop: {miny:+.4f} m   (frames where any torso penetration occurs: {pen})")
+    print(f"   knee flex range  L {kneelo['L']:.1f}..{kneehi['L']:.1f}   R {kneelo['R']:.1f}..{kneehi['R']:.1f} deg")
+if __name__ == "__main__":
+    anim_checks()

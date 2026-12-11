@@ -1,0 +1,46 @@
+# 01 — Setup and conventions
+
+## Check your tools (30 seconds)
+```bash
+python3 -c "import numpy, PIL; print('numpy', numpy.__version__, 'Pillow', PIL.__version__)"
+which blender ffmpeg convert
+```
+In the environment this was built in: numpy and Pillow were present; **no Blender, trimesh or
+matplotlib**; ffmpeg and ImageMagick existed but were not needed. Nothing was installed.
+Everything below uses only numpy + Pillow + the standard library. If a tool is missing,
+check before assuming you must install it.
+
+## Seeing your work
+- The **Read tool on a PNG** shows you the image. Do this after every render.
+- Read on a **GIF is assumed to show only one frame** (not tested). To inspect motion, extract frames with Pillow
+  (`img.seek(i)`) and paste 4–6 into one PNG contact sheet, then Read that (07).
+- Deliver finished images/GIFs to the user with **SendUserFile** (`display: "render"`).
+- Write outputs to the project folder; temporary files to the session scratchpad.
+
+## Coordinate system and units (glTF 2.0)
+- Metres, **Y up**, character **faces +Z**, right-handed. Ground is `y = 0`.
+- The character's **left is +X**. Use a side multiplier `s = +1` (left) / `-1` (right).
+- Quaternions are `(x, y, z, w)`.
+
+## Rotation convention used everywhere (degrees)
+`R = Rx(a) · Ry(b) · Rz(c)` — a vector is rotated by **Z first, then Y, then X**.
+Facts you will need (derived by hand; not scripted. Probe to confirm):
+- `Rx(+a)` maps a hanging vector `(0,-1,0)` to `(0,-cos a,-sin a)`: positive pitch swings a
+  hanging limb **backward** (-Z). Negative pitch swings it forward.
+- `Rz(+a)` maps `(0,-1,0)` to `(+sin a,-cos a,0)`: positive roll swings it toward **+X**.
+  So outward splay is `rz = s * angle` (inward if you write `-s`).
+- Always **probe** a new rig: apply +10° to each axis of each joint type, print the tip's
+  world position, write the result down.
+
+## Joint = Node
+`Node(name, pos, rot_deg)`: `pos`/`rot` are relative to the parent; the node's origin is
+the joint pivot; its mesh parts are authored in that local frame (a limb hangs along -Y
+from its joint). World transform = parent_world @ local, computed by `trs()`/`world_mats()`.
+
+## Reference code map (what to keep vs replace)
+| Script | Generic — keep | Character-specific — replace |
+|---|---|---|
+| `make_goblin.py` | primitives, `T`, normals, `Node`, `trs`, `euler_from_matrix`, `write_glb`, `write_obj`, `render` | `build()`; `settle()` has joint names hard-coded (`Hips`, `Knee_R`, `Foot_L`…) |
+| `rig_goblin.py` | `flatten`, `world_mats`, `write_rigged_glb`, `render_view`, `posed_meshes`, GIF encoder | `pose()`; `apply_pose()` IK has leg names hard-coded (`Thigh_`, `Knee_`, `Foot_`) |
+| `pose_check.py` | `analyse`, `rest_checks`, `balance`, `anim_checks` | `LIMBS`; the `<Chain>_L/_R` joint names in `rest_checks`; body volumes live in `make_goblin.BODY_VOLUMES` |
+| `verify_glb.py` | all (it re-skins any GLB made by `write_rigged_glb`) | reference pose comes from `build()` |

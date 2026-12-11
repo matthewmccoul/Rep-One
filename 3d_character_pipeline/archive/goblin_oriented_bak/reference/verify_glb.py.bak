@@ -1,0 +1,55 @@
+import json, struct, sys, numpy as np
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
+import make_goblin as G, rig_goblin as R
+from PIL import Image
+d=open(os.path.join(OUT,'goblin_rigged.glb'),'rb').read()
+n=struct.unpack('<I',d[12:16])[0]; j=json.loads(d[20:20+n]); bs=28+n; blob=d[bs:]
+def acc(i):
+    a=j['accessors'][i]; v=j['bufferViews'][a['bufferView']]
+    ct={5126:'<f4',5125:'<u4',5121:'u1'}[a['componentType']]; nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+    return np.frombuffer(blob,ct,a['count']*nc,v['byteOffset']).reshape(a['count'],nc).astype(float)
+def q2m(q):
+    x,y,z,w=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
+nodes=j['nodes']; sk=j['skins'][0]; J=sk['joints']; ibm=acc(sk['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1)
+parent={c:i for i,nd in enumerate(nodes) for c in nd.get('children',[])}
+anim=j['animations'][0]; times=acc(anim['samplers'][0]['input'])[:,0]
+def sample(t):
+    loc={}
+    for i,nd in enumerate(nodes): loc[i]=(np.array(nd.get('rotation',[0,0,0,1]),float),np.array(nd.get('translation',[0,0,0]),float))
+    k=min(int(t*30),len(times)-2); f=(t-times[k])/(times[k+1]-times[k])
+    for ch in anim['channels']:
+        s=anim['samplers'][ch['sampler']]; o=acc(s['output']); tg=ch['target']
+        v=o[k]*(1-f)+o[k+1]*f
+        if tg['path']=='rotation': v/=np.linalg.norm(v); loc[tg['node']]=(v,loc[tg['node']][1])
+        else: loc[tg['node']]=(loc[tg['node']][0],v)
+    W={}
+    def w(i):
+        if i in W: return W[i]
+        M=np.eye(4); M[:3,:3]=q2m(loc[i][0]); M[:3,3]=loc[i][1]
+        W[i]=(w(parent[i])@M) if i in parent else M; return W[i]
+    return [w(i) for i in J]
+def skinned(t):
+    Wj=sample(t); out=[]
+    for p in j['meshes'][0]['primitives']:
+        a=p['attributes']; P=acc(a['POSITION']); JT=acc(a['JOINTS_0'])[:,0].astype(int); WT=acc(a['WEIGHTS_0'])[:,0]
+        M=np.array([Wj[i]@ibm[i] for i in range(len(J))]); Ph=np.c_[P,np.ones(len(P))]
+        out.append(np.einsum('nij,nj->ni',M[JT],Ph)[:,:3]*WT[:,None])
+    return np.vstack(out)
+# generator-side reference
+root=G.build(); jt=R.flatten(root); base=[(x.rot,x.pos.copy()) for x,_ in jt]
+def ref(t):
+    R.apply_pose(jt,base,t); W=R.world_mats(jt); out=[]
+    for ji,(nd,_) in enumerate(jt):
+        for m,mat,fl in nd.parts: out.append(m.v@W[ji][:3,:3].T+W[ji][:3,3])
+    return out
+mat_order=list(G.MATS)
+def ref_sorted(t):  # same primitive ordering as writer: by material, then joint DFS order
+    R.apply_pose(jt,base,t); W=R.world_mats(jt); per={m:[] for m in mat_order}
+    for ji,(nd,_) in enumerate(jt):
+        for m,mat,fl in nd.parts: per[mat].append(m.v@W[ji][:3,:3].T+W[ji][:3,3])
+    return np.vstack([v for m in mat_order for v in per[m]])
+for t in (0.0,0.6,1.5,2.1):
+    err=np.abs(skinned(t)-ref_sorted(t)).max(); print(f"t={t}: max |GLB skinning - generator pose| = {err:.2e} m")
+print("loop seam: first==last keys:", all(np.allclose(acc(s['output'])[0],acc(s['output'])[-1],atol=1e-5) for s in anim['samplers']))
+print("joints",len(J),"channels",len(anim['channels']),"duration",times.max())
+g=Image.open(os.path.join(OUT,'goblin_idle.gif')); print("GIF frames",g.n_frames,"size",g.size,"loop",g.info.get('loop'),"ms/frame",g.info.get('duration'))

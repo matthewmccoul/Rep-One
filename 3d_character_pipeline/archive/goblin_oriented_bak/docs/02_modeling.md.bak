@@ -1,0 +1,42 @@
+# 02 — Modeling from primitives
+
+Goal: a low-poly mesh organised as a **tree of joints**, each owning its own mesh parts.
+(A few thousand triangles is a sensible size for a game NPC; Appendix A gives one example.)
+
+## Steps
+1. **Plan on paper first.** Height in metres, silhouette, the list of joints, which parts
+   belong to which joint, and the *intent* in one sentence ("wary, hunched"). Note body
+   volumes (masses limbs must not enter) and contacts (what touches the ground).
+2. **Use the primitive kit** (all return `Mesh(v, f, uv)`; all have UVs):
+   | Call | Shape / convention |
+   |---|---|
+   | `ellipsoid(rx, ry, rz, nu=12, nv=8)` | centred at origin |
+   | `frustum(r0, r1, h, nu=10, cap0, cap1, sx, sz)` | along **+Y** from y=0 (radius `r0`) to y=h (`r1`) |
+   | `cone(r, h, nu=8, sx, sz)` | tip at +Y; `sx/sz` flatten it (ears, blades) |
+   | `box(sx, sy, sz)` | centred; separate verts per face (hard edges) |
+   | `T(mesh, pos, r=(rx,ry,rz), s=(sx,sy,sz))` | scale → rotate → translate, returns a new mesh |
+3. **Build the tree** with `Node(name, pos, rot)`; `node.add(mesh, "material", flat=False)`;
+   `parent.child(node)`. Place each joint at its pivot (shoulder, knee…), geometry in its
+   local frame. Mirror sides with the multiplier `s` (see 01).
+4. **Limbs:** a tube hanging from its joint is `T(frustum(r_distal, r_proximal, L), (0,-L,0))`.
+   `r0` is the radius at y=0, which ends up at the **far** end — pass the *thin* end first.
+   (Passing them in the other order gives tubes that are thick at the tip: check taper.)
+5. **Materials:** one dict `name -> (rgba, roughness, metallic)`, flat colours; the exporter
+   makes one glTF primitive per material per joint.
+6. **Normals:** smooth by default (`smooth_normals`, welds vertices by position);
+   pass `flat=True` for boxes, blades, flaps.
+7. **Call `settle(root)`** at the end of `build()` (04): levels contacts, flattens soles,
+   grounds the model at y=0.
+8. **Export static:** `write_glb(root, path)`, `write_obj(world_meshes(root), path)`.
+
+## Verify
+- Print vertex/triangle counts and world bounds (`world_meshes(root)`); lowest `y` ≈ 0.
+- Render three views (03). Holes or "inside-out" parts mean inconsistent winding: the
+  renderer culls back faces, so wrong winding shows up as missing surfaces.
+
+## Pitfalls
+- Reversed taper (above). Cones point +Y: rotate them with `T` to aim ears, tusks, spikes.
+- Accessories (flaps, props) bound to the wrong joint clip later; put them under the joint
+  that should move them, and check at the extreme poses.
+- Keep body-volume numbers (centres/radii) in **one** place; the stance checker (04) needs
+  them (duplicating them across scripts invites drift).

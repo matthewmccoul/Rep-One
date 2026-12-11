@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Rigged + animated goblin.  Builds on make_goblin.py.
+
+Outputs (in OUT dir):
+  goblin_rigged.glb   skinned mesh, 19-joint skeleton, "Idle" looping animation (2.4 s, 30 fps keys)
+  goblin_idle.gif     48-frame loop render (front 3/4 + side)
+"""
+import json, struct, math, sys, os
+import numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_goblin as G
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "."
+T_LOOP = 2.4
+FPS_KEYS = 30
+
+# ------------------------------------------------------------------ skeleton helpers
+def flatten(root):
+    """DFS list of (node, parent_index)."""
+    out = []
+    def rec(n, p):
+        i = len(out); out.append((n, p))
+        for k in n.kids: rec(k, i)
+    rec(root, -1)
+    return out
+
+def world_mats(joints):
+    W = []
+    for n, p in joints:
+        M = G.trs(n)
+        W.append((W[p] @ M) if p >= 0 else M)
+    return W
+
+# ------------------------------------------------------------------ animation
+def smoothbump(t, c, w):
+    d = (t - c) / w
+    return math.exp(-d * d)
+
+def pose(t):
+    """Return {joint: (drx, dry, drz) degrees} and hips translation offset for time t."""
+    ph = 2 * math.pi * t / T_LOOP
+    s, c = math.sin, math.cos
+    breath = s(ph)
+    o = {}
+    o["Hips"] = (1.0 * s(2 * ph), 2.5 * c(ph), 2.5 * s(ph))
+    o["Spine"] = (2.2 * breath, -1.5 * c(ph), -2.0 * s(ph) + 1.0 * s(ph + 1.0))   # counter-sways the pelvis
+    o["Neck"] = (-1.5 * breath, 4 * s(ph - 0.4), 0)
+    o["Head"] = (2.5 * s(2 * ph + 0.3), 9 * s(ph - 0.8), 3 * s(ph + 0.8))
+    # arms: chest rise lifts shoulders slightly; fingers/dagger fidget
+    o["Shoulder_L"] = (3 * s(ph + 0.5), 0, 2.0 * breath)
+    o["Shoulder_R"] = (-3 * s(ph + 0.9), 0, -2.0 * breath)
+    o["Elbow_L"] = (5 * s(ph + 0.9), 0, 0)
+    o["Elbow_R"] = (4 * s(2 * ph + 0.4), 0, 0)
+    o["Hand_L"] = (4 * s(ph + 1.4), 0, 6 * s(ph))
+    o["Hand_R"] = (6 * s(2 * ph + 1.2), 4 * s(ph), 8 * s(ph + 0.7))
+    # ears: constant gentle sway + a quick flick each loop (L then R)
+    fl = smoothbump(t, 1.45, 0.10); fr = smoothbump(t, 1.62, 0.10)
+    o["Ear_L"] = (0, -4 * s(ph + 1) - 16 * fl, 3 * s(ph + 2) + 10 * fl)
+    o["Ear_R"] = (0, 4 * s(ph + 1.3) + 16 * fr, -3 * s(ph + 2.3) - 10 * fr)
+    # legs are NOT keyed by hand: the IK in apply_pose() keeps both feet planted while the hips move
+    hips_off = (0.012 * s(ph), 0.011 * s(2 * ph + 0.6), 0.004 * s(ph + 0.8))   # weight shift + breathing bob
+    return o, hips_off
+
+def apply_pose(joints, base, t):
+    """Set every joint for time t: keyed offsets on the upper body, then 2-bone IK on each leg
+    so the feet stay exactly where (and how) they are in the bind pose."""
+    idx = {n.name: i for i, (n, _) in enumerate(joints)}
+    for (n, _), (br, bp) in zip(joints, base): n.rot, n.pos = br, bp.copy()
+    W0 = world_mats(joints)
+    tgt = {sd: (W0[idx["Foot_" + sd]][:3, 3].copy(), W0[idx["Foot_" + sd]][:3, :3].copy()) for sd in "LR"}
+    off, hip = pose(t)
+    for (n, _), (br, bp) in zip(joints, base):
+        d = off.get(n.name, (0, 0, 0))
+        n.rot = tuple(br[i] + d[i] for i in range(3))
+        if n.name == "Hips": n.pos = bp + np.array(hip)
+    for sd in "LR":
+        th, kn, ft = (joints[idx[f"{k}_{sd}"]][0] for k in ("Thigh", "Knee", "Foot"))
+        bt, bk = th.rot, kn.rot
+        def foot_pos(p):
+            th.rot = (bt[0] + p[0], bt[1], bt[2] + p[1]); kn.rot = (bk[0] + p[2], bk[1], bk[2])
+            return world_mats(joints)[idx[ft.name]][:3, 3]
+        p = np.zeros(3)
+        for _ in range(12):
+            f = foot_pos(p) - tgt[sd][0]
+            if np.linalg.norm(f) < 1e-6: break
+            Jm = np.stack([(foot_pos(p + np.eye(3)[i] * 0.25) - foot_pos(p)) / 0.25 for i in range(3)], 1)
+            p = p - np.linalg.solve(Jm, f)
+        res = np.linalg.norm(foot_pos(p) - tgt[sd][0])
+        if res > 1e-3:
+            raise RuntimeError(f"IK did not converge for leg {sd} at t={t:.2f}s: residual {res*1000:.1f} mm. "
+                               "The leg is probably too straight for the hip motion: check reach ratio (04, check D) "
+                               "or reduce the hips bob. Fix the stance before animating.")
+        Wk = world_mats(joints)[idx[kn.name]]
+        ft.rot = G.euler_from_matrix(Wk[:3, :3].T @ tgt[sd][1])
+
+# ------------------------------------------------------------------ skinned GLB
+def write_rigged_glb(root, path):
+    joints = flatten(root)
+    base = [(n.rot, n.pos.copy()) for n, _ in joints]
+    W = world_mats(joints)
+    names = list(G.MATS)
+    materials = [{"name": n, "pbrMetallicRoughness": {"baseColorFactor": list(G.MATS[n][0]),
+                  "roughnessFactor": G.MATS[n][1], "metallicFactor": G.MATS[n][2]}} for n in names]
+
+    blob = bytearray(); views, accs = [], []
+    def add_view(arr, target=None):
+        while len(blob) % 4: blob.append(0)
+        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": arr.nbytes, **({"target": target} if target else {})})
+        blob.extend(arr.tobytes()); return len(views) - 1
+    def add_acc(arr, ctype, atype, target=None, minmax=False):
+        bv = add_view(arr, target)
+        a = {"bufferView": bv, "componentType": ctype, "count": len(arr), "type": atype}
+        if minmax: a["min"] = arr.min(0).tolist(); a["max"] = arr.max(0).tolist()
+        accs.append(a); return len(accs) - 1
+
+    # gather bind-pose geometry per material, rigidly bound (weight 1) to its joint
+    per_mat = {m: [] for m in names}
+    for ji, (n, _) in enumerate(joints):
+        for m, mat, flat in n.parts:
+            v = m.v @ W[ji][:3, :3].T + W[ji][:3, 3]
+            wm = G.Mesh(v, m.f, m.uv)
+            nrm = G.flat_normals(wm) if flat else G.smooth_normals(wm)
+            per_mat[mat].append((wm, nrm, ji))
+    prims = []
+    for mat in names:
+        if not per_mat[mat]: continue
+        V, N, UV, F, J, off = [], [], [], [], [], 0
+        for wm, nrm, ji in per_mat[mat]:
+            V.append(wm.v); N.append(nrm); UV.append(wm.uv); F.append(wm.f + off); off += len(wm.v)
+            J.append(np.full(len(wm.v), ji))
+        V = np.vstack(V).astype("<f4"); N = np.vstack(N).astype("<f4"); UV = np.vstack(UV).astype("<f4")
+        F = np.vstack(F).astype("<u4").reshape(-1)
+        J = np.concatenate(J); JT = np.zeros((len(J), 4), "u1"); JT[:, 0] = J
+        WT = np.zeros((len(J), 4), "<f4"); WT[:, 0] = 1.0
+        prims.append({"attributes": {"POSITION": add_acc(V, 5126, "VEC3", 34962, True),
+                                     "NORMAL": add_acc(N, 5126, "VEC3", 34962),
+                                     "TEXCOORD_0": add_acc(UV, 5126, "VEC2", 34962),
+                                     "JOINTS_0": add_acc(JT, 5121, "VEC4", 34962),
+                                     "WEIGHTS_0": add_acc(WT, 5126, "VEC4", 34962)},
+                      "indices": add_acc(F, 5125, "SCALAR", 34963), "material": names.index(mat), "mode": 4})
+
+    # inverse bind matrices (glTF is column-major -> store M.T row-major)
+    ibm = np.array([np.linalg.inv(M).T for M in W], "<f4")
+    ibm_acc = add_acc(ibm.reshape(-1, 16), 5126, "MAT4")
+
+    # skeleton nodes
+    nodes = []
+    for ji, (n, p) in enumerate(joints):
+        d = {"name": n.name}
+        if np.any(n.pos): d["translation"] = n.pos.tolist()
+        if any(n.rot): d["rotation"] = G.quat_from_euler(n.rot)
+        kids = [k for k, (_, pp) in enumerate(joints) if pp == ji]
+        if kids: d["children"] = kids
+        nodes.append(d)
+    mesh_node = len(nodes)
+    nodes.append({"name": "Goblin_Mesh", "mesh": 0, "skin": 0})
+
+    # animation: sample pose() on a 30 fps grid; last key == first so it loops cleanly
+    nk = int(round(T_LOOP * FPS_KEYS)) + 1
+    times = np.array([min(i / FPS_KEYS, T_LOOP) for i in range(nk)], "<f4")
+    rot_keys = {ji: [] for ji in range(len(joints))}; hips_keys = []
+    for t in times:
+        apply_pose(joints, base, float(t) % T_LOOP if t < T_LOOP else 0.0)
+        for ji, (n, _) in enumerate(joints):
+            rot_keys[ji].append(G.quat_from_euler(n.rot))
+        hips_keys.append(joints[1][0].pos.tolist())   # Hips is joint 1
+    # sanity: restore bind pose
+    for (n, _), (r, p) in zip(joints, base): n.rot, n.pos = r, p
+    time_acc = add_acc(times.reshape(-1, 1)[:, 0:1].reshape(-1), 5126, "SCALAR", minmax=False)
+    accs[time_acc]["min"] = [float(times.min())]; accs[time_acc]["max"] = [float(times.max())]
+    samplers, channels = [], []
+    for ji, (n, _) in enumerate(joints):
+        q = np.array(rot_keys[ji], "<f4")
+        # keep quaternion signs continuous so linear interpolation never takes the long way round
+        for i in range(1, len(q)):
+            if np.dot(q[i], q[i - 1]) < 0: q[i] = -q[i]
+        if np.abs(q - q[0]).max() < 1e-6 and n.name != "Hips": continue
+        a = add_acc(q, 5126, "VEC4")
+        samplers.append({"input": time_acc, "output": a, "interpolation": "LINEAR"})
+        channels.append({"sampler": len(samplers) - 1, "target": {"node": ji, "path": "rotation"}})
+    a = add_acc(np.array(hips_keys, "<f4"), 5126, "VEC3")
+    samplers.append({"input": time_acc, "output": a, "interpolation": "LINEAR"})
+    channels.append({"sampler": len(samplers) - 1, "target": {"node": 1, "path": "translation"}})
+
+    gltf = {"asset": {"version": "2.0", "generator": "procedural-goblin-rigged"}, "scene": 0,
+            "scenes": [{"name": "Goblin", "nodes": [0, mesh_node]}], "nodes": nodes,
+            "meshes": [{"name": "Goblin", "primitives": prims}], "materials": materials,
+            "skins": [{"name": "GoblinSkin", "joints": list(range(len(joints))), "skeleton": 0, "inverseBindMatrices": ibm_acc}],
+            "animations": [{"name": "Idle", "samplers": samplers, "channels": channels}],
+            "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
+    js = json.dumps(gltf, separators=(",", ":")).encode(); js += b" " * (-len(js) % 4)
+    while len(blob) % 4: blob.append(0)
+    with open(path, "wb") as f:
+        f.write(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob)))
+        f.write(struct.pack("<II", len(js), 0x4E4F534A)); f.write(js)
+        f.write(struct.pack("<II", len(blob), 0x004E4942)); f.write(bytes(blob))
+    return len(joints), len(channels), nk
+
+# ------------------------------------------------------------------ GIF renderer
+LIGHT = np.array([0.4, 0.7, 0.6]); LIGHT /= np.linalg.norm(LIGHT)
+
+def render_view(wm, el, az, size, ctr, scale, ss=2):
+    S = size * ss; H = S
+    yy = np.linspace(0, 1, H)[:, None, None]
+    img = ((1 - yy) * np.array([58, 66, 86]) + yy * np.array([26, 29, 38])) * np.ones((H, S, 3))
+    ca, sa = math.cos(math.radians(az)), math.sin(math.radians(az))
+    ce, se = math.cos(math.radians(el)), math.sin(math.radians(el))
+    Ry = np.array([[ca, 0, sa], [0, 1, 0], [-sa, 0, ca]]); Rx = np.array([[1, 0, 0], [0, ce, -se], [0, se, ce]])
+    sc = scale * ss
+    # ground shadow
+    g = ((np.zeros(3) - ctr) @ Ry.T) @ Rx.T
+    cx, cy = g[0] * sc + S / 2, H / 2 - g[1] * sc
+    X, Y = np.meshgrid(np.arange(S) + .5, np.arange(H) + .5)
+    d = ((X - cx) / (0.42 * sc)) ** 2 + ((Y - cy) / (0.42 * sc * max(se, 0.15))) ** 2
+    m = np.clip(1 - d, 0, 1)[..., None]; img = img * (1 - 0.55 * m)
+    zb = np.full((H, S), -1e9)
+    for mesh, mat, nrm in wm:
+        P = ((mesh.v - ctr) @ Ry.T) @ Rx.T; Nn = (nrm @ Ry.T) @ Rx.T
+        sx = P[:, 0] * sc + S / 2; sy = H / 2 - P[:, 1] * sc; sz = P[:, 2]
+        base = np.array(G.MATS[mat][0][:3])
+        for t in mesh.f:
+            a, b, c2 = t
+            x0, x1, x2 = sx[a], sx[b], sx[c2]; y0, y1, y2 = sy[a], sy[b], sy[c2]
+            area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+            if area >= 0: continue
+            xmin = max(int(min(x0, x1, x2)), 0); xmax = min(int(max(x0, x1, x2)) + 1, S - 1)
+            ymin = max(int(min(y0, y1, y2)), 0); ymax = min(int(max(y0, y1, y2)) + 1, H - 1)
+            if xmin > xmax or ymin > ymax: continue
+            Xs, Ys = np.meshgrid(np.arange(xmin, xmax + 1) + .5, np.arange(ymin, ymax + 1) + .5)
+            w0 = ((x1 - Xs) * (y2 - Ys) - (x2 - Xs) * (y1 - Ys)) / area
+            w1 = ((x2 - Xs) * (y0 - Ys) - (x0 - Xs) * (y2 - Ys)) / area
+            w2 = 1 - w0 - w1
+            inside = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+            if not inside.any(): continue
+            z = w0 * sz[a] + w1 * sz[b] + w2 * sz[c2]
+            sub = zb[ymin:ymax + 1, xmin:xmax + 1]; ok = inside & (z > sub)
+            if not ok.any(): continue
+            n = w0[..., None] * Nn[a] + w1[..., None] * Nn[b] + w2[..., None] * Nn[c2]
+            n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9
+            lam = np.clip(n @ LIGHT, 0, 1) * 0.75 + 0.30 + 0.12 * np.clip(n[..., 1], 0, 1)
+            col = np.clip(base * lam[..., None], 0, 1) * 255
+            sub[ok] = z[ok]; img[ymin:ymax + 1, xmin:xmax + 1][ok] = col[ok]
+    img = img.reshape(size, ss, size, ss, 3).mean((1, 3))      # supersample -> antialias
+    return img.astype(np.uint8)
+
+def posed_meshes(joints, W):
+    out = []
+    for ji, (n, _) in enumerate(joints):
+        for m, mat, flat in n.parts:
+            v = m.v @ W[ji][:3, :3].T + W[ji][:3, 3]
+            wm = G.Mesh(v, m.f, m.uv)
+            out.append((wm, mat, G.flat_normals(wm) if flat else G.smooth_normals(wm)))
+    return out
+
+if __name__ == "__main__":
+    root = G.build()
+    # lift so feet rest on y=0 (same fix as the static model: Hips y already raised in make_goblin.py)
+    nj, nc, nk = write_rigged_glb(root, f"{OUT}/goblin_rigged.glb")
+    print(f"joints={nj} animated_channels={nc} keys={nk}")
+
+    joints = flatten(root); base = [(n.rot, n.pos.copy()) for n, _ in joints]
+    apply_pose(joints, base, 0.0)
+    allv = np.vstack([m.v for m, *_ in posed_meshes(joints, world_mats(joints))])
+    ctr = (allv.max(0) + allv.min(0)) / 2; ctr[0] = 0
+    SIZE = 420; scale = SIZE * 0.47 / ((allv.max(0) - allv.min(0))[1] / 2)
+    frames = []; NF = 48
+    for i in range(NF):
+        apply_pose(joints, base, i * T_LOOP / NF)
+        wm = posed_meshes(joints, world_mats(joints))
+        a = render_view(wm, 14, 35, SIZE, ctr, scale)
+        b = render_view(wm, 14, 105, SIZE, ctr, scale)
+        frames.append(Image.fromarray(np.hstack([a, b])))
+        if i % 8 == 0: print("frame", i, flush=True)
+    # shared palette for stable colours across frames
+    sample = Image.new("RGB", (frames[0].width, frames[0].height * 4))
+    for k, fi in enumerate((0, NF // 4, NF // 2, 3 * NF // 4)): sample.paste(frames[fi], (0, k * frames[0].height))
+    pal = sample.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
+    q[0].save(f"{OUT}/goblin_idle.gif", save_all=True, append_images=q[1:], duration=int(1000 * T_LOOP / NF), loop=0, disposal=1, optimize=False)
+    print("gif written", os.path.getsize(f"{OUT}/goblin_idle.gif") // 1024, "KB")

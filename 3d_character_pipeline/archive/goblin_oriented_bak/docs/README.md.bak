@@ -1,0 +1,54 @@
+# Procedural 3D character pipeline (Python only, no Blender)
+
+Build a game-ready creature from nothing but Python: **model → preview → fix the stance →
+rig → animate → GIF**. Works for any articulated character (biped, quadruped, spider-robot,
+tentacled thing…). The reference implementation builds a goblin; every doc says which
+parts are generic and which are character-specific.
+
+## What you produce
+| File | What |
+|---|---|
+| `<name>.glb`, `.obj`+`.mtl` | static model (rest pose), node-per-joint |
+| `<name>_rigged.glb` | skinned mesh + skeleton + looping `Idle` animation |
+| `preview.png` | front-3/4, side, back views |
+| `<name>_idle.gif` | looping animation preview (two camera views) |
+
+## The process, in order — read each file as you reach that step
+| # | File | Step |
+|---|---|---|
+| 1 | `01_setup_and_conventions.md` | check tools, how to view images, coordinate/rotation conventions |
+| 2 | `02_modeling.md` | build the mesh from primitives into a joint tree |
+| 3 | `03_preview_rendering.md` | software renderer: see what you made (used at every later step) |
+| 4 | `04_stance.md` | **assess → plan → execute** a natural rest pose; measure, don't eyeball |
+| 5 | `05_rigging.md` | skin the mesh to the skeleton and write the GLB |
+| 6 | `06_animation.md` | looping idle with planted feet (IK), exported as glTF animation |
+| 7 | `07_gif.md` | render frames, encode the GIF, check it, deliver |
+| — | `A_worked_example.md` | optional: the one character this was developed on (numbers, what actually happened) |
+
+`reference/` holds working scripts for every step (`make_goblin.py`, `pose_check.py`,
+`rig_goblin.py`, `verify_glb.py`). Copy them, replace the character-specific functions
+(`build()` and `pose()`), keep the rest.
+
+## Golden rules
+1. **Look *and* measure.** Renders catch what numbers miss; numbers catch what eyes miss.
+2. **Never assume a rotation sign.** Probe it (01), especially for mirrored left/right.
+3. **Solve, don't tune** anything geometric (feet level, grounded, planted); author only the art.
+4. **Verify every output file independently** (re-skin the GLB, count GIF frames, view the result).
+5. **Say what you didn't test.** Items marked **[untested]** have never been run.
+
+## Quick start (goblin reference)
+```bash
+cd reference
+python3 make_goblin.py OUT      # model, static GLB/OBJ, preview.png
+python3 pose_check.py           # stance metrics (penetration, contacts, drift)
+python3 rig_goblin.py OUT       # rigged GLB + goblin_idle.gif  (~30 s)
+python3 verify_glb.py OUT       # independent check of the exported GLB + GIF
+```
+`OUT` is any existing output folder.
+
+## Status
+Developed and verified on one character (the goblin). The method is written to be
+creature-agnostic but has not been exercised on other creatures. glTF import into
+Unity/Unreal/Godot **[untested]**. The reference scripts' paths were made relocatable but
+the quick start has been re-run from this folder end-to-end. One blind test of the stance method (a fresh
+agent following only these docs) is recorded in `A_worked_example.md`.

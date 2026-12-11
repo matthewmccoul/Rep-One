@@ -1,0 +1,42 @@
+# 05 — Rigging and GLB export
+
+The node tree you built *is* the skeleton. Rigging = write it as a glTF **skin** and bind
+every mesh part to its joint. Implemented by `write_rigged_glb(root, path)` in
+`rig_goblin.py` (generic; works on any `Node` tree).
+
+## Steps
+1. **Finish the stance first (04).** The bind pose is whatever the tree is at export time.
+2. **Flatten the tree** depth-first: `joints = flatten(root)` → list of `(node, parent_index)`.
+   Joint order = this list; the root is joint 0. (uint8 joint indices allow ≤ 256 joints;
+   use uint16 beyond that **[untested]**.)
+3. **Bind-pose world matrices:** `W = world_mats(joints)`.
+4. **Bake geometry into world space** (bind pose) per part:
+   `v_world = v_local @ W[j][:3,:3].T + W[j][:3,3]`, recompute normals there.
+5. **Rigid skinning:** every vertex gets `JOINTS_0 = [j,0,0,0]`, `WEIGHTS_0 = [1,0,0,0]`
+   where `j` is the part's owner joint. Merge parts per material → one glTF primitive each.
+6. **Inverse bind matrices:** `ibm[j] = inverse(W[j])`, stored **column-major**:
+   `np.linalg.inv(W[j]).T` flattened row-major, float32.
+7. **glTF layout:**
+   - `nodes`: one per joint (`translation`, `rotation` quaternion from Euler, `children`),
+     plus a final mesh node (named after the character) with `"mesh": 0, "skin": 0` and **no transform**.
+   - `scenes[0].nodes = [root_joint, mesh_node]`.
+   - `skins[0] = {joints: [0..n-1], skeleton: 0, inverseBindMatrices: accessor}`.
+   - Required details: POSITION accessors carry `min`/`max`; buffer views 4-byte aligned;
+     targets `34962` (vertex) / `34963` (index); GLB = 12-byte header + JSON chunk padded
+     with spaces + BIN chunk padded with zeros.
+8. Animation goes into the same file (06).
+
+## Weights: what this gives you
+Rigid weights bend hard at joints. Overlapping spheres at elbows/knees hide the seam.
+For smoother joints, blend weights between parent and child bones near each joint
+(distance-based, ≤ 4 influences) **[untested]**, or weight-paint in Blender.
+
+## Verify (do not skip) — `verify_glb.py OUT`
+It re-parses the GLB, samples the file's own animation, applies skinning
+(`Σ w · (jointWorld · ibm) · v`) and compares with the generator's pose. Expect ~1e-7 m at every
+sampled time. It also checks the loop seam and the GIF
+(frames, size, loop flag, frame time). Any larger error means an export bug (matrix
+order, quaternion sign, wrong accessor) — fix before animating further.
+
+This checks the file against your own generator only. An external glTF validator and engine
+import (Unity needs a glTF package; Unreal/Godot have importers) are **[untested]**.

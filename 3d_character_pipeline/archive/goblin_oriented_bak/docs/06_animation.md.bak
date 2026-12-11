@@ -1,0 +1,52 @@
+# 06 — Animation (looping idle with planted contacts)
+
+Implemented in `rig_goblin.py`: `pose(t)`, `apply_pose()`, and the animation block of
+`write_rigged_glb`. Character-specific: `pose()` and the joint names in `apply_pose()`.
+
+## Principle
+`rotation(joint, t) = rest_rotation + small_offset(t)`. Rest pose = the solved stance (04).
+Anything touching the world is **IK-solved every frame**, never hand-keyed.
+
+## Steps
+1. **Pick the loop:** `T_LOOP` seconds (2–3 s is typical for an idle), keys at 30 fps, `n = T*30 + 1`
+   keys with **last key == first key**.
+2. **Author `pose(t)` → `({joint: (drx, dry, drz)}, hips_translation_offset)`** using
+   periodic functions of `phase = 2π·t/T`: `sin(phase·k + φ)` with **integer k** so it
+   closes. Give joints **different phases/harmonics** so nothing moves in lockstep.
+   Starting ranges (tune by eye; Appendix A has one set): spine/shoulders ≈ ±2–3°,
+   head ≈ ±10°, hands ≈ ±6–8°, hips sway and bob ≈ ±1–2 cm, pelvis/spine counter-sway ≈ ±2–3°.
+   Accents (an ear or tail flick) use a Gaussian bump `exp(-((t-c)/w)²)` with small `w`, so it is
+   ~0 at the loop seam.
+3. **Plant contacts with IK** inside `apply_pose(joints, base, t)`:
+   1. reset all joints to rest; record each contact joint's world position and
+      orientation (the targets);
+   2. apply the keyed offsets, move the hips;
+   3. per leg: unknowns = thigh pitch, thigh roll, knee pitch. Gauss-Newton: residual
+      `foot_world − target`, 3×3 Jacobian by finite differences (0.25°), `p -= solve(J, r)`,
+      ≤ 12 iterations (convergence speed not measured: check the residual);
+   4. foot orientation: `local = euler_from_matrix(parent_worldᵀ · target_world)`.
+   Many-legged creatures: repeat per leg; chains with 3+ bones need more unknowns or a
+   pole target **[untested]**. Joint limits are not enforced.
+4. **Sample and export:** evaluate `apply_pose` at every key; store per-joint quaternions
+   (make signs continuous: negate when `dot(q[i], q[i-1]) < 0`), skip joints that never
+   change, plus a `translation` channel for the hips. `LINEAR` samplers; the shared time
+   accessor needs `min`/`max`.
+5. **More clips [untested]:** same recipe; author key poses as offsets from rest, keep IK
+   on planted contacts, and make a walk by switching which contacts are planted.
+
+## Verify the whole loop (not just frame 0) — `pose_check.py` → `anim_checks()`
+| Check | Pass if |
+|---|---|
+| contact drift from planted position | < 1 mm (unless stepping) |
+| contact orientation deviation | ~0 |
+| lowest vertex over loop | ≈ 0 (no sinking/floating) |
+| frames with body penetration | 0 |
+| mid-joint (knee) range | moves, gently |
+| first key == last key | true |
+
+Then re-run `verify_glb.py` (05) and **watch the motion** via the GIF contact sheet (07).
+
+## Pitfalls
+- Hand-keyed legs that touch the world may slide the feet in a bent-leg pose (expected, not tested). Use IK.
+- A hips bob larger than the leg's slack breaks IK convergence; keep bob ≪ leg slack.
+- Everything in phase looks robotic; offset phases.
