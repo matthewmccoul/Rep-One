@@ -1,4 +1,4 @@
-# session_01HG3TsHn8f8w8qmbssLNot9 events 61-102 of 102 (oldest first so far)
+# session_01HG3TsHn8f8w8qmbssLNot9 events 61-102 of 102 (chronological)
 
 === 2026-11-04T01:04:22.098164Z ASSISTANT ===
 Thanks, that rules out the GitHub App as the cause. Having the app installed on GitHub is separate from linking your GitHub account to your Claude account, and the link is the step that's broken.

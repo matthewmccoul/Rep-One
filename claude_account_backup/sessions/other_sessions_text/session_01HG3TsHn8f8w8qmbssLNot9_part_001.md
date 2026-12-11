@@ -1,4 +1,4 @@
-# session_01HG3TsHn8f8w8qmbssLNot9 events 1-60 of 102 (oldest first so far)
+# session_01HG3TsHn8f8w8qmbssLNot9 events 1-60 of 102 (chronological)
 
 === 2026-11-04T00:34:49.540952Z USER ===
 Lets get git set up here

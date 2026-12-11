@@ -4,3 +4,4 @@
 - sessions/<session_id>_part_NNN.md: plain-text transcripts of the other sessions (added as they finish).
 - The 3D pipeline itself is on branch claude/3d-character-pipeline-backup (3d_character_pipeline/).
 - sessions/sessions_index.md: list of all 13 sessions. sessions/other_sessions_text/: plain-text exports of the other sessions' user/assistant messages, tool calls (inputs cut to 500 chars) and tool results. The Mordor export cuts tool results to 500 chars; Supercheap and parts of Mordor were hand-typed by an agent (a slip is possible). Thinking blocks are empty in the source data.
+- Session "AI content generation with human creative direction" (session_01HG3TsERHgp66w1CX1ZvQFZ) is huge: parts 001-004 cover 2026-12-09 07:35 to 2026-12-10 19:22 only; older events (2026-11-29 onwards) are in *_older_part_NNN.md if present.
