@@ -1,0 +1,15 @@
+# all_events_full: every event (all kinds, untruncated, key-like strings redacted), one JSON per line, gzip. Grouped by the conversation id found in the events.
+- 65a56d5c-b2ae-5ef0-8b6c-4b25c2c13fb7.events.jsonl.gz: 7210 events, 2026-11-04T02:35:30.613989Z .. 2026-12-09T11:02:32.565388Z; Google Drive START_HERE file (session_01HG3TsGjNBkb77kwbQk3B8S)
+- 9ec83008-c730-5ae8-965b-72bf1f5016ce.events.jsonl.gz: 16977 events, 2026-11-29T20:47:32.025660Z .. 2026-12-10T19:22:40.746840Z; AI content generation with human creative direction (session_01HG3TsERHgp66w1CX1ZvQFZ)
+- a7c02bc0-6541-5c79-b0e8-552d7c9436ad.events.jsonl.gz: 1666 events, 2026-11-01T00:49:17.946181Z .. 2026-11-12T23:00:18.523518Z; Google Drive handoff and round 4/5 HTMLs (session_01HG3TsDwVbsrj38DdSgAxYo)
+- 13fc50ba-89ff-5459-b048-e269cff6aa3f.events.jsonl.gz: 212 events, 2026-11-04T09:17:20.364733Z .. 2026-11-12T23:00:17.052338Z; Google Drive file review (session_01HG3TsHWUZbCtA5raywHq57)
+- d5438f0f-8faf-5507-bc1d-c98dbec332b0.events.jsonl.gz: 1538 events, 2026-11-11T03:24:14.737863Z .. 2026-11-12T23:00:02.329677Z; Delve Deeper content pipeline (session_01HG3TsF9hr7r5aLygPQotUe)
+- 853b6d44-b71a-5645-b52d-f2d998556274.events.jsonl.gz: 864 events, 2026-11-09T03:32:35.718049Z .. 2026-11-29T21:06:00.746174Z; Assignment #4 prep (session_01HG3TsHNw8eJL6tnbkf1KJW)
+- c520cc77-7336-5b35-81ad-4fa4ce89a46a.events.jsonl.gz: 69 events, 2026-11-07T21:03:29.281853Z .. 2026-11-12T23:00:14.326935Z; Handoff document review (session_01HG3TsG1dCW3NrzRqtoWuoX)
+- 388f4cdc-a10b-5122-b643-f3ac805b6143.events.jsonl.gz: 431 events, 2026-11-29T20:52:30.190147Z .. 2026-12-10T22:00:02.741120Z; Mordor MIDI (session_01HG3TsG7dMZ1BVMtt8xS7FH)
+- cse_01HG3TsFAyFeJd9hfcNfgZKt.events.jsonl.gz: 899 events, 2026-11-12T07:08:57.653065Z .. 2026-11-12T23:01:15.947429Z; Google Drive START_HERE testing in Unreal (session_01HG3TsFAyFeJd9hfcNfgZKt)
+- cse_01HG3TsHpy4BP49WDz82VNat.events.jsonl.gz: 77 events, 2026-11-12T07:05:30.204617Z .. 2026-11-12T07:08:48.674919Z; Google Drive START_HERE testing in Unreal (session_01HG3TsHpy4BP49WDz82VNat)
+- b01b27d4-4dc1-5efb-9ec3-315a389133ef.events.jsonl.gz: 266 events, 2026-11-04T00:34:41.162186Z .. 2026-11-12T23:00:19.373089Z; Git setup (session_01HG3TsHn8f8w8qmbssLNot9)
+- 65e3e2cc-c203-579d-9299-e60897903931.events.jsonl.gz: 33 events, 2026-11-09T00:52:21.225139Z .. 2026-11-12T23:00:23.491483Z; Supercheap model testing (session_01HG3TsGQ73uDJNe1Niu9UCb)
+- session_01HG3TsG7dMZ1BVMtt8xS7FH.events.jsonl.gz: 1 events, 2026-11-29T20:53:39.045460Z .. 2026-11-29T20:53:39.045460Z; stray event(s) for Mordor
+- session_01HG3TsHNw8eJL6tnbkf1KJW.events.jsonl.gz: 9 events, 2026-11-09T03:32:33.908961Z .. 2026-11-09T03:32:35.167542Z; stray events for Assignment #4 prep
