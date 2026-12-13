@@ -63,7 +63,7 @@ Inferred, not directly measured:
 - No second pass on any file (none failed). I did not try other pipeline settings ("Combine" variants, import scale, import offsets).
 - Raw track key counts: `get_raw_track_*_data` returned 0 keys for every track (compressed data only), so the per-key frame counts and the "last key equals first key" loop-hitch question are **not measured**; only the frame count and length above.
 - Facing direction and the sign of the Z mapping: not measured (see 4).
-- No render/thumbnail: the run was `-nullrhi`, so there is **no visual confirmation** that the green ball looks hidden, translucent or scaled, only numbers.
+- Visuals: the numeric run above was `-nullrhi`, so it had no images. A second, rendered pass was added afterwards; see section 7.
 - Bone parent hierarchy: not read.
 - glTF pipeline per-translator stack in project settings: not fully read.
 - Did not enumerate every enabled plugin; did not test GPU/RHI-dependent behavior; did not test reimport, or import into an already-open editor.
@@ -75,7 +75,24 @@ Inferred, not directly measured:
 - [Interchange glTF importer truncates bone influences to 4 per vertex](https://forums.unrealengine.com/t/interchange-gltf-importer-truncates-skeletal-mesh-bone-influences-to-4-per-vertex/2745391). Not exercised.
 - [GLTF Exporter Plugin Update to Support Khronos and Custom Extensions](https://forums.unrealengine.com/t/gltf-exporter-plugin-update-to-support-khronos-and-custom-extensions/2648898). A thread that, per the search summary, said `KHR_animation_pointer` was not planned for import/export (date unclear; not verified here).
 
-## 7. Files
+## 7. Visual check (rendered afterwards)
+32 stills, one contact sheet per canary. Images: `renders_pie/` (full size, 640x480); sheets: `contact_sheets/<canary>_sheet.png`. The observations below are from me looking at the images (qualitative); the numbers in section 2 are the measurements.
+
+How they were made: real rendering (D3D12, offscreen, no window; no Computer Use) in UE 5.8.3. A startup script in the throwaway project builds a small room (floor, two walls, two directional lights, a sky light), spawns one skeletal-mesh actor per canary clip, starts a **play-in-editor world** (the plain editor world did not update the animation pose in this mode), freezes each clip at a chosen time, and saves a scene-capture frame (final colour). Two things went wrong on the way, and are worth knowing: (1) the play world's capture camera writes to its own copy of the render target, so exporting the original gave stale/empty images; (2) the first captures showed Unreal's placeholder checker material until shaders had finished compiling, so a 20-40 s warm-up is used. Verified before trusting the frames: bone positions read back at each time (c1 Hips height 15, 16.01, 14.0 at t=0, 0.5, 1.5, matching the animation) and all 32 images have different hashes.
+
+What the images show:
+- **c1, c2:** the body and arm move between times; c2 `Spin` turns the whole body (about 90 degrees at 0.375 s, 180 at 0.75 s).
+- **c3:** the **red tip** ball (not the green one) swells at 0.375 s and nearly vanishes at 1.125 s. Matches the measured `Tip` scale (1.8 and 0.2).
+- **c4a, c4b:** the green ball is invisible in `Idle` and at t=0 of `Appear`, a speck at 0.375 s, then grows (0.75 s, 1.125 s). **The two files look the same in every frame**, including c4b (micro-scale bind joint), even though Unreal reported its skeleton reference-pose scale as 1.0.
+- **c5:** the green ball is see-through (floor and wall visible through it), consistent with Translucent / alpha 0.4.
+- **c6a, c6b:** the green ball looks the same at `Fade` t=0 and t=0.75 s: **no fade in either file**, as measured. (Their material is Translucent with alpha 1.0, so it looks opaque.)
+- **c7:** the green ball slides sideways away from the body at 0.375 s and ends up in front of the body at 1.125 s (about +/-30 cm, along Unreal Y).
+
+Limits: still frames only (no video); three to five times per clip, not a continuous playback; one camera angle; I did not check that the facing direction of "front" is correct (still open from section 5).
+
+Not committed: `images/` and `renders/` hold earlier test frames from before the pose worked (their poses are identical or wrong). They are leftovers on disk and should be ignored. I could not delete `images/` (the tool blocked removal of that path).
+
+## 8. Files
 - `measured_default.json`: all per-file measurements (assets, bones, animation samples, materials with parent/blend chain).
 - `pipeline_defaults_default.json`, `engine_gltf_materials_default.json`.
 - `logs/<canary>.log`: verbatim per-file log slices; `logs/_full_headless_run.log`: the whole run.
