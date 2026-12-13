@@ -1,0 +1,12 @@
+[2026.12.13-20.48.44:374][  2]LogPython: CANARY_BEGIN c7_translation_channel_non_root default
+[2026.12.13-20.48.44:378][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c7_translation_channel_non_root.glb]
+[2026.12.13-20.48.44:407][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c7_translation_channel_non_root/c7_translation_channel_non_root/SkeletalMeshes/c7_translation_channel_non_rootIdle.c7_translation_channel_non_rootIdle (Required Memory Estimate: 0.22 MB)
+[2026.12.13-20.48.44:408][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c7_translation_channel_non_root/c7_translation_channel_non_root/SkeletalMeshes/c7_translation_channel_non_rootIdle.c7_translation_channel_non_rootIdle, at AnimationSequence/60bdc2d9615d1a8551f3e4b2f1c5daee57514ac7
+[2026.12.13-20.48.44:409][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c7_translation_channel_non_root/c7_translation_channel_non_root/SkeletalMeshes/c7_translation_channel_non_rootSlide.c7_translation_channel_non_rootSlide (Required Memory Estimate: 0.21 MB)
+[2026.12.13-20.48.44:410][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c7_translation_channel_non_root/c7_translation_channel_non_root/SkeletalMeshes/c7_translation_channel_non_rootSlide.c7_translation_channel_non_rootSlide, at AnimationSequence/cb6d45effc82a2b5994a4f2b28c54b21e3ad88d2
+[2026.12.13-20.48.44:439][  2]LogSkeletalMesh: Building Skeletal Mesh c7_translation_channel_non_root...
+[2026.12.13-20.48.44:443][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c7_translation_channel_non_root/c7_translation_channel_non_root/SkeletalMeshes/c7_translation_channel_non_root.c7_translation_channel_non_root
+[2026.12.13-20.48.44:448][  2]LogWorld: UWorld::CleanupWorld for World_2, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.44:448][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.44:452][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c7_translation_channel_non_root.glb]
+[2026.12.13-20.48.44:452][  2]LogPython: CANARY_END c7_translation_channel_non_root

@@ -1,0 +1,12 @@
+[2026.12.13-20.48.44:675][  2]LogPython: CANARY_BEGIN c3_scale_channel default
+[2026.12.13-20.48.44:678][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c3_scale_channel.glb]
+[2026.12.13-20.48.44:706][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c3_scale_channel/c3_scale_channel/SkeletalMeshes/c3_scale_channelIdle.c3_scale_channelIdle (Required Memory Estimate: 0.22 MB)
+[2026.12.13-20.48.44:707][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c3_scale_channel/c3_scale_channel/SkeletalMeshes/c3_scale_channelIdle.c3_scale_channelIdle, at AnimationSequence/ba688dcfb9e5da3f1b30653b03c88836612e60e8
+[2026.12.13-20.48.44:708][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c3_scale_channel/c3_scale_channel/SkeletalMeshes/c3_scale_channelPulse.c3_scale_channelPulse (Required Memory Estimate: 0.21 MB)
+[2026.12.13-20.48.44:709][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c3_scale_channel/c3_scale_channel/SkeletalMeshes/c3_scale_channelPulse.c3_scale_channelPulse, at AnimationSequence/a1d6b597674befc33c6ba1c86873ee7418e72a42
+[2026.12.13-20.48.44:739][  2]LogSkeletalMesh: Building Skeletal Mesh c3_scale_channel...
+[2026.12.13-20.48.44:743][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c3_scale_channel/c3_scale_channel/SkeletalMeshes/c3_scale_channel.c3_scale_channel
+[2026.12.13-20.48.44:747][  2]LogWorld: UWorld::CleanupWorld for World_5, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.44:748][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.44:751][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c3_scale_channel.glb]
+[2026.12.13-20.48.44:752][  2]LogPython: CANARY_END c3_scale_channel

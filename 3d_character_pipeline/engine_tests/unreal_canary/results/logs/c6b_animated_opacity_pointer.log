@@ -1,0 +1,164 @@
+[2026.12.13-20.48.44:998][  2]LogPython: CANARY_BEGIN c6b_animated_opacity_pointer default
+[2026.12.13-20.48.45:002][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c6b_animated_opacity_pointer.glb]
+[2026.12.13-20.48.45:003][  2]LogOutputDevice: Warning: 
+
+Script Stack (1 frames) :
+/Script/InterchangeEngine.InterchangeManager.ImportAsset
+
+[2026.12.13-20.48.45:103][  2]LogStats: FPlatformStackWalk::StackWalkAndDump -  0.099 s
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: === Handled ensure: ===
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: 
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: Ensure condition failed: NodeIndex != INDEX_NONE  [File:D:\build\++UE5\Sync\Engine\Plugins\Interchange\Runtime\Source\Parsers\GLTFCore\Private\GLTF\GLTFReader.cpp] [Line: 691] 
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: 
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: Stack: 
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd19ff522 UnrealEditor-GLTFCore.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd19ef09e UnrealEditor-GLTFCore.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd19f614f UnrealEditor-GLTFCore.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x0000019d1872d141 UnrealEditor-InterchangeImport.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe7cbbcf7c UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdf717bb1a UnrealEditor-InterchangeCore.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdf71e6b98 UnrealEditor-InterchangeCore.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdf717b19b UnrealEditor-InterchangeCore.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe4ebaa710 UnrealEditor-Core.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdf71f2c12 UnrealEditor-InterchangeCore.dll!UnknownFunction []
+[2026.12.13-20.48.45:103][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe7cbc246b UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe7cbe9e6a UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe7cbc8843 UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe7cbec55c UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe83217b2c UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe835919b2 UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6ca5863 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6cf473e UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6cf384e UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6cf5a95 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6c0937e UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdec5f1263 python311.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdec5f48df python311.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdec5f60b2 python311.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdec6556bf python311.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdec6570bf python311.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6c8fa48 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6cbbe80 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6c90058 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdd6c50894 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffdfff628bb UnrealEditor-UnrealEd.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe49c529f5 UnrealEditor-Engine.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe0052be1a UnrealEditor-UnrealEd.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ffe01097696 UnrealEditor-UnrealEd.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ff7b8692779 UnrealEditor-Cmd.exe!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ff7b867c4ac UnrealEditor-Cmd.exe!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ff7b867c5ba UnrealEditor-Cmd.exe!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ff7b8681256 UnrealEditor-Cmd.exe!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ff7b8695c74 UnrealEditor-Cmd.exe!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007ff7b869838a UnrealEditor-Cmd.exe!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007fff3c86dda7 KERNEL32.DLL!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: [Callstack] 0x00007fff3def9c5c ntdll.dll!UnknownFunction []
+[2026.12.13-20.48.45:104][  2]LogOutputDevice: Error: 
+[2026.12.13-20.48.45:111][  2]LogStats:                SubmitErrorReport -  0.000 s
+[2026.12.13-20.48.45:279][  2]LogAssetRegistry: Display: Asset registry cache written as 118.4 MiB to ../../../../../../UnrealCanary/CanaryProj/Intermediate/CachedAssetRegistry/CachedAssetRegistry_*.ref
+[2026.12.13-20.48.45:292][  2]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.13-20.48.45:292][  2]LogAssetRegistry: Display:   CachedAssetRegistry_0_E6C6FA3E48412F7E393B0A920329EF44.bin: deleted (orphaned, unreferenced by any .ref)
+[2026.12.13-20.48.45:293][  2]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 1 orphans deleted, 0 orphans locked (kept)
+[2026.12.13-20.48.47:092][  2]LogStats:                    SendNewReport -  1.981 s
+[2026.12.13-20.48.47:092][  2]LogStats:             FDebug::EnsureFailed -  2.088 s
+[2026.12.13-20.48.47:094][  2]EnsureFailed: Error: Ensure condition failed: NodeIndex != INDEX_NONE  [File:D:\build\++UE5\Sync\Engine\Plugins\Interchange\Runtime\Source\Parsers\GLTFCore\Private\GLTF\GLTFReader.cpp] [Line: 691] 
+
+
+
+Stack: 
+
+0x00007ffdd19ff522 UnrealEditor-GLTFCore.dll!UnknownFunction []
+
+0x00007ffdd19ef09e UnrealEditor-GLTFCore.dll!UnknownFunction []
+
+0x00007ffdd19f614f UnrealEditor-GLTFCore.dll!UnknownFunction []
+
+0x0000019d1872d141 UnrealEditor-InterchangeImport.dll!UnknownFunction []
+
+0x00007ffe7cbbcf7c UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+
+0x00007ffdf717bb1a UnrealEditor-InterchangeCore.dll!UnknownFunction []
+
+0x00007ffdf71e6b98 UnrealEditor-InterchangeCore.dll!UnknownFunction []
+
+0x00007ffdf717b19b UnrealEditor-InterchangeCore.dll!UnknownFunction []
+
+0x00007ffe4ebaa710 UnrealEditor-Core.dll!UnknownFunction []
+
+0x00007ffdf71f2c12 UnrealEditor-InterchangeCore.dll!UnknownFunction []
+
+0x00007ffe7cbc246b UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+
+0x00007ffe7cbe9e6a UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+
+0x00007ffe7cbc8843 UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+
+0x00007ffe7cbec55c UnrealEditor-InterchangeEngine.dll!UnknownFunction []
+
+0x00007ffe83217b2c UnrealEditor-CoreUObject.dll!UnknownFunction []
+
+0x00007ffe835919b2 UnrealEditor-CoreUObject.dll!UnknownFunction []
+
+0x00007ffdd6ca5863 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdd6cf473e UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdd6cf384e UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdd6cf5a95 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdd6c0937e UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdec5f1263 python311.dll!UnknownFunction []
+
+0x00007ffdec5f48df python311.dll!UnknownFunction []
+
+0x00007ffdec5f60b2 python311.dll!UnknownFunction []
+
+0x00007ffdec6556bf python311.dll!UnknownFunction []
+
+0x00007ffdec6570bf python311.dll!UnknownFunction []
+
+0x00007ffdd6c8fa48 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdd6cbbe80 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdd6c90058 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdd6c50894 UnrealEditor-PythonScriptPlugin.dll!UnknownFunction []
+
+0x00007ffdfff628bb UnrealEditor-UnrealEd.dll!UnknownFunction []
+
+0x00007ffe49c529f5 UnrealEditor-Engine.dll!UnknownFunction []
+
+0x00007ffe0052be1a UnrealEditor-UnrealEd.dll!UnknownFunction []
+
+0x00007ffe01097696 UnrealEditor-UnrealEd.dll!UnknownFunction []
+
+0x00007ff7b8692779 UnrealEditor-Cmd.exe!UnknownFunction []
+
+0x00007ff7b867c4ac UnrealEditor-Cmd.exe!UnknownFunction []
+
+0x00007ff7b867c5ba UnrealEditor-Cmd.exe!UnknownFunction []
+
+0x00007ff7b8681256 UnrealEditor-Cmd.exe!UnknownFunction []
+
+0x00007ff7b8695c74 UnrealEditor-Cmd.exe!UnknownFunction []
+
+0x00007ff7b869838a UnrealEditor-Cmd.exe!UnknownFunction []
+
+0x00007fff3c86dda7 KERNEL32.DLL!UnknownFunction []
+
+0x00007fff3def9c5c ntdll.dll!UnknownFunction []
+
+
+[2026.12.13-20.48.47:123][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c6b_animated_opacity_pointer/c6b_animated_opacity_pointer/SkeletalMeshes/c6b_animated_opacity_pointerIdle.c6b_animated_opacity_pointerIdle (Required Memory Estimate: 0.22 MB)
+[2026.12.13-20.48.47:124][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c6b_animated_opacity_pointer/c6b_animated_opacity_pointer/SkeletalMeshes/c6b_animated_opacity_pointerIdle.c6b_animated_opacity_pointerIdle, at AnimationSequence/9e0a0a849cfb5cc5b571ec28e72a6a6d2e1700a0
+[2026.12.13-20.48.47:125][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c6b_animated_opacity_pointer/c6b_animated_opacity_pointer/SkeletalMeshes/c6b_animated_opacity_pointerFade.c6b_animated_opacity_pointerFade (Required Memory Estimate: 0.20 MB)
+[2026.12.13-20.48.47:126][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c6b_animated_opacity_pointer/c6b_animated_opacity_pointer/SkeletalMeshes/c6b_animated_opacity_pointerFade.c6b_animated_opacity_pointerFade, at AnimationSequence/c7d302c4c0207695850adc5d2d4abd94eedc7a9b
+[2026.12.13-20.48.47:156][  2]LogSkeletalMesh: Building Skeletal Mesh c6b_animated_opacity_pointer...
+[2026.12.13-20.48.47:160][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c6b_animated_opacity_pointer/c6b_animated_opacity_pointer/SkeletalMeshes/c6b_animated_opacity_pointer.c6b_animated_opacity_pointer
+[2026.12.13-20.48.47:165][  2]LogWorld: UWorld::CleanupWorld for World_8, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.47:165][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.47:169][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c6b_animated_opacity_pointer.glb]
+[2026.12.13-20.48.47:169][  2]LogPython: CANARY_END c6b_animated_opacity_pointer

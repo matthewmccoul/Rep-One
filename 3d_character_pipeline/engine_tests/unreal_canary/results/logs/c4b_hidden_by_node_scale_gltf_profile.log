@@ -1,0 +1,12 @@
+[2026.12.13-20.48.44:572][  2]LogPython: CANARY_BEGIN c4b_hidden_by_node_scale_gltf_profile default
+[2026.12.13-20.48.44:575][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c4b_hidden_by_node_scale_gltf_profile.glb]
+[2026.12.13-20.48.44:604][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c4b_hidden_by_node_scale_gltf_profile/c4b_hidden_by_node_scale_gltf_profile/SkeletalMeshes/c4b_hidden_by_node_scale_gltf_profileIdle.c4b_hidden_by_node_scale_gltf_profileIdle (Required Memory Estimate: 0.23 MB)
+[2026.12.13-20.48.44:605][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c4b_hidden_by_node_scale_gltf_profile/c4b_hidden_by_node_scale_gltf_profile/SkeletalMeshes/c4b_hidden_by_node_scale_gltf_profileIdle.c4b_hidden_by_node_scale_gltf_profileIdle, at AnimationSequence/f3b7bc69cd25c9dd21d662b66721cd6048a879bb
+[2026.12.13-20.48.44:606][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c4b_hidden_by_node_scale_gltf_profile/c4b_hidden_by_node_scale_gltf_profile/SkeletalMeshes/c4b_hidden_by_node_scale_gltf_profileAppear.c4b_hidden_by_node_scale_gltf_profileAppear (Required Memory Estimate: 0.21 MB)
+[2026.12.13-20.48.44:607][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c4b_hidden_by_node_scale_gltf_profile/c4b_hidden_by_node_scale_gltf_profile/SkeletalMeshes/c4b_hidden_by_node_scale_gltf_profileAppear.c4b_hidden_by_node_scale_gltf_profileAppear, at AnimationSequence/0a5bd15c850231aa024299c9e35c49668f9829c3
+[2026.12.13-20.48.44:636][  2]LogSkeletalMesh: Building Skeletal Mesh c4b_hidden_by_node_scale_gltf_profile...
+[2026.12.13-20.48.44:640][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c4b_hidden_by_node_scale_gltf_profile/c4b_hidden_by_node_scale_gltf_profile/SkeletalMeshes/c4b_hidden_by_node_scale_gltf_profile.c4b_hidden_by_node_scale_gltf_profile
+[2026.12.13-20.48.44:645][  2]LogWorld: UWorld::CleanupWorld for World_4, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.44:645][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.44:648][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c4b_hidden_by_node_scale_gltf_profile.glb]
+[2026.12.13-20.48.44:648][  2]LogPython: CANARY_END c4b_hidden_by_node_scale_gltf_profile

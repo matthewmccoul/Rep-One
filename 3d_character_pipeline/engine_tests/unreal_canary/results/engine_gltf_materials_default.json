@@ -1,0 +1,243 @@
+{
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_IOR/MF_IOR": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_ScaleNormal/MF_ScaleNormal": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear/T_Anisotropy_Direction_Linear": {
+    "class": "Texture2D"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_SpecularAnisotropy/MF_SpecularAnisotropy": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/Textures/T_Generic_N/T_Generic_N": {
+    "class": "Texture2D"
+  },
+  "/InterchangeAssets/gltf/Textures/T_White_Linear/T_White_Linear": {
+    "class": "Texture2D"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_MetallicRoughness/MF_MetallicRoughness": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Occlusion/MF_Occlusion": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/Textures/T_White_srgb/T_White_srgb": {
+    "class": "Texture2D"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_BaseColor/MF_BaseColor": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Emissive/MF_Emissive": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Specular/MF_Specular": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Iridescence/MF_Iridescence": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_RotateNormals_TS/MF_RotateNormals_TS": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Normals/MF_Normals": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_RotateV2/MF_RotateV2": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_TransformUVs/MF_TransformUVs": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialBodies/MF_Default_Body/MF_Default_Body": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialBodies/MF_Unlit_Body/MF_Unlit_Body": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Clearcoat/MF_Clearcoat": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialBodies/MF_ClearCoat_Body/MF_ClearCoat_Body": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Sheen/MF_Sheen": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialBodies/MF_Sheen_Body/MF_Sheen_Body": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Fresnel_DS/MF_Fresnel_DS": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Transmission/MF_Transmission": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_Temporal_Blur/MF_Temporal_Blur": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialBodies/MF_Transmission_Body/MF_Transmission_Body": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_DiffuseSpecGloss/MF_DiffuseSpecGloss": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_MaxComponentValue/MF_MaxComponentValue": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_PerceivedBrightness/MF_PerceivedBrightness": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_SpecGlossToMetalRoughness/MF_SpecGlossToMetalRoughness": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialBodies/MF_SpecularGlossiness_Body/MF_SpecularGlossiness_Body": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/M_Default/M_Default": {
+    "class": "Material",
+    "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque/MI_Default_Opaque": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Mask/MI_Default_Mask": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend/MI_Default_Blend": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/M_Unlit/M_Unlit": {
+    "class": "Material",
+    "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Unlit_Opaque/MI_Unlit_Opaque": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Unlit_Mask/MI_Unlit_Mask": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Unlit_Blend/MI_Unlit_Blend": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/M_ClearCoat/M_ClearCoat": {
+    "class": "Material",
+    "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_ClearCoat_Opaque/MI_ClearCoat_Opaque": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_ClearCoat_Mask/MI_ClearCoat_Mask": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_ClearCoat_Blend/MI_ClearCoat_Blend": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/M_Sheen/M_Sheen": {
+    "class": "Material",
+    "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Sheen_Opaque/MI_Sheen_Opaque": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Sheen_Mask/MI_Sheen_Mask": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Sheen_Blend/MI_Sheen_Blend": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/M_Transmission/M_Transmission": {
+    "class": "Material",
+    "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Transmission/MI_Transmission": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/M_SpecularGlossiness/M_SpecularGlossiness": {
+    "class": "Material",
+    "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_SpecularGlossiness_Opaque/MI_SpecularGlossiness_Opaque": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_SpecularGlossiness_Mask/MI_SpecularGlossiness_Mask": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_SpecularGlossiness_Blend/MI_SpecularGlossiness_Blend": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque_DS/MI_Default_Opaque_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Mask_DS/MI_Default_Mask_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend_DS/MI_Default_Blend_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Unlit_Opaque_DS/MI_Unlit_Opaque_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Unlit_Mask_DS/MI_Unlit_Mask_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Unlit_Blend_DS/MI_Unlit_Blend_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_ClearCoat_Opaque_DS/MI_ClearCoat_Opaque_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_ClearCoat_Mask_DS/MI_ClearCoat_Mask_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_ClearCoat_Blend_DS/MI_ClearCoat_Blend_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Sheen_Opaque_DS/MI_Sheen_Opaque_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Sheen_Mask_DS/MI_Sheen_Mask_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Sheen_Blend_DS/MI_Sheen_Blend_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_Transmission_DS/MI_Transmission_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_SpecularGlossiness_Opaque_DS/MI_SpecularGlossiness_Opaque_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_SpecularGlossiness_Mask_DS/MI_SpecularGlossiness_Mask_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/MaterialInstances/MI_SpecularGlossiness_Blend_DS/MI_SpecularGlossiness_Blend_DS": {
+    "class": "MaterialInstanceConstant"
+  },
+  "/InterchangeAssets/gltf/PerceivedBrightness/PerceivedBrightness": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/SpecGlossToMetalRoughness/SpecGlossToMetalRoughness": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/MaterialFunctions/MF_TransmissionOpacity/MF_TransmissionOpacity": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/Substrate/EGLTFAlphaMode/EGLTFAlphaMode": {
+    "class": "UserDefinedEnum"
+  },
+  "/InterchangeAssets/gltf/Substrate/MF_GLTFPBR/MF_GLTFPBR": {
+    "class": "MaterialFunction"
+  },
+  "/InterchangeAssets/gltf/Substrate/M_GLTF/M_GLTF": {
+    "class": "Material",
+    "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+  },
+  "/InterchangeAssets/gltf/Textures/T_Black_srgb/T_Black_srgb": {
+    "class": "Texture2D"
+  },
+  "/InterchangeAssets/gltf/Textures/T_Gray_Linear/T_Gray_Linear": {
+    "class": "Texture2D"
+  }
+}

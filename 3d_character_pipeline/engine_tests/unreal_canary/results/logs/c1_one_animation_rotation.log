@@ -1,0 +1,13 @@
+[2026.12.13-20.48.44:043][  2]LogPython: CANARY_BEGIN c1_one_animation_rotation default
+[2026.12.13-20.48.44:043][  2]LogStreaming: Display: FlushAsyncLoading(432): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.13-20.48.44:186][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c1_one_animation_rotation.glb]
+[2026.12.13-20.48.44:197][  2]LogInterchangePipeline: The Interchange mesh pipeline does not include build property bOptimizeForInstancing.
+[2026.12.13-20.48.44:197][  2]LogInterchangePipeline: UInterchangeGenericMeshPipeline: The generic pipeline does not cover all skeletal mesh build options.
+[2026.12.13-20.48.44:222][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c1_one_animation_rotation/c1_one_animation_rotation/SkeletalMeshes/c1_one_animation_rotation_Anim.c1_one_animation_rotation_Anim (Required Memory Estimate: 0.22 MB)
+[2026.12.13-20.48.44:224][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c1_one_animation_rotation/c1_one_animation_rotation/SkeletalMeshes/c1_one_animation_rotation_Anim.c1_one_animation_rotation_Anim, at AnimationSequence/47869c698805902967d149736947293452bf8afe
+[2026.12.13-20.48.44:246][  2]LogSkeletalMesh: Building Skeletal Mesh c1_one_animation_rotation...
+[2026.12.13-20.48.44:251][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c1_one_animation_rotation/c1_one_animation_rotation/SkeletalMeshes/c1_one_animation_rotation.c1_one_animation_rotation
+[2026.12.13-20.48.44:256][  2]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.44:256][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.44:260][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c1_one_animation_rotation.glb]
+[2026.12.13-20.48.44:260][  2]LogPython: CANARY_END c1_one_animation_rotation

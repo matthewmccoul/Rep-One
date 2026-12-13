@@ -1,0 +1,14 @@
+[2026.12.13-20.48.44:273][  2]LogPython: CANARY_BEGIN c2_three_animations default
+[2026.12.13-20.48.44:276][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c2_three_animations.glb]
+[2026.12.13-20.48.44:305][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c2_three_animations/c2_three_animations/SkeletalMeshes/c2_three_animationsIdle.c2_three_animationsIdle (Required Memory Estimate: 0.22 MB)
+[2026.12.13-20.48.44:307][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c2_three_animations/c2_three_animations/SkeletalMeshes/c2_three_animationsIdle.c2_three_animationsIdle, at AnimationSequence/dc12a78720391605ddbb1ca449f35d82b8566983
+[2026.12.13-20.48.44:307][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c2_three_animations/c2_three_animations/SkeletalMeshes/c2_three_animationsWave.c2_three_animationsWave (Required Memory Estimate: 0.21 MB)
+[2026.12.13-20.48.44:309][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c2_three_animations/c2_three_animations/SkeletalMeshes/c2_three_animationsWave.c2_three_animationsWave, at AnimationSequence/e0ca0a10f4eb51104165f6ad7f80432b66a74633
+[2026.12.13-20.48.44:310][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c2_three_animations/c2_three_animations/SkeletalMeshes/c2_three_animationsSpin.c2_three_animationsSpin (Required Memory Estimate: 0.20 MB)
+[2026.12.13-20.48.44:311][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c2_three_animations/c2_three_animations/SkeletalMeshes/c2_three_animationsSpin.c2_three_animationsSpin, at AnimationSequence/53a1b452c35067e3fce3a3fc9c4c791b78ff3875
+[2026.12.13-20.48.44:344][  2]LogSkeletalMesh: Building Skeletal Mesh c2_three_animations...
+[2026.12.13-20.48.44:348][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c2_three_animations/c2_three_animations/SkeletalMeshes/c2_three_animations.c2_three_animations
+[2026.12.13-20.48.44:352][  2]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.44:352][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.44:357][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c2_three_animations.glb]
+[2026.12.13-20.48.44:357][  2]LogPython: CANARY_END c2_three_animations

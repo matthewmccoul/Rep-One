@@ -1,0 +1,10 @@
+[2026.12.13-20.48.44:781][  2]LogPython: CANARY_BEGIN c5_static_translucent_material default
+[2026.12.13-20.48.44:785][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c5_static_translucent_material.glb]
+[2026.12.13-20.48.44:813][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c5_static_translucent_material/c5_static_translucent_material/SkeletalMeshes/c5_static_translucent_material_Anim.c5_static_translucent_material_Anim (Required Memory Estimate: 0.22 MB)
+[2026.12.13-20.48.44:814][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c5_static_translucent_material/c5_static_translucent_material/SkeletalMeshes/c5_static_translucent_material_Anim.c5_static_translucent_material_Anim, at AnimationSequence/c3dacfefedb4fec177c53c0021b9df3265241f68
+[2026.12.13-20.48.44:839][  2]LogSkeletalMesh: Building Skeletal Mesh c5_static_translucent_material...
+[2026.12.13-20.48.44:843][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c5_static_translucent_material/c5_static_translucent_material/SkeletalMeshes/c5_static_translucent_material.c5_static_translucent_material
+[2026.12.13-20.48.44:848][  2]LogWorld: UWorld::CleanupWorld for World_6, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.44:848][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.44:851][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c5_static_translucent_material.glb]
+[2026.12.13-20.48.44:851][  2]LogPython: CANARY_END c5_static_translucent_material

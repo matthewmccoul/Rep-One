@@ -1,0 +1,12 @@
+[2026.12.13-20.48.44:882][  2]LogPython: CANARY_BEGIN c6a_animated_opacity_sidecar_only default
+[2026.12.13-20.48.44:886][  2]LogInterchangeEngine: Display: Interchange start importing source [C:/UnrealCanary/canary_copy/c6a_animated_opacity_sidecar_only.glb]
+[2026.12.13-20.48.44:914][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c6a_animated_opacity_sidecar_only/c6a_animated_opacity_sidecar_only/SkeletalMeshes/c6a_animated_opacity_sidecar_onlyIdle.c6a_animated_opacity_sidecar_onlyIdle (Required Memory Estimate: 0.22 MB)
+[2026.12.13-20.48.44:916][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c6a_animated_opacity_sidecar_only/c6a_animated_opacity_sidecar_only/SkeletalMeshes/c6a_animated_opacity_sidecar_onlyIdle.c6a_animated_opacity_sidecar_onlyIdle, at AnimationSequence/78302491a6b7468f8eb6351116539ba3f31a8bdf
+[2026.12.13-20.48.44:916][  2]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Canary_default/c6a_animated_opacity_sidecar_only/c6a_animated_opacity_sidecar_only/SkeletalMeshes/c6a_animated_opacity_sidecar_onlyFade.c6a_animated_opacity_sidecar_onlyFade (Required Memory Estimate: 0.20 MB)
+[2026.12.13-20.48.44:917][  2]LogAnimationCompression: Display: Storing compressed animation data for /Game/Canary_default/c6a_animated_opacity_sidecar_only/c6a_animated_opacity_sidecar_only/SkeletalMeshes/c6a_animated_opacity_sidecar_onlyFade.c6a_animated_opacity_sidecar_onlyFade, at AnimationSequence/ef23b13ac8120c0a02cfef848250f236652de531
+[2026.12.13-20.48.44:947][  2]LogSkeletalMesh: Building Skeletal Mesh c6a_animated_opacity_sidecar_only...
+[2026.12.13-20.48.44:951][  2]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/Canary_default/c6a_animated_opacity_sidecar_only/c6a_animated_opacity_sidecar_only/SkeletalMeshes/c6a_animated_opacity_sidecar_only.c6a_animated_opacity_sidecar_only
+[2026.12.13-20.48.44:956][  2]LogWorld: UWorld::CleanupWorld for World_7, bSessionEnded=true, bCleanupResources=true
+[2026.12.13-20.48.44:956][  2]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.13-20.48.44:960][  2]LogInterchangeEngine: Display: Interchange import completed [C:/UnrealCanary/canary_copy/c6a_animated_opacity_sidecar_only.glb]
+[2026.12.13-20.48.44:960][  2]LogPython: CANARY_END c6a_animated_opacity_sidecar_only
