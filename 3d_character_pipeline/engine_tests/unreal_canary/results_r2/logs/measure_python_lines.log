@@ -1,0 +1,28 @@
+[2026.12.14-01.26.51:937][  0]LogPython: Python enabled via IPythonScriptPlugin::ForceEnablePythonAtRuntime: D:\build\++UE5\Sync\Engine\Plugins\Experimental\PythonScriptPlugin\Source\PythonScriptPlugin\Private\EditorUtilities\EditorPythonExecuter.cpp(193:32) void __cdecl FEditorPythonExecuter::OnStartupModule(void)
+[2026.12.14-01.26.57:360][  0]LogPython: Using Python 3.11.8
+[2026.12.14-01.26.57:512][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.14-01.27.05:233][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... started...
+[2026.12.14-01.27.05:233][  0]LogPython: CANARY startup hook idle (UNREAL_CANARY_SCRIPT not set)
+[2026.12.14-01.27.05:233][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... took 1.436 ms
+[2026.12.14-01.27.05:235][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.27.05:354][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+[2026.12.14-01.27.05:392][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 153.671 ms (total: 155.108 ms)
+[2026.12.14-01.27.05:447][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.27.05:460][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 12.799 ms (total: 167.908 ms)
+[2026.12.14-01.27.07:754][  2]LogPython: R2_BEGIN c1_one_animation_rotation
+[2026.12.14-01.27.08:297][  2]LogPython: R2_END c1_one_animation_rotation
+[2026.12.14-01.27.08:322][  2]LogPython: R2_BEGIN c8_facing_nose_on_plus_z
+[2026.12.14-01.27.08:453][  2]LogPython: R2_END c8_facing_nose_on_plus_z
+[2026.12.14-01.27.08:476][  2]LogPython: R2_BEGIN goblin_rigged
+[2026.12.14-01.27.08:926][  2]LogPython: R2_END goblin_rigged
+[2026.12.14-01.27.08:973][  2]LogPython: R2_BEGIN knight_rigged
+[2026.12.14-01.27.09:400][  2]LogPython: R2_END knight_rigged
+[2026.12.14-01.27.09:453][  2]LogPython: R2_BEGIN snowman_rigged
+[2026.12.14-01.27.09:844][  2]LogPython: R2_END snowman_rigged
+[2026.12.14-01.27.09:893][  2]LogPython: R2_BEGIN spiderbot_rigged
+[2026.12.14-01.27.11:100][  2]LogPython: R2_END spiderbot_rigged
+[2026.12.14-01.27.11:207][  2]LogPython: R2_BEGIN dragon_rigged
+[2026.12.14-01.27.12:635][  2]LogPython: R2_END dragon_rigged
+[2026.12.14-01.27.12:795][  2]LogPython: R2_BEGIN octopus_rigged
+[2026.12.14-01.27.14:262][  2]LogPython: R2_END octopus_rigged
+[2026.12.14-01.27.14:434][  2]LogPython: R2_MEASURE_DONE

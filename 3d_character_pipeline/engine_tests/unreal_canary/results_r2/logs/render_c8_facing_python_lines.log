@@ -1,0 +1,27 @@
+[2026.12.14-01.33.09:031][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
+[2026.12.14-01.33.09:031][  0]LogPython: Using Python 3.11.8
+[2026.12.14-01.33.09:105][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.14-01.33.12:259][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... started...
+[2026.12.14-01.33.12:260][  0]LogPython: CANARY startup hook armed for: C:\UnrealCanary\scripts\r2_render.py
+[2026.12.14-01.33.12:260][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... took 1.002 ms
+[2026.12.14-01.33.12:260][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.33.12:291][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 30.520 ms (total: 31.523 ms)
+[2026.12.14-01.33.12:291][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.33.12:337][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+[2026.12.14-01.33.12:349][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 57.564 ms (total: 89.088 ms)
+[2026.12.14-01.33.32:338][ 60]LogPython: Warning: C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py:24: DeprecationWarning: EditorLevelLibrary: Function 'get_editor_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.33.32:379][ 60]LogPython: Warning: r2_render.py:33: DeprecationWarning: EditorLevelLibrary: Function 'get_editor_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.33.32:485][ 60]LogPython: R2 tick callback registered
+[2026.12.14-01.33.32:962][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z_Anim.c8_facing_nose_on_plus_z_Anim (Required Memory Estimate: 0.22 MB)
+[2026.12.14-01.33.32:964][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z_Anim.c8_facing_nose_on_plus_z_Anim, at AnimationSequence/2dadcbcb996549088c97190f7c9b2c42cc7fcd1f
+[2026.12.14-01.33.33:057][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z.c8_facing_nose_on_plus_z
+[2026.12.14-01.33.33:077][ 61]LogPython: R2 c8_facing_nose_on_plus_z: mesh=c8_facing_nose_on_plus_z anims=['c8_facing_nose_on_plus_z_Anim'] chosen=1 centre=(-11.0, 14.0, 23.5) radius=46.8
+[2026.12.14-01.33.33:098][ 61]LogPython: R2 built 1 actors, 4 shots
+[2026.12.14-01.33.58:389][139]LogPython: R2 requested PIE
+[2026.12.14-01.33.59:183][140]LogPython: Warning: r2_render.py:227: DeprecationWarning: EditorLevelLibrary: Function 'get_game_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.34.11:873][179]LogPython: R2 PIE world ready: Untitled_1
+[2026.12.14-01.34.16:677][193]LogPython: R2 saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__front__f000.png
+[2026.12.14-01.34.21:334][207]LogPython: R2 saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__side__f000.png
+[2026.12.14-01.34.26:004][221]LogPython: R2 saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__top__f000.png
+[2026.12.14-01.34.30:673][235]LogPython: R2 saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__iso__f000.png
+[2026.12.14-01.34.30:869][236]LogPython: R2_RENDER_DONE

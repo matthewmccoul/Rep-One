@@ -1,0 +1,25 @@
+[2026.12.14-01.36.02:488][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
+[2026.12.14-01.36.02:488][  0]LogPython: Using Python 3.11.8
+[2026.12.14-01.36.02:562][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.14-01.36.05:700][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... started...
+[2026.12.14-01.36.05:701][  0]LogPython: CANARY startup hook armed for: C:\UnrealCanary\scripts\r2_render.py
+[2026.12.14-01.36.05:701][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... took 990 us
+[2026.12.14-01.36.05:701][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.36.05:737][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 35.267 ms (total: 36.257 ms)
+[2026.12.14-01.36.05:737][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.36.05:779][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+[2026.12.14-01.36.05:791][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 54.100 ms (total: 90.357 ms)
+[2026.12.14-01.36.25:770][ 60]LogPython: Warning: C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py:24: DeprecationWarning: EditorLevelLibrary: Function 'get_editor_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.36.25:808][ 60]LogPython: Warning: r2_render.py:33: DeprecationWarning: EditorLevelLibrary: Function 'get_editor_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.36.25:917][ 60]LogPython: R2 tick callback registered
+[2026.12.14-01.36.26:398][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z_Anim.c8_facing_nose_on_plus_z_Anim (Required Memory Estimate: 0.22 MB)
+[2026.12.14-01.36.26:400][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z_Anim.c8_facing_nose_on_plus_z_Anim, at AnimationSequence/a835e2cb3ad4f40ef74ae4a257412c70047deb7f
+[2026.12.14-01.36.26:494][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.00s] /Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z.c8_facing_nose_on_plus_z
+[2026.12.14-01.36.26:514][ 61]LogPython: R2 c8_facing_nose_on_plus_z: mesh=c8_facing_nose_on_plus_z anims=['c8_facing_nose_on_plus_z_Anim'] chosen=1 centre=(14.0, 11.0, 23.5) radius=46.8
+[2026.12.14-01.36.26:535][ 61]LogPython: R2 built 1 actors, 2 shots
+[2026.12.14-01.36.51:837][139]LogPython: R2 requested PIE
+[2026.12.14-01.36.52:632][140]LogPython: Warning: r2_render.py:235: DeprecationWarning: EditorLevelLibrary: Function 'get_game_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.37.05:325][179]LogPython: R2 PIE world ready: Untitled_1
+[2026.12.14-01.37.10:125][194]LogPython: R2 saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__front__f000.png
+[2026.12.14-01.37.14:782][208]LogPython: R2 saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__top__f000.png
+[2026.12.14-01.37.14:996][208]LogPython: R2_RENDER_DONE

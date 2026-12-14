@@ -1,0 +1,7 @@
+tick callback registered
+c8_facing_nose_on_plus_z: mesh=c8_facing_nose_on_plus_z anims=['c8_facing_nose_on_plus_z_Anim'] chosen=1 centre=(14.0, 11.0, 23.5) radius=46.8
+built 1 actors, 2 shots
+requested PIE
+PIE world ready: Untitled_1
+saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__front__f000.png
+saved c8_facing_nose_on_plus_z__c8_facing_nose_on_plus_z_Anim__top__f000.png

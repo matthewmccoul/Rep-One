@@ -1,0 +1,218 @@
+{
+ "items": [
+  {
+   "name": "goblin_rigged",
+   "glb": "characters_glb/goblin/goblin_rigged.glb",
+   "clips": "*",
+   "fracs": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ],
+   "fracs_by_clip": {},
+   "views": [
+    "iso"
+   ],
+   "extra": [
+    {
+     "clip": "Idle",
+     "fracs": [
+      0.0
+     ],
+     "views": [
+      "front",
+      "side",
+      "back",
+      "top"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knight_rigged",
+   "glb": "characters_glb/knight/knight_rigged.glb",
+   "clips": "*",
+   "fracs": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ],
+   "fracs_by_clip": {},
+   "views": [
+    "iso"
+   ],
+   "extra": [
+    {
+     "clip": "Idle",
+     "fracs": [
+      0.0
+     ],
+     "views": [
+      "front",
+      "side",
+      "back",
+      "top"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "snowman_rigged",
+   "glb": "characters_glb/snowman/snowman_rigged.glb",
+   "clips": "*",
+   "fracs": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ],
+   "fracs_by_clip": {},
+   "views": [
+    "iso"
+   ],
+   "extra": [
+    {
+     "clip": "Idle",
+     "fracs": [
+      0.0
+     ],
+     "views": [
+      "front",
+      "side",
+      "back",
+      "top"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "spiderbot_rigged",
+   "glb": "characters_glb/spiderbot/spiderbot_rigged.glb",
+   "clips": "*",
+   "fracs": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ],
+   "fracs_by_clip": {},
+   "views": [
+    "iso"
+   ],
+   "extra": [
+    {
+     "clip": "Idle",
+     "fracs": [
+      0.0
+     ],
+     "views": [
+      "front",
+      "side",
+      "back",
+      "top"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dragon_rigged",
+   "glb": "characters_glb/dragon/dragon_rigged.glb",
+   "clips": "*",
+   "fracs": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ],
+   "fracs_by_clip": {
+    "Fire_breath": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     1.0
+    ]
+   },
+   "views": [
+    "iso"
+   ],
+   "extra": [
+    {
+     "clip": "Idle",
+     "fracs": [
+      0.0
+     ],
+     "views": [
+      "front",
+      "side",
+      "back",
+      "top"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "octopus_rigged",
+   "glb": "characters_glb/octopus/octopus_rigged.glb",
+   "clips": "*",
+   "fracs": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ],
+   "fracs_by_clip": {
+    "Jet_and_ink": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     1.0
+    ]
+   },
+   "views": [
+    "iso"
+   ],
+   "extra": [
+    {
+     "clip": "Idle",
+     "fracs": [
+      0.0
+     ],
+     "views": [
+      "front",
+      "side",
+      "back",
+      "top"
+     ]
+    }
+   ]
+  }
+ ]
+}

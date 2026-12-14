@@ -1,0 +1,172 @@
+[2026.12.14-01.37.51:566][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
+[2026.12.14-01.37.51:566][  0]LogPython: Using Python 3.11.8
+[2026.12.14-01.37.51:641][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.14-01.37.54:780][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... started...
+[2026.12.14-01.37.54:781][  0]LogPython: CANARY startup hook armed for: C:\UnrealCanary\scripts\r2_render.py
+[2026.12.14-01.37.54:781][  0]LogPython: Display: Running start-up script C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py... took 1.007 ms
+[2026.12.14-01.37.54:781][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.37.54:809][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 27.453 ms (total: 28.460 ms)
+[2026.12.14-01.37.54:809][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.14-01.37.54:850][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+[2026.12.14-01.37.54:860][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 50.664 ms (total: 79.124 ms)
+[2026.12.14-01.38.14:781][ 60]LogPython: Warning: C:/UnrealCanary/CanaryProj/Content/Python/init_unreal.py:24: DeprecationWarning: EditorLevelLibrary: Function 'get_editor_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.38.14:819][ 60]LogPython: Warning: r2_render.py:33: DeprecationWarning: EditorLevelLibrary: Function 'get_editor_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.38.14:931][ 60]LogPython: R2 tick callback registered
+[2026.12.14-01.38.15:486][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_riggedIdle.goblin_riggedIdle (Required Memory Estimate: 0.45 MB)
+[2026.12.14-01.38.15:490][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_riggedAttack.goblin_riggedAttack (Required Memory Estimate: 0.44 MB)
+[2026.12.14-01.38.15:493][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_riggedIdle.goblin_riggedIdle, at AnimationSequence/8be65dcfc8bb0929c666e26f7125da18511f4915
+[2026.12.14-01.38.15:496][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_riggedAttack.goblin_riggedAttack, at AnimationSequence/2242b9f78485337768fe8283f20d2d03a8d63616
+[2026.12.14-01.38.15:761][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.08s] /Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_rigged.goblin_rigged
+[2026.12.14-01.38.15:768][ 61]LogDerivedDataCache: C:/Users/matth/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/matth/AppData/Local/UnrealEngine/Common/DerivedDataCache/Buckets/LegacySKELETALMESH/71/1d/b4af012fd1b62dd2a9ff3ac6dd6fad3ae454.udd from '/Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_rigged.goblin_rigged'.
+[2026.12.14-01.38.15:789][ 61]LogPython: R2 goblin_rigged: mesh=goblin_rigged anims=['goblin_riggedAttack', 'goblin_riggedIdle'] chosen=2 centre=(33.0, -0.7, 61.7) radius=87.4
+[2026.12.14-01.38.15:923][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_riggedIdle.knight_riggedIdle (Required Memory Estimate: 0.44 MB)
+[2026.12.14-01.38.15:927][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_riggedScared_jump.knight_riggedScared_jump (Required Memory Estimate: 0.44 MB)
+[2026.12.14-01.38.15:929][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_riggedIdle.knight_riggedIdle, at AnimationSequence/ad8737d1de225acf4964e8418d5d449ff40eb4e5
+[2026.12.14-01.38.15:933][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_riggedScared_jump.knight_riggedScared_jump, at AnimationSequence/315fef1ce1aeb4473892c07a03a5d0325b77fa3b
+[2026.12.14-01.38.16:158][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.07s] /Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_rigged.knight_rigged
+[2026.12.14-01.38.16:184][ 61]LogPython: R2 knight_rigged: mesh=knight_rigged anims=['knight_riggedIdle', 'knight_riggedScared_jump'] chosen=2 centre=(8.0, 0.8, 101.5) radius=115.2
+[2026.12.14-01.38.16:302][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_riggedIdle.snowman_riggedIdle (Required Memory Estimate: 0.40 MB)
+[2026.12.14-01.38.16:304][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_riggedHop_and_wave.snowman_riggedHop_and_wave (Required Memory Estimate: 0.46 MB)
+[2026.12.14-01.38.16:306][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_riggedIdle.snowman_riggedIdle, at AnimationSequence/344cbb461f6e88cc7bb05fd3e203c0d2ffbc0c75
+[2026.12.14-01.38.16:312][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_riggedHop_and_wave.snowman_riggedHop_and_wave, at AnimationSequence/305b7fee749ed9ae5ea937bbb2edff8d0f038aba
+[2026.12.14-01.38.16:507][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.05s] /Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_rigged.snowman_rigged
+[2026.12.14-01.38.16:513][ 61]LogDerivedDataCache: C:/Users/matth/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/matth/AppData/Local/UnrealEngine/Common/DerivedDataCache/Buckets/LegacySKELETALMESH/cc/35/63b8abd7490fa0a98016a60733703d3b13f1.udd from '/Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_rigged.snowman_rigged'.
+[2026.12.14-01.38.16:531][ 61]LogPython: R2 snowman_rigged: mesh=snowman_rigged anims=['snowman_riggedHop_and_wave', 'snowman_riggedIdle'] chosen=2 centre=(-0.0, 0.1, 84.3) radius=123.7
+[2026.12.14-01.38.16:735][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedIdle.spiderbot_riggedIdle (Required Memory Estimate: 0.85 MB)
+[2026.12.14-01.38.16:743][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedWalk.spiderbot_riggedWalk (Required Memory Estimate: 1.20 MB)
+[2026.12.14-01.38.16:751][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedBall.spiderbot_riggedBall (Required Memory Estimate: 1.03 MB)
+[2026.12.14-01.38.16:751][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedIdle.spiderbot_riggedIdle, at AnimationSequence/bf58b3dfaa84ef07b5a2ef18e039b6bd0d6f17dd
+[2026.12.14-01.38.16:772][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedWalk.spiderbot_riggedWalk, at AnimationSequence/231e1370339ae27cdeccfba4c3e29647db77b130
+[2026.12.14-01.38.16:777][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedBall.spiderbot_riggedBall, at AnimationSequence/090fedeb1942eec3416205623e992dc6248f3f43
+[2026.12.14-01.38.17:111][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.26s] /Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_rigged.spiderbot_rigged
+[2026.12.14-01.38.17:121][ 61]LogDerivedDataCache: C:/Users/matth/AppData/Local/UnrealEngine/Common/DerivedDataCache: Move collision when writing file C:/Users/matth/AppData/Local/UnrealEngine/Common/DerivedDataCache/Buckets/LegacySKELETALMESH/a0/d8/86bb6e7991ee9a8b0bcf10598abd4ca9f5dc.udd from '/Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_rigged.spiderbot_rigged'.
+[2026.12.14-01.38.17:159][ 61]LogPython: R2 spiderbot_rigged: mesh=spiderbot_rigged anims=['spiderbot_riggedBall', 'spiderbot_riggedIdle', 'spiderbot_riggedWalk'] chosen=3 centre=(4.7, 1.5, 32.3) radius=101.7
+[2026.12.14-01.38.17:404][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_riggedIdle.dragon_riggedIdle (Required Memory Estimate: 0.81 MB)
+[2026.12.14-01.38.17:413][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_riggedFire_breath.dragon_riggedFire_breath (Required Memory Estimate: 1.22 MB)
+[2026.12.14-01.38.17:427][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_riggedIdle.dragon_riggedIdle, at AnimationSequence/e5424dc99658fb28a926009d7a2cef8209bb992f
+[2026.12.14-01.38.17:466][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_riggedFire_breath.dragon_riggedFire_breath, at AnimationSequence/5af0d14c7625ae036baf8b9ec0c8d14443f60866
+[2026.12.14-01.38.17:985][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.32s] /Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_rigged.dragon_rigged
+[2026.12.14-01.38.18:048][ 61]LogPython: R2 dragon_rigged: mesh=dragon_rigged anims=['dragon_riggedFire_breath', 'dragon_riggedIdle'] chosen=2 centre=(-20.9, -0.0, 163.7) radius=491.4
+[2026.12.14-01.38.18:307][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_riggedIdle.octopus_riggedIdle (Required Memory Estimate: 1.21 MB)
+[2026.12.14-01.38.18:318][ 61]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_riggedJet_and_ink.octopus_riggedJet_and_ink (Required Memory Estimate: 1.21 MB)
+[2026.12.14-01.38.18:353][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_riggedIdle.octopus_riggedIdle, at AnimationSequence/4c7d8972258e208b6f2f77a596d4dd5151e1606e
+[2026.12.14-01.38.18:393][ 61]LogAnimationCompression: Display: Storing compressed animation data for /Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_riggedJet_and_ink.octopus_riggedJet_and_ink, at AnimationSequence/90483c7a34f4e485de488c6a28cb325bf6bed054
+[2026.12.14-01.38.18:884][ 61]LogSkeletalMesh: Built Skeletal Mesh [0.40s] /Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_rigged.octopus_rigged
+[2026.12.14-01.38.18:937][ 61]LogPython: R2 octopus_rigged: mesh=octopus_rigged anims=['octopus_riggedIdle', 'octopus_riggedJet_and_ink'] chosen=2 centre=(0.0, 0.0, 41.3) radius=109.5
+[2026.12.14-01.38.18:955][ 61]LogPython: R2 built 13 actors, 112 shots
+[2026.12.14-01.39.03:980][198]LogPython: R2 requested PIE
+[2026.12.14-01.39.04:778][199]LogPython: Warning: r2_render.py:235: DeprecationWarning: EditorLevelLibrary: Function 'get_game_world' on 'EditorLevelLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Unreal Editor Subsystem
+[2026.12.14-01.39.17:474][238]LogPython: R2 PIE world ready: Untitled_1
+[2026.12.14-01.39.22:263][252]LogPython: R2 saved goblin_rigged__goblin_riggedAttack__iso__f000.png
+[2026.12.14-01.39.26:910][266]LogPython: R2 saved goblin_rigged__goblin_riggedAttack__iso__f020.png
+[2026.12.14-01.39.31:591][281]LogPython: R2 saved goblin_rigged__goblin_riggedAttack__iso__f040.png
+[2026.12.14-01.39.36:250][294]LogPython: R2 saved goblin_rigged__goblin_riggedAttack__iso__f060.png
+[2026.12.14-01.39.40:896][308]LogPython: R2 saved goblin_rigged__goblin_riggedAttack__iso__f080.png
+[2026.12.14-01.39.45:560][323]LogPython: R2 saved goblin_rigged__goblin_riggedAttack__iso__f100.png
+[2026.12.14-01.39.50:256][336]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__iso__f000.png
+[2026.12.14-01.39.54:910][350]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__iso__f020.png
+[2026.12.14-01.39.59:570][364]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__iso__f040.png
+[2026.12.14-01.40.04:259][378]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__iso__f060.png
+[2026.12.14-01.40.08:912][392]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__iso__f080.png
+[2026.12.14-01.40.13:579][406]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__iso__f100.png
+[2026.12.14-01.40.18:248][420]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__front__f000.png
+[2026.12.14-01.40.22:904][434]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__side__f000.png
+[2026.12.14-01.40.27:604][448]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__back__f000.png
+[2026.12.14-01.40.32:272][462]LogPython: R2 saved goblin_rigged__goblin_riggedIdle__top__f000.png
+[2026.12.14-01.40.36:936][476]LogPython: R2 saved knight_rigged__knight_riggedIdle__iso__f000.png
+[2026.12.14-01.40.41:569][490]LogPython: R2 saved knight_rigged__knight_riggedIdle__iso__f020.png
+[2026.12.14-01.40.46:232][504]LogPython: R2 saved knight_rigged__knight_riggedIdle__iso__f040.png
+[2026.12.14-01.40.50:930][518]LogPython: R2 saved knight_rigged__knight_riggedIdle__iso__f060.png
+[2026.12.14-01.40.55:577][532]LogPython: R2 saved knight_rigged__knight_riggedIdle__iso__f080.png
+[2026.12.14-01.41.00:260][546]LogPython: R2 saved knight_rigged__knight_riggedIdle__iso__f100.png
+[2026.12.14-01.41.04:906][560]LogPython: R2 saved knight_rigged__knight_riggedIdle__front__f000.png
+[2026.12.14-01.41.09:585][574]LogPython: R2 saved knight_rigged__knight_riggedIdle__side__f000.png
+[2026.12.14-01.41.14:258][588]LogPython: R2 saved knight_rigged__knight_riggedIdle__back__f000.png
+[2026.12.14-01.41.18:931][602]LogPython: R2 saved knight_rigged__knight_riggedIdle__top__f000.png
+[2026.12.14-01.41.23:586][616]LogPython: R2 saved knight_rigged__knight_riggedScared_jump__iso__f000.png
+[2026.12.14-01.41.28:265][630]LogPython: R2 saved knight_rigged__knight_riggedScared_jump__iso__f020.png
+[2026.12.14-01.41.32:937][644]LogPython: R2 saved knight_rigged__knight_riggedScared_jump__iso__f040.png
+[2026.12.14-01.41.37:594][658]LogPython: R2 saved knight_rigged__knight_riggedScared_jump__iso__f060.png
+[2026.12.14-01.41.42:272][672]LogPython: R2 saved knight_rigged__knight_riggedScared_jump__iso__f080.png
+[2026.12.14-01.41.46:909][686]LogPython: R2 saved knight_rigged__knight_riggedScared_jump__iso__f100.png
+[2026.12.14-01.41.51:604][700]LogPython: R2 saved snowman_rigged__snowman_riggedHop_and_wave__iso__f000.png
+[2026.12.14-01.41.56:266][714]LogPython: R2 saved snowman_rigged__snowman_riggedHop_and_wave__iso__f020.png
+[2026.12.14-01.42.00:920][728]LogPython: R2 saved snowman_rigged__snowman_riggedHop_and_wave__iso__f040.png
+[2026.12.14-01.42.05:587][742]LogPython: R2 saved snowman_rigged__snowman_riggedHop_and_wave__iso__f060.png
+[2026.12.14-01.42.10:277][756]LogPython: R2 saved snowman_rigged__snowman_riggedHop_and_wave__iso__f080.png
+[2026.12.14-01.42.14:907][770]LogPython: R2 saved snowman_rigged__snowman_riggedHop_and_wave__iso__f100.png
+[2026.12.14-01.42.19:586][784]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__iso__f000.png
+[2026.12.14-01.42.24:255][798]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__iso__f020.png
+[2026.12.14-01.42.28:921][812]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__iso__f040.png
+[2026.12.14-01.42.33:594][826]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__iso__f060.png
+[2026.12.14-01.42.38:264][840]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__iso__f080.png
+[2026.12.14-01.42.42:922][854]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__iso__f100.png
+[2026.12.14-01.42.47:575][868]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__front__f000.png
+[2026.12.14-01.42.52:249][882]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__side__f000.png
+[2026.12.14-01.42.56:932][896]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__back__f000.png
+[2026.12.14-01.43.01:598][910]LogPython: R2 saved snowman_rigged__snowman_riggedIdle__top__f000.png
+[2026.12.14-01.43.06:258][924]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedBall__iso__f000.png
+[2026.12.14-01.43.10:933][938]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedBall__iso__f020.png
+[2026.12.14-01.43.15:571][952]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedBall__iso__f040.png
+[2026.12.14-01.43.20:273][966]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedBall__iso__f060.png
+[2026.12.14-01.43.24:930][980]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedBall__iso__f080.png
+[2026.12.14-01.43.29:598][995]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedBall__iso__f100.png
+[2026.12.14-01.43.34:274][  8]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__iso__f000.png
+[2026.12.14-01.43.38:922][ 22]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__iso__f020.png
+[2026.12.14-01.43.43:598][ 36]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__iso__f040.png
+[2026.12.14-01.43.48:262][ 50]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__iso__f060.png
+[2026.12.14-01.43.52:939][ 65]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__iso__f080.png
+[2026.12.14-01.43.57:605][ 79]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__iso__f100.png
+[2026.12.14-01.44.02:242][ 92]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__front__f000.png
+[2026.12.14-01.44.06:928][106]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__side__f000.png
+[2026.12.14-01.44.11:601][120]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__back__f000.png
+[2026.12.14-01.44.16:285][134]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedIdle__top__f000.png
+[2026.12.14-01.44.20:913][148]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedWalk__iso__f000.png
+[2026.12.14-01.44.25:598][163]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedWalk__iso__f020.png
+[2026.12.14-01.44.30:271][177]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedWalk__iso__f040.png
+[2026.12.14-01.44.34:942][190]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedWalk__iso__f060.png
+[2026.12.14-01.44.39:614][204]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedWalk__iso__f080.png
+[2026.12.14-01.44.44:264][218]LogPython: R2 saved spiderbot_rigged__spiderbot_riggedWalk__iso__f100.png
+[2026.12.14-01.44.48:952][233]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f000.png
+[2026.12.14-01.44.53:589][246]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f010.png
+[2026.12.14-01.44.58:283][261]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f020.png
+[2026.12.14-01.45.02:920][274]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f030.png
+[2026.12.14-01.45.07:600][288]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f040.png
+[2026.12.14-01.45.12:281][302]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f050.png
+[2026.12.14-01.45.16:931][316]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f060.png
+[2026.12.14-01.45.21:584][330]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f070.png
+[2026.12.14-01.45.26:270][344]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f080.png
+[2026.12.14-01.45.30:937][358]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f090.png
+[2026.12.14-01.45.35:607][372]LogPython: R2 saved dragon_rigged__dragon_riggedFire_breath__iso__f100.png
+[2026.12.14-01.45.40:269][386]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__iso__f000.png
+[2026.12.14-01.45.44:919][400]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__iso__f020.png
+[2026.12.14-01.45.49:604][414]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__iso__f040.png
+[2026.12.14-01.45.54:262][428]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__iso__f060.png
+[2026.12.14-01.45.58:939][442]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__iso__f080.png
+[2026.12.14-01.46.03:603][456]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__iso__f100.png
+[2026.12.14-01.46.08:262][470]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__front__f000.png
+[2026.12.14-01.46.12:943][484]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__side__f000.png
+[2026.12.14-01.46.17:615][498]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__back__f000.png
+[2026.12.14-01.46.22:281][513]LogPython: R2 saved dragon_rigged__dragon_riggedIdle__top__f000.png
+[2026.12.14-01.46.26:947][526]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__iso__f000.png
+[2026.12.14-01.46.31:614][540]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__iso__f020.png
+[2026.12.14-01.46.36:275][554]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__iso__f040.png
+[2026.12.14-01.46.40:932][568]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__iso__f060.png
+[2026.12.14-01.46.45:599][582]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__iso__f080.png
+[2026.12.14-01.46.50:257][596]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__iso__f100.png
+[2026.12.14-01.46.54:942][610]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__front__f000.png
+[2026.12.14-01.46.59:611][624]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__side__f000.png
+[2026.12.14-01.47.04:279][638]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__back__f000.png
+[2026.12.14-01.47.08:948][652]LogPython: R2 saved octopus_rigged__octopus_riggedIdle__top__f000.png
+[2026.12.14-01.47.13:595][666]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f000.png
+[2026.12.14-01.47.18:268][680]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f010.png
+[2026.12.14-01.47.22:938][694]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f020.png
+[2026.12.14-01.47.27:605][708]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f030.png
+[2026.12.14-01.47.32:272][723]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f040.png
+[2026.12.14-01.47.36:953][736]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f050.png
+[2026.12.14-01.47.41:622][750]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f060.png
+[2026.12.14-01.47.46:290][764]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f070.png
+[2026.12.14-01.47.50:949][778]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f080.png
+[2026.12.14-01.47.55:610][792]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f090.png
+[2026.12.14-01.48.00:289][807]LogPython: R2 saved octopus_rigged__octopus_riggedJet_and_ink__iso__f100.png
+[2026.12.14-01.48.00:530][807]LogPython: R2_RENDER_DONE

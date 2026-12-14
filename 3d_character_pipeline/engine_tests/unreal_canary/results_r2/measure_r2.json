@@ -1,0 +1,6647 @@
+[
+ {
+  "target": "c1_one_animation_rotation",
+  "glb": "glb/c1_one_animation_rotation.glb",
+  "gltf": {
+   "num_nodes": 6,
+   "num_skins": 1,
+   "joint_count": 5,
+   "joints": {
+    "Root": null,
+    "Hips": "Root",
+    "Arm": "Hips",
+    "Tip": "Arm",
+    "Puff": "Hips"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 2.0,
+     "channels": 3,
+     "sampler_key_counts": {
+      "61": 3
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "body",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.2,
+      0.5,
+      0.9,
+      1
+     ]
+    },
+    {
+     "name": "arm",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.9,
+      0.7,
+      0.1,
+      1
+     ]
+    },
+    {
+     "name": "tip",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.9,
+      0.2,
+      0.2,
+      1
+     ]
+    },
+    {
+     "name": "puff",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.2,
+      0.9,
+      0.3,
+      1.0
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "c1_one_animation_rotation"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/arm.arm",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/body.body",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/puff.puff",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/tip.tip",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/SkeletalMeshes/c1_one_animation_rotation.c1_one_animation_rotation",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/SkeletalMeshes/c1_one_animation_rotation_Anim.c1_one_animation_rotation_Anim",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/SkeletalMeshes/c1_one_animation_rotation_PhysicsAsset.c1_one_animation_rotation_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/SkeletalMeshes/c1_one_animation_rotation_Skeleton.c1_one_animation_rotation_Skeleton",
+    "class": "Skeleton"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 1
+  },
+  "meshes": [
+   {
+    "name": "c1_one_animation_rotation",
+    "bounds_origin_cm": [
+     -11.0,
+     0.0,
+     23.5
+    ],
+    "bounds_extent_cm": [
+     31.0,
+     12.0,
+     23.5
+    ],
+    "bounds_sphere_radius_cm": 40.70934,
+    "material_slots": [
+     {
+      "slot": "body",
+      "material": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/body.body",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/body.body",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "arm",
+      "material": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/arm.arm",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/arm.arm",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "tip",
+      "material": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/tip.tip",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/tip.tip",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "puff",
+      "material": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/puff.puff",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c1_one_animation_rotation/c1_one_animation_rotation/Materials/puff.puff",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 5,
+    "bones": [
+     {
+      "bone": "Root",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hips",
+      "parent": "Root",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       20.0,
+       0.0,
+       10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tip",
+      "parent": "Arm",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -40.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Puff",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       -30.0,
+       0.0,
+       20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 5,
+   "unreal_bone_count": 5,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "c1_one_animation_rotation_Anim",
+    "length_s": 2.0,
+    "num_frames": 60,
+    "num_keys": 61,
+    "rate_scale": 1.0,
+    "track_count": 2,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 2.0,
+      "t_len_minus_1_interval": 1.96667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.10453,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.83581,
+       "bone": "Arm"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.47897,
+       "bone": "Tip"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.10453,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.83581,
+       "bone": "Arm"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.47897,
+       "bone": "Tip"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "target": "c8_facing_nose_on_plus_z",
+  "glb": "glb/c8_facing_nose_on_plus_z.glb",
+  "gltf": {
+   "num_nodes": 7,
+   "num_skins": 1,
+   "joint_count": 6,
+   "joints": {
+    "Root": null,
+    "Hips": "Root",
+    "Arm": "Hips",
+    "Tip": "Arm",
+    "Puff": "Hips",
+    "Nose": "Hips"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 2.0,
+     "channels": 3,
+     "sampler_key_counts": {
+      "61": 3
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "body",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.2,
+      0.5,
+      0.9,
+      1
+     ]
+    },
+    {
+     "name": "arm",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.9,
+      0.7,
+      0.1,
+      1
+     ]
+    },
+    {
+     "name": "tip",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.9,
+      0.2,
+      0.2,
+      1
+     ]
+    },
+    {
+     "name": "puff",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.2,
+      0.9,
+      0.3,
+      1.0
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "c8_facing_nose_on_plus_z"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/arm.arm",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/body.body",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/puff.puff",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/tip.tip",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z.c8_facing_nose_on_plus_z",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z_Anim.c8_facing_nose_on_plus_z_Anim",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z_PhysicsAsset.c8_facing_nose_on_plus_z_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/SkeletalMeshes/c8_facing_nose_on_plus_z_Skeleton.c8_facing_nose_on_plus_z_Skeleton",
+    "class": "Skeleton"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 1
+  },
+  "meshes": [
+   {
+    "name": "c8_facing_nose_on_plus_z",
+    "bounds_origin_cm": [
+     -11.0,
+     14.0,
+     23.5
+    ],
+    "bounds_extent_cm": [
+     31.0,
+     26.0,
+     23.5
+    ],
+    "bounds_sphere_radius_cm": 46.78942,
+    "material_slots": [
+     {
+      "slot": "body",
+      "material": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/body.body",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/body.body",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "arm",
+      "material": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/arm.arm",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/arm.arm",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "tip",
+      "material": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/tip.tip",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/tip.tip",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "puff",
+      "material": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/puff.puff",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/c8_facing_nose_on_plus_z/c8_facing_nose_on_plus_z/Materials/puff.puff",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 6,
+    "bones": [
+     {
+      "bone": "Root",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hips",
+      "parent": "Root",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       20.0,
+       0.0,
+       10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tip",
+      "parent": "Arm",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -40.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Puff",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       -30.0,
+       0.0,
+       20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Nose",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       0.0,
+       10.0,
+       5.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 6,
+   "unreal_bone_count": 6,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "c8_facing_nose_on_plus_z_Anim",
+    "length_s": 2.0,
+    "num_frames": 60,
+    "num_keys": 61,
+    "rate_scale": 1.0,
+    "track_count": 2,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 2.0,
+      "t_len_minus_1_interval": 1.96667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.10453,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.83581,
+       "bone": "Arm"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.47897,
+       "bone": "Tip"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.10453,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.83581,
+       "bone": "Arm"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.47897,
+       "bone": "Tip"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "target": "goblin_rigged",
+  "glb": "characters_glb/goblin/goblin_rigged.glb",
+  "gltf": {
+   "num_nodes": 20,
+   "num_skins": 1,
+   "joint_count": 19,
+   "joints": {
+    "Goblin_Root": null,
+    "Hips": "Goblin_Root",
+    "Spine": "Hips",
+    "Neck": "Spine",
+    "Head": "Neck",
+    "Ear_R": "Head",
+    "Ear_L": "Head",
+    "Shoulder_L": "Spine",
+    "Elbow_L": "Shoulder_L",
+    "Hand_L": "Elbow_L",
+    "Shoulder_R": "Spine",
+    "Elbow_R": "Shoulder_R",
+    "Hand_R": "Elbow_R",
+    "Thigh_L": "Hips",
+    "Knee_L": "Thigh_L",
+    "Foot_L": "Knee_L",
+    "Thigh_R": "Hips",
+    "Knee_R": "Thigh_R",
+    "Foot_R": "Knee_R"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 2.4000000953674316,
+     "channels": 19,
+     "sampler_key_counts": {
+      "73": 19
+     }
+    },
+    {
+     "name": "Attack",
+     "duration_s": 2.4000000953674316,
+     "channels": 18,
+     "sampler_key_counts": {
+      "73": 18
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "skin",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.38,
+      0.56,
+      0.2,
+      1
+     ]
+    },
+    {
+     "name": "skin_dark",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.28,
+      0.42,
+      0.15,
+      1
+     ]
+    },
+    {
+     "name": "cloth",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.42,
+      0.27,
+      0.14,
+      1
+     ]
+    },
+    {
+     "name": "leather",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.22,
+      0.14,
+      0.08,
+      1
+     ]
+    },
+    {
+     "name": "metal",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.62,
+      0.64,
+      0.68,
+      1
+     ]
+    },
+    {
+     "name": "bone",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.9,
+      0.86,
+      0.72,
+      1
+     ]
+    },
+    {
+     "name": "eye",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.95,
+      0.8,
+      0.1,
+      1
+     ]
+    },
+    {
+     "name": "pupil",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.02,
+      0.02,
+      0.02,
+      1
+     ]
+    },
+    {
+     "name": "mouth",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.35,
+      0.08,
+      0.08,
+      1
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "goblin"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/bone.bone",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/cloth.cloth",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/eye.eye",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/leather.leather",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/metal.metal",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/mouth.mouth",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/pupil.pupil",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/skin.skin",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/Materials/skin_dark.skin_dark",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_rigged.goblin_rigged",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_rigged_PhysicsAsset.goblin_rigged_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_rigged_Skeleton.goblin_rigged_Skeleton",
+    "class": "Skeleton"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_riggedAttack.goblin_riggedAttack",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/goblin_rigged/goblin_rigged/SkeletalMeshes/goblin_riggedIdle.goblin_riggedIdle",
+    "class": "AnimSequence"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 2
+  },
+  "meshes": [
+   {
+    "name": "goblin_rigged",
+    "bounds_origin_cm": [
+     0.74233,
+     33.0491,
+     61.65417
+    ],
+    "bounds_extent_cm": [
+     39.41879,
+     47.79108,
+     61.65417
+    ],
+    "bounds_sphere_radius_cm": 87.40175,
+    "material_slots": [
+     {
+      "slot": "skin",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/skin.skin",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/skin.skin",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "skin_dark",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/skin_dark.skin_dark",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/skin_dark.skin_dark",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "cloth",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/cloth.cloth",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/cloth.cloth",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "leather",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/leather.leather",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/leather.leather",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "metal",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/metal.metal",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/metal.metal",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "bone",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/bone.bone",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/bone.bone",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "eye",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/eye.eye",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/eye.eye",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "pupil",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/pupil.pupil",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/pupil.pupil",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "mouth",
+      "material": "/Game/R2/goblin_rigged/goblin_rigged/Materials/mouth.mouth",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/goblin_rigged/goblin_rigged/Materials/mouth.mouth",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 19,
+    "bones": [
+     {
+      "bone": "Goblin_Root",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hips",
+      "parent": "Goblin_Root",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       49.14209
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Spine",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       8.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Neck",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       0.0,
+       3.0,
+       34.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Head",
+      "parent": "Neck",
+      "ref_local_loc_cm": [
+       0.0,
+       3.0,
+       7.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Ear_R",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       -14.0,
+       -1.0,
+       12.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Ear_L",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       14.0,
+       -1.0,
+       12.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_L",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       22.0,
+       -0.0,
+       28.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_L",
+      "parent": "Shoulder_L",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -22.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hand_L",
+      "parent": "Elbow_L",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_R",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       -22.0,
+       0.0,
+       28.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_R",
+      "parent": "Shoulder_R",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -22.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hand_R",
+      "parent": "Elbow_R",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Thigh_L",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       11.0,
+       0.0,
+       -6.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Knee_L",
+      "parent": "Thigh_L",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -24.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_L",
+      "parent": "Knee_L",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Thigh_R",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       -11.0,
+       0.0,
+       -6.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Knee_R",
+      "parent": "Thigh_R",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -24.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_R",
+      "parent": "Knee_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 19,
+   "unreal_bone_count": 19,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "goblin_riggedAttack",
+    "length_s": 2.4,
+    "num_frames": 72,
+    "num_keys": 73,
+    "rate_scale": 1.0,
+    "track_count": 17,
+    "float_curve_count": 0
+   },
+   {
+    "asset": "goblin_riggedIdle",
+    "length_s": 2.4,
+    "num_frames": 72,
+    "num_keys": 73,
+    "rate_scale": 1.0,
+    "track_count": 18,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 2.4,
+      "t_len_minus_1_interval": 2.36667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": "Knee_L"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.19874,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 1.11678,
+       "bone": "Knee_L"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.60759,
+       "bone": "Ear_R"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.19874,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 1.11678,
+       "bone": "Knee_L"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.60759,
+       "bone": "Ear_R"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "target": "knight_rigged",
+  "glb": "characters_glb/knight/knight_rigged.glb",
+  "gltf": {
+   "num_nodes": 19,
+   "num_skins": 1,
+   "joint_count": 18,
+   "joints": {
+    "Knight_Root": null,
+    "Hips": "Knight_Root",
+    "Spine": "Hips",
+    "Neck": "Spine",
+    "Head": "Neck",
+    "Plume": "Head",
+    "Shoulder_L": "Spine",
+    "Elbow_L": "Shoulder_L",
+    "Hand_L": "Elbow_L",
+    "Shoulder_R": "Spine",
+    "Elbow_R": "Shoulder_R",
+    "Hand_R": "Elbow_R",
+    "Thigh_L": "Hips",
+    "Knee_L": "Thigh_L",
+    "Foot_L": "Knee_L",
+    "Thigh_R": "Hips",
+    "Knee_R": "Thigh_R",
+    "Foot_R": "Knee_R"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 2.4000000953674316,
+     "channels": 18,
+     "sampler_key_counts": {
+      "73": 18
+     }
+    },
+    {
+     "name": "Scared_jump",
+     "duration_s": 2.4000000953674316,
+     "channels": 18,
+     "sampler_key_counts": {
+      "145": 18
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "steel",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.66,
+      0.69,
+      0.74,
+      1
+     ]
+    },
+    {
+     "name": "steel_dark",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.45,
+      0.48,
+      0.55,
+      1
+     ]
+    },
+    {
+     "name": "mail",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.3,
+      0.32,
+      0.36,
+      1
+     ]
+    },
+    {
+     "name": "gold",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.85,
+      0.65,
+      0.18,
+      1
+     ]
+    },
+    {
+     "name": "leather",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.3,
+      0.18,
+      0.09,
+      1
+     ]
+    },
+    {
+     "name": "plume",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.08,
+      0.27,
+      0.95,
+      1
+     ]
+    },
+    {
+     "name": "visor_dark",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.02,
+      0.02,
+      0.03,
+      1
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "knight"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/Materials/gold.gold",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/Materials/leather.leather",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/Materials/mail.mail",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/Materials/plume.plume",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/Materials/steel.steel",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/Materials/steel_dark.steel_dark",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/Materials/visor_dark.visor_dark",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_rigged.knight_rigged",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_rigged_PhysicsAsset.knight_rigged_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_rigged_Skeleton.knight_rigged_Skeleton",
+    "class": "Skeleton"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_riggedIdle.knight_riggedIdle",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/knight_rigged/knight_rigged/SkeletalMeshes/knight_riggedScared_jump.knight_riggedScared_jump",
+    "class": "AnimSequence"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 2
+  },
+  "meshes": [
+   {
+    "name": "knight_rigged",
+    "bounds_origin_cm": [
+     -0.78757,
+     7.98323,
+     101.51825
+    ],
+    "bounds_extent_cm": [
+     42.3752,
+     34.05715,
+     101.51825
+    ],
+    "bounds_sphere_radius_cm": 115.1586,
+    "material_slots": [
+     {
+      "slot": "steel",
+      "material": "/Game/R2/knight_rigged/knight_rigged/Materials/steel.steel",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/knight_rigged/knight_rigged/Materials/steel.steel",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "steel_dark",
+      "material": "/Game/R2/knight_rigged/knight_rigged/Materials/steel_dark.steel_dark",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/knight_rigged/knight_rigged/Materials/steel_dark.steel_dark",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "mail",
+      "material": "/Game/R2/knight_rigged/knight_rigged/Materials/mail.mail",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/knight_rigged/knight_rigged/Materials/mail.mail",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "gold",
+      "material": "/Game/R2/knight_rigged/knight_rigged/Materials/gold.gold",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/knight_rigged/knight_rigged/Materials/gold.gold",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "leather",
+      "material": "/Game/R2/knight_rigged/knight_rigged/Materials/leather.leather",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/knight_rigged/knight_rigged/Materials/leather.leather",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "plume",
+      "material": "/Game/R2/knight_rigged/knight_rigged/Materials/plume.plume",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/knight_rigged/knight_rigged/Materials/plume.plume",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "visor_dark",
+      "material": "/Game/R2/knight_rigged/knight_rigged/Materials/visor_dark.visor_dark",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/knight_rigged/knight_rigged/Materials/visor_dark.visor_dark",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 18,
+    "bones": [
+     {
+      "bone": "Knight_Root",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hips",
+      "parent": "Knight_Root",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       98.38267
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Spine",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Neck",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       40.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Head",
+      "parent": "Neck",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       6.99999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Plume",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       0.0,
+       -2.0,
+       30.00001
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_L",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       25.5,
+       0.0,
+       35.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_L",
+      "parent": "Shoulder_L",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -28.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hand_L",
+      "parent": "Elbow_L",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -27.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_R",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       -25.5,
+       -0.0,
+       35.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_R",
+      "parent": "Shoulder_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -27.99999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hand_R",
+      "parent": "Elbow_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -27.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Thigh_L",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       10.5,
+       0.0,
+       -7.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Knee_L",
+      "parent": "Thigh_L",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -44.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_L",
+      "parent": "Knee_L",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -42.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Thigh_R",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       -10.5,
+       -0.0,
+       -7.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Knee_R",
+      "parent": "Thigh_R",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -44.00001
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_R",
+      "parent": "Knee_R",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -42.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 18,
+   "unreal_bone_count": 18,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "knight_riggedIdle",
+    "length_s": 2.4,
+    "num_frames": 72,
+    "num_keys": 73,
+    "rate_scale": 1.0,
+    "track_count": 17,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 2.4,
+      "t_len_minus_1_interval": 2.36667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": "Thigh_L"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.11632,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.49045,
+       "bone": "Knee_L"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.42771,
+       "bone": "Plume"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.11632,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.49045,
+       "bone": "Knee_L"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.42771,
+       "bone": "Plume"
+      }
+     }
+    }
+   },
+   {
+    "asset": "knight_riggedScared_jump",
+    "length_s": 2.4,
+    "num_frames": 72,
+    "num_keys": 73,
+    "rate_scale": 1.0,
+    "track_count": 17,
+    "float_curve_count": 0
+   }
+  ]
+ },
+ {
+  "target": "snowman_rigged",
+  "glb": "characters_glb/snowman/snowman_rigged.glb",
+  "gltf": {
+   "num_nodes": 16,
+   "num_skins": 1,
+   "joint_count": 15,
+   "joints": {
+    "Root": null,
+    "Base": "Root",
+    "Torso": "Base",
+    "ScarfTail": "Torso",
+    "Head": "Torso",
+    "Hat": "Head",
+    "HeadSq": "Head",
+    "Shoulder_L": "Torso",
+    "Elbow_L": "Shoulder_L",
+    "Hand_L": "Elbow_L",
+    "Shoulder_R": "Torso",
+    "Elbow_R": "Shoulder_R",
+    "Hand_R": "Elbow_R",
+    "TorsoSq": "Torso",
+    "BaseSq": "Base"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 3.200000047683716,
+     "channels": 12,
+     "sampler_key_counts": {
+      "97": 12
+     }
+    },
+    {
+     "name": "Hop_and_wave",
+     "duration_s": 3.200000047683716,
+     "channels": 21,
+     "sampler_key_counts": {
+      "193": 21
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "snow",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.88,
+      0.92,
+      0.98,
+      1
+     ]
+    },
+    {
+     "name": "coal",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.07,
+      0.07,
+      0.09,
+      1
+     ]
+    },
+    {
+     "name": "carrot",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.97,
+      0.5,
+      0.08,
+      1
+     ]
+    },
+    {
+     "name": "scarf",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.85,
+      0.1,
+      0.12,
+      1
+     ]
+    },
+    {
+     "name": "scarf2",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.1,
+      0.55,
+      0.25,
+      1
+     ]
+    },
+    {
+     "name": "hat",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.1,
+      0.1,
+      0.14,
+      1
+     ]
+    },
+    {
+     "name": "wood",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.42,
+      0.27,
+      0.13,
+      1
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "snowman"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/Materials/carrot.carrot",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/Materials/coal.coal",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/Materials/hat.hat",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/Materials/scarf.scarf",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/Materials/scarf2.scarf2",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/Materials/snow.snow",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/Materials/wood.wood",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_rigged.snowman_rigged",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_rigged_PhysicsAsset.snowman_rigged_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_rigged_Skeleton.snowman_rigged_Skeleton",
+    "class": "Skeleton"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_riggedHop_and_wave.snowman_riggedHop_and_wave",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/snowman_rigged/snowman_rigged/SkeletalMeshes/snowman_riggedIdle.snowman_riggedIdle",
+    "class": "AnimSequence"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 2
+  },
+  "meshes": [
+   {
+    "name": "snowman_rigged",
+    "bounds_origin_cm": [
+     -0.13049,
+     0.0,
+     84.29414
+    ],
+    "bounds_extent_cm": [
+     83.01174,
+     36.0,
+     84.29414
+    ],
+    "bounds_sphere_radius_cm": 123.66265,
+    "material_slots": [
+     {
+      "slot": "snow",
+      "material": "/Game/R2/snowman_rigged/snowman_rigged/Materials/snow.snow",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/snowman_rigged/snowman_rigged/Materials/snow.snow",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "coal",
+      "material": "/Game/R2/snowman_rigged/snowman_rigged/Materials/coal.coal",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/snowman_rigged/snowman_rigged/Materials/coal.coal",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "carrot",
+      "material": "/Game/R2/snowman_rigged/snowman_rigged/Materials/carrot.carrot",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/snowman_rigged/snowman_rigged/Materials/carrot.carrot",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "scarf",
+      "material": "/Game/R2/snowman_rigged/snowman_rigged/Materials/scarf.scarf",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/snowman_rigged/snowman_rigged/Materials/scarf.scarf",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "scarf2",
+      "material": "/Game/R2/snowman_rigged/snowman_rigged/Materials/scarf2.scarf2",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/snowman_rigged/snowman_rigged/Materials/scarf2.scarf2",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "hat",
+      "material": "/Game/R2/snowman_rigged/snowman_rigged/Materials/hat.hat",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/snowman_rigged/snowman_rigged/Materials/hat.hat",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "wood",
+      "material": "/Game/R2/snowman_rigged/snowman_rigged/Materials/wood.wood",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/snowman_rigged/snowman_rigged/Materials/wood.wood",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 15,
+    "bones": [
+     {
+      "bone": "Root",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Base",
+      "parent": "Root",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       36.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Torso",
+      "parent": "Base",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       30.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "ScarfTail",
+      "parent": "Torso",
+      "ref_local_loc_cm": [
+       10.0,
+       18.0,
+       43.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Head",
+      "parent": "Torso",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       30.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hat",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       45.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "HeadSq",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       30.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_L",
+      "parent": "Torso",
+      "ref_local_loc_cm": [
+       25.0,
+       0.0,
+       27.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_L",
+      "parent": "Shoulder_L",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -30.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hand_L",
+      "parent": "Elbow_L",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -22.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_R",
+      "parent": "Torso",
+      "ref_local_loc_cm": [
+       -25.0,
+       0.0,
+       27.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_R",
+      "parent": "Shoulder_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -30.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hand_R",
+      "parent": "Elbow_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -22.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "TorsoSq",
+      "parent": "Torso",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "BaseSq",
+      "parent": "Base",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 15,
+   "unreal_bone_count": 15,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "snowman_riggedHop_and_wave",
+    "length_s": 3.2,
+    "num_frames": 96,
+    "num_keys": 97,
+    "rate_scale": 1.0,
+    "track_count": 14,
+    "float_curve_count": 0
+   },
+   {
+    "asset": "snowman_riggedIdle",
+    "length_s": 3.2,
+    "num_frames": 96,
+    "num_keys": 97,
+    "rate_scale": 1.0,
+    "track_count": 11,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 3.2,
+      "t_len_minus_1_interval": 3.16667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.92185,
+       "bone": "Hand_R"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.36784,
+       "bone": "Hand_R"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.92185,
+       "bone": "Hand_R"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.36784,
+       "bone": "Hand_R"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "target": "spiderbot_rigged",
+  "glb": "characters_glb/spiderbot/spiderbot_rigged.glb",
+  "gltf": {
+   "num_nodes": 48,
+   "num_skins": 1,
+   "joint_count": 47,
+   "joints": {
+    "Root": null,
+    "Body": "Root",
+    "Abdomen": "Body",
+    "Head": "Body",
+    "Eye": "Head",
+    "Antenna_L": "Head",
+    "Antenna_R": "Head",
+    "Coxa_L1": "Body",
+    "Femur_L1": "Coxa_L1",
+    "Tibia_L1": "Femur_L1",
+    "Tarsus_L1": "Tibia_L1",
+    "Foot_L1": "Tarsus_L1",
+    "Coxa_L2": "Body",
+    "Femur_L2": "Coxa_L2",
+    "Tibia_L2": "Femur_L2",
+    "Tarsus_L2": "Tibia_L2",
+    "Foot_L2": "Tarsus_L2",
+    "Coxa_L3": "Body",
+    "Femur_L3": "Coxa_L3",
+    "Tibia_L3": "Femur_L3",
+    "Tarsus_L3": "Tibia_L3",
+    "Foot_L3": "Tarsus_L3",
+    "Coxa_L4": "Body",
+    "Femur_L4": "Coxa_L4",
+    "Tibia_L4": "Femur_L4",
+    "Tarsus_L4": "Tibia_L4",
+    "Foot_L4": "Tarsus_L4",
+    "Coxa_R1": "Body",
+    "Femur_R1": "Coxa_R1",
+    "Tibia_R1": "Femur_R1",
+    "Tarsus_R1": "Tibia_R1",
+    "Foot_R1": "Tarsus_R1",
+    "Coxa_R2": "Body",
+    "Femur_R2": "Coxa_R2",
+    "Tibia_R2": "Femur_R2",
+    "Tarsus_R2": "Tibia_R2",
+    "Foot_R2": "Tarsus_R2",
+    "Coxa_R3": "Body",
+    "Femur_R3": "Coxa_R3",
+    "Tibia_R3": "Femur_R3",
+    "Tarsus_R3": "Tibia_R3",
+    "Foot_R3": "Tarsus_R3",
+    "Coxa_R4": "Body",
+    "Femur_R4": "Coxa_R4",
+    "Tibia_R4": "Femur_R4",
+    "Tarsus_R4": "Tibia_R4",
+    "Foot_R4": "Tarsus_R4"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 2.4000000953674316,
+     "channels": 47,
+     "sampler_key_counts": {
+      "73": 47
+     }
+    },
+    {
+     "name": "Walk",
+     "duration_s": 4.800000190734863,
+     "channels": 37,
+     "sampler_key_counts": {
+      "145": 37
+     }
+    },
+    {
+     "name": "Ball",
+     "duration_s": 4.800000190734863,
+     "channels": 33,
+     "sampler_key_counts": {
+      "145": 33
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "shell",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.34,
+      0.38,
+      0.45,
+      1
+     ]
+    },
+    {
+     "name": "plate",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.9,
+      0.58,
+      0.1,
+      1
+     ]
+    },
+    {
+     "name": "dark",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.1,
+      0.11,
+      0.13,
+      1
+     ]
+    },
+    {
+     "name": "glow",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.15,
+      0.9,
+      1.0,
+      1
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "spiderbot"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/dark.dark",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/glow.glow",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/plate.plate",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/shell.shell",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_rigged.spiderbot_rigged",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_rigged_PhysicsAsset.spiderbot_rigged_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_rigged_Skeleton.spiderbot_rigged_Skeleton",
+    "class": "Skeleton"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedBall.spiderbot_riggedBall",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedIdle.spiderbot_riggedIdle",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/spiderbot_rigged/spiderbot_rigged/SkeletalMeshes/spiderbot_riggedWalk.spiderbot_riggedWalk",
+    "class": "AnimSequence"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 3
+  },
+  "meshes": [
+   {
+    "name": "spiderbot_rigged",
+    "bounds_origin_cm": [
+     -1.46722,
+     4.68477,
+     32.25816
+    ],
+    "bounds_extent_cm": [
+     72.94925,
+     63.05815,
+     32.25816
+    ],
+    "bounds_sphere_radius_cm": 101.67847,
+    "material_slots": [
+     {
+      "slot": "shell",
+      "material": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/shell.shell",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/shell.shell",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "plate",
+      "material": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/plate.plate",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/plate.plate",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "dark",
+      "material": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/dark.dark",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/dark.dark",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "glow",
+      "material": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/glow.glow",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/spiderbot_rigged/spiderbot_rigged/Materials/glow.glow",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 47,
+    "bones": [
+     {
+      "bone": "Root",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Body",
+      "parent": "Root",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       42.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Abdomen",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       0.0,
+       -30.0,
+       3.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Head",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       0.0,
+       25.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Eye",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       0.0,
+       10.0,
+       0.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Antenna_L",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       5.0,
+       -0.0,
+       7.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Antenna_R",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       -5.0,
+       -0.0,
+       7.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_L1",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       10.206,
+       21.04442,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_L1",
+      "parent": "Coxa_L1",
+      "ref_local_loc_cm": [
+       -0.0,
+       7.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_L1",
+      "parent": "Femur_L1",
+      "ref_local_loc_cm": [
+       0.0,
+       30.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_L1",
+      "parent": "Tibia_L1",
+      "ref_local_loc_cm": [
+       0.0,
+       42.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_L1",
+      "parent": "Tarsus_L1",
+      "ref_local_loc_cm": [
+       -0.0,
+       20.0,
+       1e-05
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_L2",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       18.02273,
+       11.40816,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_L2",
+      "parent": "Coxa_L2",
+      "ref_local_loc_cm": [
+       -0.0,
+       7.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_L2",
+      "parent": "Femur_L2",
+      "ref_local_loc_cm": [
+       -0.0,
+       30.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_L2",
+      "parent": "Tibia_L2",
+      "ref_local_loc_cm": [
+       0.0,
+       42.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_L2",
+      "parent": "Tarsus_L2",
+      "ref_local_loc_cm": [
+       -0.0,
+       20.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_L3",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       20.1019,
+       -4.21965,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_L3",
+      "parent": "Coxa_L3",
+      "ref_local_loc_cm": [
+       0.0,
+       7.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_L3",
+      "parent": "Femur_L3",
+      "ref_local_loc_cm": [
+       0.0,
+       30.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_L3",
+      "parent": "Tibia_L3",
+      "ref_local_loc_cm": [
+       0.0,
+       42.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_L3",
+      "parent": "Tarsus_L3",
+      "ref_local_loc_cm": [
+       0.0,
+       20.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_L4",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       15.16907,
+       -16.25987,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_L4",
+      "parent": "Coxa_L4",
+      "ref_local_loc_cm": [
+       -0.0,
+       7.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_L4",
+      "parent": "Femur_L4",
+      "ref_local_loc_cm": [
+       -0.0,
+       30.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_L4",
+      "parent": "Tibia_L4",
+      "ref_local_loc_cm": [
+       0.0,
+       42.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_L4",
+      "parent": "Tarsus_L4",
+      "ref_local_loc_cm": [
+       0.0,
+       20.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_R1",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -10.206,
+       21.04442,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_R1",
+      "parent": "Coxa_R1",
+      "ref_local_loc_cm": [
+       0.0,
+       7.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_R1",
+      "parent": "Femur_R1",
+      "ref_local_loc_cm": [
+       0.0,
+       30.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_R1",
+      "parent": "Tibia_R1",
+      "ref_local_loc_cm": [
+       -0.0,
+       42.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_R1",
+      "parent": "Tarsus_R1",
+      "ref_local_loc_cm": [
+       -0.0,
+       20.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_R2",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -18.02273,
+       11.40816,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_R2",
+      "parent": "Coxa_R2",
+      "ref_local_loc_cm": [
+       0.0,
+       7.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_R2",
+      "parent": "Femur_R2",
+      "ref_local_loc_cm": [
+       -0.0,
+       30.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_R2",
+      "parent": "Tibia_R2",
+      "ref_local_loc_cm": [
+       -0.0,
+       42.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_R2",
+      "parent": "Tarsus_R2",
+      "ref_local_loc_cm": [
+       0.0,
+       20.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_R3",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -20.1019,
+       -4.21965,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_R3",
+      "parent": "Coxa_R3",
+      "ref_local_loc_cm": [
+       -0.0,
+       7.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_R3",
+      "parent": "Femur_R3",
+      "ref_local_loc_cm": [
+       0.0,
+       30.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_R3",
+      "parent": "Tibia_R3",
+      "ref_local_loc_cm": [
+       0.0,
+       42.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_R3",
+      "parent": "Tarsus_R3",
+      "ref_local_loc_cm": [
+       -0.0,
+       20.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Coxa_R4",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -15.16907,
+       -16.25987,
+       -2.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Femur_R4",
+      "parent": "Coxa_R4",
+      "ref_local_loc_cm": [
+       0.0,
+       7.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tibia_R4",
+      "parent": "Femur_R4",
+      "ref_local_loc_cm": [
+       -0.0,
+       30.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tarsus_R4",
+      "parent": "Tibia_R4",
+      "ref_local_loc_cm": [
+       -0.0,
+       42.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_R4",
+      "parent": "Tarsus_R4",
+      "ref_local_loc_cm": [
+       -0.0,
+       20.0,
+       -0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 47,
+   "unreal_bone_count": 47,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "spiderbot_riggedBall",
+    "length_s": 4.8,
+    "num_frames": 144,
+    "num_keys": 145,
+    "rate_scale": 1.0,
+    "track_count": 30,
+    "float_curve_count": 0
+   },
+   {
+    "asset": "spiderbot_riggedIdle",
+    "length_s": 2.4,
+    "num_frames": 72,
+    "num_keys": 73,
+    "rate_scale": 1.0,
+    "track_count": 46,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 2.4,
+      "t_len_minus_1_interval": 2.36667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": "Coxa_L2"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.11617,
+       "bone": "Body"
+      },
+      "local_rot_deg": {
+       "max": 3.33376,
+       "bone": "Eye"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": "Tarsus_L1"
+      },
+      "component_space_loc_cm": {
+       "max": 0.26746,
+       "bone": "Eye"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.11617,
+       "bone": "Body"
+      },
+      "local_rot_deg": {
+       "max": 3.33376,
+       "bone": "Eye"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": "Tarsus_L1"
+      },
+      "component_space_loc_cm": {
+       "max": 0.26746,
+       "bone": "Eye"
+      }
+     }
+    }
+   },
+   {
+    "asset": "spiderbot_riggedWalk",
+    "length_s": 4.8,
+    "num_frames": 144,
+    "num_keys": 145,
+    "rate_scale": 1.0,
+    "track_count": 36,
+    "float_curve_count": 0
+   }
+  ]
+ },
+ {
+  "target": "dragon_rigged",
+  "glb": "characters_glb/dragon/dragon_rigged.glb",
+  "gltf": {
+   "num_nodes": 55,
+   "num_skins": 1,
+   "joint_count": 54,
+   "joints": {
+    "Root": null,
+    "Hips": "Root",
+    "Spine": "Hips",
+    "Neck1": "Spine",
+    "Neck2": "Neck1",
+    "Neck3": "Neck2",
+    "Head": "Neck3",
+    "Jaw": "Head",
+    "Flame": "Head",
+    "Flame_0": "Flame",
+    "Flame_1": "Flame",
+    "Flame_2": "Flame",
+    "Flame_3": "Flame",
+    "Flame_4": "Flame",
+    "Flame_5": "Flame",
+    "Flame_6": "Flame",
+    "Flame_7": "Flame",
+    "Flame_8": "Flame",
+    "Spark_0": "Flame",
+    "Spark_1": "Flame",
+    "Spark_2": "Flame",
+    "Spark_3": "Flame",
+    "WingRoot_L": "Spine",
+    "WingElbow_L": "WingRoot_L",
+    "WingWrist_L": "WingElbow_L",
+    "Finger1_L": "WingWrist_L",
+    "Finger2_L": "WingWrist_L",
+    "Finger3_L": "WingWrist_L",
+    "Finger4_L": "WingWrist_L",
+    "WingRoot_R": "Spine",
+    "WingElbow_R": "WingRoot_R",
+    "WingWrist_R": "WingElbow_R",
+    "Finger1_R": "WingWrist_R",
+    "Finger2_R": "WingWrist_R",
+    "Finger3_R": "WingWrist_R",
+    "Finger4_R": "WingWrist_R",
+    "Shoulder_F_L": "Spine",
+    "Elbow_F_L": "Shoulder_F_L",
+    "Foot_F_L": "Elbow_F_L",
+    "Shoulder_F_R": "Spine",
+    "Elbow_F_R": "Shoulder_F_R",
+    "Foot_F_R": "Elbow_F_R",
+    "Tail1": "Hips",
+    "Tail2": "Tail1",
+    "Tail3": "Tail2",
+    "Tail4": "Tail3",
+    "Tail5": "Tail4",
+    "Tail6": "Tail5",
+    "Thigh_H_L": "Hips",
+    "Knee_H_L": "Thigh_H_L",
+    "Foot_H_L": "Knee_H_L",
+    "Thigh_H_R": "Hips",
+    "Knee_H_R": "Thigh_H_R",
+    "Foot_H_R": "Knee_H_R"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 2.0,
+     "channels": 53,
+     "sampler_key_counts": {
+      "61": 53
+     }
+    },
+    {
+     "name": "Fire_breath",
+     "duration_s": 4.0,
+     "channels": 58,
+     "sampler_key_counts": {
+      "121": 58
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "scale",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.2,
+      0.45,
+      0.24,
+      1
+     ]
+    },
+    {
+     "name": "belly",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.8,
+      0.68,
+      0.4,
+      1
+     ]
+    },
+    {
+     "name": "dark",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.1,
+      0.2,
+      0.13,
+      1
+     ]
+    },
+    {
+     "name": "bone",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.9,
+      0.85,
+      0.68,
+      1
+     ]
+    },
+    {
+     "name": "spike",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.45,
+      0.33,
+      0.2,
+      1
+     ]
+    },
+    {
+     "name": "membr",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.66,
+      0.14,
+      0.16,
+      1
+     ]
+    },
+    {
+     "name": "eye",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      1.0,
+      0.88,
+      0.1,
+      1
+     ]
+    },
+    {
+     "name": "mouth",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.55,
+      0.1,
+      0.12,
+      1
+     ]
+    },
+    {
+     "name": "fl_y",
+     "alphaMode": "BLEND",
+     "baseColorFactor": [
+      1.0,
+      0.95,
+      0.55,
+      0.35
+     ]
+    },
+    {
+     "name": "fl_o",
+     "alphaMode": "BLEND",
+     "baseColorFactor": [
+      1.0,
+      0.6,
+      0.08,
+      0.35
+     ]
+    },
+    {
+     "name": "fl_r",
+     "alphaMode": "BLEND",
+     "baseColorFactor": [
+      1.0,
+      0.3,
+      0.05,
+      0.35
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "dragon"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/belly.belly",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/bone.bone",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/dark.dark",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/eye.eye",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_o.fl_o",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_r.fl_r",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_y.fl_y",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/membr.membr",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/mouth.mouth",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/scale.scale",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/Materials/spike.spike",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_rigged.dragon_rigged",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_rigged_PhysicsAsset.dragon_rigged_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_rigged_Skeleton.dragon_rigged_Skeleton",
+    "class": "Skeleton"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_riggedFire_breath.dragon_riggedFire_breath",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/dragon_rigged/dragon_rigged/SkeletalMeshes/dragon_riggedIdle.dragon_riggedIdle",
+    "class": "AnimSequence"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 2
+  },
+  "meshes": [
+   {
+    "name": "dragon_rigged",
+    "bounds_origin_cm": [
+     0.0,
+     -20.93138,
+     163.71019
+    ],
+    "bounds_extent_cm": [
+     275.46146,
+     372.57011,
+     163.71019
+    ],
+    "bounds_sphere_radius_cm": 491.41482,
+    "material_slots": [
+     {
+      "slot": "scale",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/scale.scale",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/scale.scale",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "belly",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/belly.belly",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/belly.belly",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "dark",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/dark.dark",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/dark.dark",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "bone",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/bone.bone",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/bone.bone",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "spike",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/spike.spike",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/spike.spike",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "membr",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/membr.membr",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/membr.membr",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "eye",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/eye.eye",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/eye.eye",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "mouth",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/mouth.mouth",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/mouth.mouth",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "fl_y",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_y.fl_y",
+      "effective_blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_y.fl_y",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend.MI_Default_Blend",
+        "override_blend_mode": true,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "fl_o",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_o.fl_o",
+      "effective_blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_o.fl_o",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend.MI_Default_Blend",
+        "override_blend_mode": true,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "fl_r",
+      "material": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_r.fl_r",
+      "effective_blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+      "chain": [
+       {
+        "asset": "/Game/R2/dragon_rigged/dragon_rigged/Materials/fl_r.fl_r",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend.MI_Default_Blend",
+        "override_blend_mode": true,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 54,
+    "bones": [
+     {
+      "bone": "Root",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Hips",
+      "parent": "Root",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       119.7631
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Spine",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       0.0,
+       88.0,
+       5.99999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Neck1",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       0.0,
+       60.00001,
+       28.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Neck2",
+      "parent": "Neck1",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       45.99999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Neck3",
+      "parent": "Neck2",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       46.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Head",
+      "parent": "Neck3",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       36.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Jaw",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       0.0,
+       12.99999,
+       -12.99999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame",
+      "parent": "Head",
+      "ref_local_loc_cm": [
+       0.0,
+       75.40001,
+       -9.74999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_0",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_1",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_2",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_3",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_4",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_5",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_6",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_7",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Flame_8",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Spark_0",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Spark_1",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Spark_2",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Spark_3",
+      "parent": "Flame",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "WingRoot_L",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       30.0,
+       12.0,
+       38.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "WingElbow_L",
+      "parent": "WingRoot_L",
+      "ref_local_loc_cm": [
+       50.0,
+       -40.0,
+       30.00001
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "WingWrist_L",
+      "parent": "WingElbow_L",
+      "ref_local_loc_cm": [
+       60.0,
+       65.0,
+       60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger1_L",
+      "parent": "WingWrist_L",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger2_L",
+      "parent": "WingWrist_L",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger3_L",
+      "parent": "WingWrist_L",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger4_L",
+      "parent": "WingWrist_L",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "WingRoot_R",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       -30.0,
+       12.0,
+       38.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "WingElbow_R",
+      "parent": "WingRoot_R",
+      "ref_local_loc_cm": [
+       -50.0,
+       -40.0,
+       30.00001
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "WingWrist_R",
+      "parent": "WingElbow_R",
+      "ref_local_loc_cm": [
+       -60.0,
+       65.0,
+       60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger1_R",
+      "parent": "WingWrist_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger2_R",
+      "parent": "WingWrist_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger3_R",
+      "parent": "WingWrist_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Finger4_R",
+      "parent": "WingWrist_R",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_F_L",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       62.0,
+       25.0,
+       -20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_F_L",
+      "parent": "Shoulder_F_L",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -59.99999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_F_L",
+      "parent": "Elbow_F_L",
+      "ref_local_loc_cm": [
+       0.0,
+       -1e-05,
+       -60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Shoulder_F_R",
+      "parent": "Spine",
+      "ref_local_loc_cm": [
+       -62.0,
+       25.0,
+       -20.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Elbow_F_R",
+      "parent": "Shoulder_F_R",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -59.99999
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_F_R",
+      "parent": "Elbow_F_R",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tail1",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       -0.0,
+       -56.0,
+       -2.00001
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tail2",
+      "parent": "Tail1",
+      "ref_local_loc_cm": [
+       0.0,
+       -62.0,
+       1e-05
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tail3",
+      "parent": "Tail2",
+      "ref_local_loc_cm": [
+       -0.0,
+       -59.99999,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tail4",
+      "parent": "Tail3",
+      "ref_local_loc_cm": [
+       0.0,
+       -56.0,
+       0.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tail5",
+      "parent": "Tail4",
+      "ref_local_loc_cm": [
+       0.0,
+       -50.0,
+       -1e-05
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Tail6",
+      "parent": "Tail5",
+      "ref_local_loc_cm": [
+       1e-05,
+       -46.0,
+       1e-05
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Thigh_H_L",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       60.0,
+       -5.0,
+       -12.00001
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Knee_H_L",
+      "parent": "Thigh_H_L",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_H_L",
+      "parent": "Knee_H_L",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Thigh_H_R",
+      "parent": "Hips",
+      "ref_local_loc_cm": [
+       -60.0,
+       -5.0,
+       -12.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Knee_H_R",
+      "parent": "Thigh_H_R",
+      "ref_local_loc_cm": [
+       0.0,
+       -1e-05,
+       -60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Foot_H_R",
+      "parent": "Knee_H_R",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -60.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 54,
+   "unreal_bone_count": 54,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "dragon_riggedFire_breath",
+    "length_s": 4.0,
+    "num_frames": 120,
+    "num_keys": 121,
+    "rate_scale": 1.0,
+    "track_count": 44,
+    "float_curve_count": 0
+   },
+   {
+    "asset": "dragon_riggedIdle",
+    "length_s": 2.0,
+    "num_frames": 60,
+    "num_keys": 61,
+    "rate_scale": 1.0,
+    "track_count": 52,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 2.0,
+      "t_len_minus_1_interval": 1.96667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": "Foot_F_L"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.18308,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.76992,
+       "bone": "Tail6"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 2.96138,
+       "bone": "Tail6"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.18308,
+       "bone": "Hips"
+      },
+      "local_rot_deg": {
+       "max": 0.76992,
+       "bone": "Tail6"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 2.96138,
+       "bone": "Tail6"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "target": "octopus_rigged",
+  "glb": "characters_glb/octopus/octopus_rigged.glb",
+  "gltf": {
+   "num_nodes": 55,
+   "num_skins": 1,
+   "joint_count": 54,
+   "joints": {
+    "Body": null,
+    "Mantle": "Body",
+    "Arm0_0": "Body",
+    "Arm0_1": "Arm0_0",
+    "Arm0_2": "Arm0_1",
+    "Arm0_3": "Arm0_2",
+    "Arm0_4": "Arm0_3",
+    "Arm0_5": "Arm0_4",
+    "Arm1_0": "Body",
+    "Arm1_1": "Arm1_0",
+    "Arm1_2": "Arm1_1",
+    "Arm1_3": "Arm1_2",
+    "Arm1_4": "Arm1_3",
+    "Arm1_5": "Arm1_4",
+    "Arm2_0": "Body",
+    "Arm2_1": "Arm2_0",
+    "Arm2_2": "Arm2_1",
+    "Arm2_3": "Arm2_2",
+    "Arm2_4": "Arm2_3",
+    "Arm2_5": "Arm2_4",
+    "Arm3_0": "Body",
+    "Arm3_1": "Arm3_0",
+    "Arm3_2": "Arm3_1",
+    "Arm3_3": "Arm3_2",
+    "Arm3_4": "Arm3_3",
+    "Arm3_5": "Arm3_4",
+    "Arm4_0": "Body",
+    "Arm4_1": "Arm4_0",
+    "Arm4_2": "Arm4_1",
+    "Arm4_3": "Arm4_2",
+    "Arm4_4": "Arm4_3",
+    "Arm4_5": "Arm4_4",
+    "Arm5_0": "Body",
+    "Arm5_1": "Arm5_0",
+    "Arm5_2": "Arm5_1",
+    "Arm5_3": "Arm5_2",
+    "Arm5_4": "Arm5_3",
+    "Arm5_5": "Arm5_4",
+    "Arm6_0": "Body",
+    "Arm6_1": "Arm6_0",
+    "Arm6_2": "Arm6_1",
+    "Arm6_3": "Arm6_2",
+    "Arm6_4": "Arm6_3",
+    "Arm6_5": "Arm6_4",
+    "Arm7_0": "Body",
+    "Arm7_1": "Arm7_0",
+    "Arm7_2": "Arm7_1",
+    "Arm7_3": "Arm7_2",
+    "Arm7_4": "Arm7_3",
+    "Arm7_5": "Arm7_4",
+    "Ink0": "Body",
+    "Ink1": "Body",
+    "Ink2": "Body",
+    "Ink3": "Body"
+   },
+   "animations": [
+    {
+     "name": "Idle",
+     "duration_s": 3.200000047683716,
+     "channels": 55,
+     "sampler_key_counts": {
+      "97": 55
+     }
+    },
+    {
+     "name": "Jet_and_ink",
+     "duration_s": 3.200000047683716,
+     "channels": 59,
+     "sampler_key_counts": {
+      "193": 59
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "skin",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.82,
+      0.3,
+      0.2,
+      1
+     ]
+    },
+    {
+     "name": "skin2",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.95,
+      0.58,
+      0.42,
+      1
+     ]
+    },
+    {
+     "name": "eye",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.95,
+      0.95,
+      0.86,
+      1
+     ]
+    },
+    {
+     "name": "iris",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.95,
+      0.7,
+      0.1,
+      1
+     ]
+    },
+    {
+     "name": "pupil",
+     "alphaMode": "OPAQUE",
+     "baseColorFactor": [
+      0.02,
+      0.02,
+      0.03,
+      1
+     ]
+    },
+    {
+     "name": "ink",
+     "alphaMode": "BLEND",
+     "baseColorFactor": [
+      0.34,
+      0.16,
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "extensions_used": [],
+   "meshes": [
+    "octopus"
+   ]
+  },
+  "assets": [
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/Materials/eye.eye",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/Materials/ink.ink",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/Materials/iris.iris",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/Materials/pupil.pupil",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/Materials/skin.skin",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/Materials/skin2.skin2",
+    "class": "MaterialInstanceConstant"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_rigged.octopus_rigged",
+    "class": "SkeletalMesh"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_rigged_PhysicsAsset.octopus_rigged_PhysicsAsset",
+    "class": "PhysicsAsset"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_rigged_Skeleton.octopus_rigged_Skeleton",
+    "class": "Skeleton"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_riggedIdle.octopus_riggedIdle",
+    "class": "AnimSequence"
+   },
+   {
+    "path": "/Game/R2/octopus_rigged/octopus_rigged/SkeletalMeshes/octopus_riggedJet_and_ink.octopus_riggedJet_and_ink",
+    "class": "AnimSequence"
+   }
+  ],
+  "counts": {
+   "skeletal_meshes": 1,
+   "anim_sequences": 2
+  },
+  "meshes": [
+   {
+    "name": "octopus_rigged",
+    "bounds_origin_cm": [
+     0.0,
+     0.0,
+     41.33478
+    ],
+    "bounds_extent_cm": [
+     71.6899,
+     71.68311,
+     41.33478
+    ],
+    "bounds_sphere_radius_cm": 109.48275,
+    "material_slots": [
+     {
+      "slot": "skin",
+      "material": "/Game/R2/octopus_rigged/octopus_rigged/Materials/skin.skin",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/octopus_rigged/octopus_rigged/Materials/skin.skin",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "skin2",
+      "material": "/Game/R2/octopus_rigged/octopus_rigged/Materials/skin2.skin2",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/octopus_rigged/octopus_rigged/Materials/skin2.skin2",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "eye",
+      "material": "/Game/R2/octopus_rigged/octopus_rigged/Materials/eye.eye",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/octopus_rigged/octopus_rigged/Materials/eye.eye",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "iris",
+      "material": "/Game/R2/octopus_rigged/octopus_rigged/Materials/iris.iris",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/octopus_rigged/octopus_rigged/Materials/iris.iris",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "pupil",
+      "material": "/Game/R2/octopus_rigged/octopus_rigged/Materials/pupil.pupil",
+      "effective_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "chain": [
+       {
+        "asset": "/Game/R2/octopus_rigged/octopus_rigged/Materials/pupil.pupil",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     },
+     {
+      "slot": "ink",
+      "material": "/Game/R2/octopus_rigged/octopus_rigged/Materials/ink.ink",
+      "effective_blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+      "chain": [
+       {
+        "asset": "/Game/R2/octopus_rigged/octopus_rigged/Materials/ink.ink",
+        "override_blend_mode": false,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend.MI_Default_Blend",
+        "override_blend_mode": true,
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": false,
+        "two_sided": false
+       },
+       {
+        "asset": "/InterchangeAssets/gltf/M_Default.M_Default",
+        "root_blend_mode": "<BlendMode.BLEND_OPAQUE: 0>"
+       }
+      ]
+     }
+    ],
+    "bone_count": 54,
+    "bones": [
+     {
+      "bone": "Body",
+      "parent": null,
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       36.25714
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Mantle",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       0.0,
+       -8.0,
+       6.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm0_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       4.20952,
+       10.16267,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm0_1",
+      "parent": "Arm0_0",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm0_2",
+      "parent": "Arm0_1",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm0_3",
+      "parent": "Arm0_2",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm0_4",
+      "parent": "Arm0_3",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm0_5",
+      "parent": "Arm0_4",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm1_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       10.16267,
+       4.20952,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm1_1",
+      "parent": "Arm1_0",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm1_2",
+      "parent": "Arm1_1",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm1_3",
+      "parent": "Arm1_2",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm1_4",
+      "parent": "Arm1_3",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm1_5",
+      "parent": "Arm1_4",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm2_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       10.16267,
+       -4.20952,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm2_1",
+      "parent": "Arm2_0",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm2_2",
+      "parent": "Arm2_1",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm2_3",
+      "parent": "Arm2_2",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm2_4",
+      "parent": "Arm2_3",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm2_5",
+      "parent": "Arm2_4",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm3_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       4.20952,
+       -10.16267,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm3_1",
+      "parent": "Arm3_0",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm3_2",
+      "parent": "Arm3_1",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm3_3",
+      "parent": "Arm3_2",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm3_4",
+      "parent": "Arm3_3",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm3_5",
+      "parent": "Arm3_4",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm4_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -4.20952,
+       -10.16267,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm4_1",
+      "parent": "Arm4_0",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm4_2",
+      "parent": "Arm4_1",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm4_3",
+      "parent": "Arm4_2",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm4_4",
+      "parent": "Arm4_3",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm4_5",
+      "parent": "Arm4_4",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm5_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -10.16267,
+       -4.20952,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm5_1",
+      "parent": "Arm5_0",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm5_2",
+      "parent": "Arm5_1",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm5_3",
+      "parent": "Arm5_2",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm5_4",
+      "parent": "Arm5_3",
+      "ref_local_loc_cm": [
+       -0.0,
+       -0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm5_5",
+      "parent": "Arm5_4",
+      "ref_local_loc_cm": [
+       0.0,
+       0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm6_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -10.16267,
+       4.20952,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm6_1",
+      "parent": "Arm6_0",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm6_2",
+      "parent": "Arm6_1",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm6_3",
+      "parent": "Arm6_2",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm6_4",
+      "parent": "Arm6_3",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm6_5",
+      "parent": "Arm6_4",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm7_0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       -4.20952,
+       10.16267,
+       -9.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm7_1",
+      "parent": "Arm7_0",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -17.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm7_2",
+      "parent": "Arm7_1",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm7_3",
+      "parent": "Arm7_2",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -13.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm7_4",
+      "parent": "Arm7_3",
+      "ref_local_loc_cm": [
+       -0.0,
+       0.0,
+       -11.5
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Arm7_5",
+      "parent": "Arm7_4",
+      "ref_local_loc_cm": [
+       0.0,
+       -0.0,
+       -10.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Ink0",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       0.0,
+       22.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Ink1",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       0.0,
+       22.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Ink2",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       0.0,
+       22.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "bone": "Ink3",
+      "parent": "Body",
+      "ref_local_loc_cm": [
+       0.0,
+       22.0,
+       -15.0
+      ],
+      "ref_local_scale": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "hierarchy_compare": {
+   "gltf_joint_count": 54,
+   "unreal_bone_count": 54,
+   "only_in_gltf": [],
+   "only_in_unreal": [],
+   "parent_mismatches": [],
+   "parent_mismatch_count": 0
+  },
+  "animations": [
+   {
+    "asset": "octopus_riggedIdle",
+    "length_s": 3.2,
+    "num_frames": 96,
+    "num_keys": 97,
+    "rate_scale": 1.0,
+    "track_count": 54,
+    "float_curve_count": 0,
+    "loop": {
+     "times_s": {
+      "t_first": 0.0,
+      "t_last_len": 3.2,
+      "t_len_minus_1_interval": 3.16667
+     },
+     "t_last_len_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      },
+      "local_rot_deg": {
+       "max": 0.0,
+       "bone": "Arm2_1"
+      },
+      "local_scale": {
+       "max": 0.0,
+       "bone": null
+      },
+      "component_space_loc_cm": {
+       "max": 0.0,
+       "bone": null
+      }
+     },
+     "t_len_minus_1_interval_vs_t_first": {
+      "local_loc_cm": {
+       "max": 0.03053,
+       "bone": "Body"
+      },
+      "local_rot_deg": {
+       "max": 0.50233,
+       "bone": "Arm3_5"
+      },
+      "local_scale": {
+       "max": 0.00849,
+       "bone": "Mantle"
+      },
+      "component_space_loc_cm": {
+       "max": 0.23246,
+       "bone": "Arm6_4"
+      }
+     },
+     "t_last_len_vs_t_len_minus_1_interval": {
+      "local_loc_cm": {
+       "max": 0.03053,
+       "bone": "Body"
+      },
+      "local_rot_deg": {
+       "max": 0.50233,
+       "bone": "Arm3_5"
+      },
+      "local_scale": {
+       "max": 0.00849,
+       "bone": "Mantle"
+      },
+      "component_space_loc_cm": {
+       "max": 0.23246,
+       "bone": "Arm6_4"
+      }
+     }
+    }
+   },
+   {
+    "asset": "octopus_riggedJet_and_ink",
+    "length_s": 3.2,
+    "num_frames": 96,
+    "num_keys": 97,
+    "rate_scale": 1.0,
+    "track_count": 54,
+    "float_curve_count": 0
+   }
+  ]
+ }
+]
