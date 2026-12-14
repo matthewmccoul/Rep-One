@@ -22,6 +22,7 @@ Context: the product is a procedural character pipeline (`3d_character_pipeline/
 4. **Naming.** On the characters, confirm the round-1 naming result: multi-clip files give `<file><ClipName>` assets with no separator. Do any names get truncated?
 
 ## Reporting rules
+- **Motion must be shown as motion.** This project tests animation with GIFs, so stills are not enough. For EVERY animation asset you import (every clip of every canary you run this round and every character), capture a frame every 1/30 s of the clip playing in your PIE world, with the camera fixed, and save a GIF (`results_r2/gifs/<asset>.gif`, looping, about 15 to 30 fps, readable size). For long clips a 2x time-lapse is fine if you say so. Then look at the GIFs and frames yourself and describe the motion you see: does it match the source clip (Idle breathing/sway, Fire_breath, Walk, and so on), does it loop cleanly, does anything pop or stretch? The loop-hitch test (2) must be judged from these frames as well as the numbers.
 - For every test give images (frames or contact sheets) and say what you see in them yourself. Numbers alone are not accepted for visual assets.
 - Separate what you measured from what you inferred. List what you did not test.
 - Do not claim an Unreal API is missing unless you checked Epic's documentation (round 1: Epic documents `PoseableMeshComponent` for Python).
