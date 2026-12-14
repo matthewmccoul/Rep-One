@@ -130,3 +130,80 @@ Images: `characters/` (112 frames, 640x480, named `<character>__<asset>__<view>_
 ## 12. How I worked
 - Every claim above is tied to a measured number or an image I opened. I did not claim a render worked until I had opened it.
 - Two mistakes this round, both fixed before they reached the results: my first c8 image set was wrongly lit (static lights and backdrop do not move in a play world) and my first run failed with an error because the backdrop actor was spawned too far below the floor. Neither set of images is included.
+
+---
+
+## GIF pass
+
+Follow-up to round 2: every imported clip played in the play-in-editor world and saved as a looping GIF. Tags: **[SAW]** = I looked at frames decoded from the GIFs (or the PNG frames they were built from) and describe what I saw. **[MEASURED]** = a number from the engine or from pixels. **[INFERRED]** = reasoning from those, not observed. **[NOT JUDGED]** = I could not tell.
+
+**Important limit on "seen":** I cannot play a GIF in real time. What I looked at were still frames pulled out of each GIF: 12 evenly spaced frames per clip, the last 4 + first 4 frames of every Idle and c1/c8 (the wrap), and close strips of the octopus ink and dragon flame. Statements about motion are read from those frames, not from watching playback.
+
+### What was made
+- 15 GIFs in `gifs/`: `c1_Anim`, `c8_Anim`, `goblin_{Idle,Attack}`, `knight_{Idle,Scared_jump}`, `snowman_{Idle,Hop_and_wave}`, `spiderbot_{Idle,Walk,Ball}`, `dragon_{Idle,Fire_breath}`, `octopus_{Idle,Jet_and_ink}`. That is every AnimSequence imported in round 2 (c1, c8, and every clip of the six characters).
+- Setup [MEASURED from the script and log]: same round-2 render script approach and the -90 degree actor yaw; frame k is captured at t = k/30 s for k = 0 .. N where N = round(length x 30), so the first and last key (t = 0 and t = clip length) are both included (61, 73, 97, 121, 145 frames depending on clip). Camera is fixed per clip, aimed from the bone extents over the whole clip plus padding; same iso view for every clip. Render size 480x360, GIF size 400x300 (downscaled), 96-colour palette (colours look flatter and banded compared with the PNGs; this is the GIF encoding, not Unreal).
+- Timing [MEASURED from the GIF files]: frame durations alternate 30/30/40 ms, so the average is 33.3 ms = real time 30 fps. **No time-lapse was used**; every clip plays at 1x. GIF totals equal clip length + 1 frame (for example 2.03 s for the 2.0 s clips).
+- spiderbot_Ball: 145 frames were captured; the GIF stores 125 because the encoder merged identical neighbouring frames and added their durations (total still 4.83 s). The identical frames are at the end of the clip where the ball is rolling to a stop (4 pairs of exact duplicates at frames 136-143 in the PNGs, plus more after the downscale/palette step).
+- Every frame of every clip was checked: no frame is missing, and apart from those spiderbot_Ball end frames all frames are pixel-different from their neighbour [MEASURED, md5].
+- Grey test sphere: it was the engine's default player pawn that the play world spawns (`DefaultPawn` at (-200, 0, 92), the only non-test actor with a static-mesh component in the play world, from the log). I hide it in the play world. It is gone in all GIFs [SAW]. Identification as "the" sphere is from its position and from it disappearing, not from any other proof. This corrects my round-2 wording ("a grey checker sphere from the default level").
+- Fixed round-2 framing problem: the knight is whole in frame through the whole jump, including the raised arms and plume [SAW, frames f20, f26, f33 in `gif_pass/sheets/knight_Scared_jump_overview.jpg`]. The dragon needed a second render with less padding because the first one framed it tiny (its rest-pose bounds are very large); the committed dragon GIFs are from the second render.
+
+### 1. Loops (all 8 Idle-type clips: c1, c8 and the six character Idles)
+- [MEASURED] The last frame (t = clip length) is **pixel-identical** to the first frame in all 8 (mean absolute pixel difference 0.0000). So Unreal kept the final key and it equals the first pose, as round 2 found for bones.
+- [MEASURED] Frame-to-frame change just before and after the wrap is of the same size as elsewhere in the clip, no spike. Step into the last frame vs average step: c1 0.19 vs 0.17, c8 0.21 vs 0.17, dragon 0.22 vs 0.18, goblin 0.37 vs 0.29, knight 0.15 vs 0.13, octopus 0.12 vs 0.10, snowman 0.12 vs 0.11, spiderbot 0.17 vs 0.14 (mean absolute pixel difference per step, 0-255 scale). The step 0 -> 1 is similar.
+- [SAW] In the wrap strips (last 4 frames then first 4 frames, `gif_pass/sheets/*_wrap.jpg`) I see no jump in any of the 8: the poses continue smoothly into the first frames.
+- [INFERRED] Because the last frame equals the first, a GIF or game loop that plays frame N then frame 0 shows the same picture twice in a row (one extra frame, 33 ms hold) at the wrap. The picture steps are tiny (numbers above), so I expect the hold to be hard to notice, but I did not see it played, so **[NOT JUDGED]** in real time. If this matters, the fix is to drop the last frame when looping.
+
+### 2. The three resampled clips (knight Scared_jump, snowman Hop_and_wave, octopus Jet_and_ink)
+Method [MEASURED]: for each clip I read the source glTF animation (all channels, linear interpolation, confirmed in the file), evaluated it at **every source key time** (k/60 s: 145, 193, 193 keys), computed each bone's component-space position, converted glTF -> Unreal axes and cm (x, z, y x 100, the mapping found in round 2), and compared with Unreal's pose from `AnimationLibrary.get_bone_pose_for_time` composed down the hierarchy at the same time. Data: `gif_pass/data/resample_unreal.json`, `resample_compare.json`; chart: `gif_pass/sheets/resample_worst_bone.png`.
+- [MEASURED] **At source key times that Unreal also has (every second source key, t = j/30), the largest bone-position difference over all bones is 0.0001 cm (knight), 0.0001 cm (snowman), 0.0003 cm (octopus).** That validates my source evaluation and shows Unreal's kept keys are exact.
+- [MEASURED] **At the in-between source keys (the ones Unreal dropped), the largest single-bone position difference:**
+
+| clip | bones | largest difference | where | typical (mean of per-key worst bone, dropped keys) | dropped keys where worst bone > 1 cm |
+|---|---|---|---|---|---|
+| knight Scared_jump | 18 | **2.93 cm** | Hand_L, t = 1.317 s | 0.89 cm | 30 of 72 |
+| snowman Hop_and_wave | 15 | **8.26 cm** | Hand_L, t = 1.117 s | 0.35 cm | 5 of 96 |
+| octopus Jet_and_ink | 54 | **29.93 cm** | Ink3, t = 2.950 s | 0.69 cm | 9 of 96 |
+
+- [MEASURED] The large values are single keys where the source moves a bone abruptly: octopus Ink3 moves 61.8 cm across the three source keys around t = 2.95 s (the ink bone snapping back at the end); snowman Hand_L 21.8 cm over the three keys around t = 1.117 s; knight Hand_L 13.4 cm. In the chart the Unreal points follow the source curve everywhere except a one-key dot off the line at those snaps (knight: no visible deviation at chart scale).
+- [INFERRED] The picture here is that Unreal keeps every second key and linearly interpolates between them; a snap that the source does in 1/60 s becomes a 1/30 s ramp.
+- [INFERRED] **At 30 fps playback (what the GIFs show), the pose at every displayed frame lies on a kept Unreal key, so the displayed frames equal the source to within 0.0003 cm.** The differences above only matter between 30 fps frames, i.e. when played back above 30 fps or with the time-warped play-rate. I did not test real-time playback at 60 fps.
+- [NOT JUDGED] "Does the motion visibly differ from the source?" I did not render the source's own poses (the source file cannot be viewed in Unreal other than through this import), so I have no source image to compare against. From the numbers alone: at 30 fps sampling no difference; between samples up to 3 cm (knight), 8 cm (snowman), 30 cm for the ink bone (octopus), each at a single key. I cannot say from frames whether those are visible.
+- The GIFs of the three clips show the clip at its natural 30 fps sampling, so they would not reveal the dropped keys even if you watch them.
+
+### 3. Octopus ink: fade or pop?
+- [SAW] (`gif_pass/sheets/ink_fadein.png`, `ink_fadeout.png`; frames f15-f26 and f81-f92) **In**: no ink at f15-f17; at f18-f19 a few small purple blobs appear below the octopus; by f21-f26 a growing clump. The first blobs already look solid purple. I see no gradual transparency ramp up; it looks like blobs appearing small and growing in size. **Out**: from f81 to f85 the cloud looks the same strength (see-through purple spheres over the octopus); f86 and f87 show fewer and smaller blobs; f88 has no ink. So it goes away within about 3 frames (0.1 s) by shrinking/disappearing, not by the whole cloud gradually getting fainter.
+- [MEASURED] Purple-pixel count (a rough colour test, `gif_pass/data/ink_pixel_counts.json`): 0 up to f15, 10 at f18, 151 at f21, 2679 at f30, about 5600 from f60 to f84, then 1678 at f87 and 0 from f90. That matches the growth in size and the sharp end.
+- The ink material is Translucent (round 2) so it is see-through throughout [SAW], but I saw no opacity change over the clip. [INFERRED] consistent with the round-1 result that the animated opacity does not import. I did not examine which mechanism (scale, position, visibility) drives the on/off; **[NOT TESTED]**.
+
+### 4. Dragon flame and sparks
+- [SAW] (`gif_pass/sheets/flame_on.png`, `flame_off.png`, frames f36-f47 and f74-f85, plus `dragon_Fire_breath_overview.jpg`) **Appearing**: no flame at f37; at f38 a tiny orange tip at the mouth; f39 a small flame; f40-f42 it grows in length and width; from about f43 it is a large orange blob stretching out in front of the mouth and stays about that size through f76. **Disappearing**: it shrinks back toward the mouth over f79-f85 (f85 only a tiny tip) and is gone after that. So it **grows and shrinks**; it does not pop on, and I see no flicker (the blob's shape is stable from frame to frame).
+- [SAW] Sparks: small pale yellow-green dots in front of the flame, first visible around f41-f44, several of them trailing ahead of the flame through f81, gone afterwards. Visible, yes; they are small (a few pixels).
+- [SAW] The flame is slightly see-through at its edges (translucent material, [MEASURED] in round 2). Idle shows no flame.
+- Timing in seconds: flame starts about 1.27 s, full size about 1.43 s, shrinks from about 2.6 s, gone by about 2.85 s [from frame numbers / 30].
+
+### 5. General motion, clip by clip (frames viewed, not played)
+- **c1 / c8** [SAW]: small continuous motion (c8: arm/nose/ball sway), consistent with a two-second loop; wrap clean.
+- **goblin Idle** [SAW]: slight body sway; wrap clean. **goblin Attack** [SAW]: stands, raises the weapon arm over the shoulder (f7-f26), then lunges forward into a deep crouch (f33-f46, head down, weapon low), then straightens back up (f52-f72). Reads as an overhead strike. No stretched skin seen in the frames I viewed.
+- **knight Idle** [SAW]: slight sway, wrap clean. **knight Scared_jump** [SAW + MEASURED]: arms swing up and out, the knight hops, lands and returns to standing. In frames f20-f26 the feet are off the ground (shadow separated). [MEASURED] foot bones rise from about 10.5 cm (standing) to 50.2 cm at f27, hips from 88 cm to 128 cm at f26. It stays whole in frame throughout. Torso leans/tilts at the top of the hop [SAW, f26].
+- **snowman Idle** [SAW]: small sway, wrap clean. **snowman Hop_and_wave** [SAW + MEASURED]: lean, hop (airborne around f26: the whole snowman is higher and its shadow is separate; [MEASURED] Base bone 29 cm -> 69 cm at f26), land, then both arms wave over f35-f87 and return. Matches the name.
+- **spiderbot Idle** [SAW]: small leg sway, wrap clean. **spiderbot Walk** [SAW + MEASURED]: legs step in a cycle; the body stays in place [MEASURED: body centroid moves 0.6 cm in x over the clip, Root bone does not move at all, so this is an in-place walk with no root motion]. **Sliding feet [MEASURED]:** every foot bone that is on the ground (z < 3 cm) moves horizontally at a constant 14.6 cm/s (max 15.4) while the body is stationary; that is "feet slide backward on the ground", which is normal for an in-place walk cycle without root motion, and would need root motion or ground speed matching in the game. I did not look at a contact point per frame in the images, so the sliding itself is a number, not something I saw. I did not see limbs passing through the body in the frames I viewed, but the legs are thin and tile images small: **[NOT JUDGED]**.
+- **spiderbot Ball** [SAW]: legs fold in, body curls into a compact ball by about f34, stays curled (f45-f90), then unfolds back to the walking stance (f101-f124). Reads as curl up and uncurl. [MEASURED] centroid height goes from 45 cm down to 20 cm.
+- **dragon Idle** [SAW]: wings and head sway slightly; wrap clean. **dragon Fire_breath** [SAW]: wings raise (f11-f33), head turns to the front, flame (see 4), then wings lower and the dragon returns to the stance.
+- **octopus Idle** [SAW]: slow arm sway, wrap clean. **octopus Jet_and_ink** [SAW]: arms spread (f9-f17), the octopus tilts upright and moves up and to the left in the frame (f26-f35), trailing ink, ends in a lunge back into the starting pose (f87-f96) with the ink gone. In f26-f79 it is held at an angle with the arms trailing the ink cloud. It reads as a jet-and-ink escape. [MEASURED] its body moves up to 69 cm in x over the clip and returns, so this clip has root-type motion.
+- Stretching: none seen in the frames I viewed [SAW] but I only looked at ~12 frames per clip plus close strips; **[NOT JUDGED]** for frames I did not view. Limb-through-body: same limit.
+
+### What I could not judge / limits (consolidated)
+- Real-time playback (GIF viewers, game timing, the extra duplicate frame at a loop wrap).
+- Whether the dropped keys are visible; the knight/snowman/octopus differences were measured but not compared against a rendered source.
+- Foot contact by eye (measured only), limb-body intersections, subtle skin stretching.
+- What drives the octopus ink and the dragon flame (scale, visibility, position) and whether the octopus opacity ever changes.
+- GIF colour: 96-colour palette makes dark floors and gradients look posterised; the flat colours are the encoder's, not Unreal's.
+
+### Files added
+- `gifs/` the 15 GIFs.
+- `gif_pass/sheets/`: per-clip overview (12 evenly spaced frames) and wrap sheets as decoded from the GIFs (`*_overview.jpg`, `*_wrap.jpg`), `ink_fadein.png`, `ink_fadeout.png`, `flame_on.png`, `flame_off.png`, `resample_worst_bone.png`.
+- `gif_pass/data/`: `resample_unreal.json`, `resample_compare.json`, `ink_pixel_counts.json`, `gif_bone_positions_per_frame.json` (world bone positions for every captured frame).
+- `gif_pass/logs/`: render log lines, the list of non-test actors found in the play world, the headless resample run.
+- `scripts/`: `r2_gif.py` (capture), `r2_makegif.py` (GIF build), `r2_resample_unreal.py`, `r2_resample_compare.py`; `jobs/gif_all.json`.
+- The 1,347 PNG frames are not committed (size); they are reproducible with the scripts.

@@ -1,0 +1,11 @@
+[2026.12.14-03.57.05:740][ 55]LogPython: R2GIF destroying stray StaticMeshActor StaticMeshActor_UAID_A4AE111137DC54FB00_1240666663
+[2026.12.14-03.57.05:945][ 55]LogPython: R2GIF tick callback registered
+[2026.12.14-03.57.13:045][ 56]LogPython: R2GIF clip dragon_rigged dragon_riggedFire_breath length=4.0000s frames=121 (t=0..120/30)
+[2026.12.14-03.57.13:067][ 56]LogPython: R2GIF clip dragon_rigged dragon_riggedIdle length=2.0000s frames=61 (t=0..60/30)
+[2026.12.14-03.57.59:161][190]LogPython: R2GIF PIE world ready Untitled_1
+[2026.12.14-03.57.59:174][190]LogPython: R2GIF    -> hidden in game
+[2026.12.14-03.58.40:497][314]LogPython: R2GIF   camera for dragon_rigged dragon_riggedFire_breath: centre=[148.6, -3.4, 155.6] r=572.6 dist=1289.4
+[2026.12.14-04.00.41:680][677]LogPython: R2GIF done ('dragon_rigged', 'dragon_riggedFire_breath'): 121 frames
+[2026.12.14-04.01.02:914][741]LogPython: R2GIF   camera for dragon_rigged dragon_riggedIdle: centre=[-34.4, 2.8, 136.3] r=393.2 dist=885.3
+[2026.12.14-04.02.04:011][924]LogPython: R2GIF done ('dragon_rigged', 'dragon_riggedIdle'): 61 frames
+[2026.12.14-04.02.04:314][925]LogPython: R2GIF_DONE

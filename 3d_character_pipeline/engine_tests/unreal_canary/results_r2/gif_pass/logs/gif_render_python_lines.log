@@ -1,0 +1,50 @@
+[2026.12.14-03.19.26:519][ 53]LogPython: R2GIF destroying stray StaticMeshActor StaticMeshActor_UAID_A4AE111137DC54FB00_1240666663
+[2026.12.14-03.19.26:674][ 53]LogPython: R2GIF tick callback registered
+[2026.12.14-03.19.28:066][ 54]LogPython: R2GIF clip c1_one_animation_rotation c1_one_animation_rotation_Anim length=2.0000s frames=61 (t=0..60/30)
+[2026.12.14-03.19.28:386][ 54]LogPython: R2GIF clip c8_facing_nose_on_plus_z c8_facing_nose_on_plus_z_Anim length=2.0000s frames=61 (t=0..60/30)
+[2026.12.14-03.19.29:284][ 54]LogPython: R2GIF clip goblin_rigged goblin_riggedAttack length=2.4000s frames=73 (t=0..72/30)
+[2026.12.14-03.19.29:299][ 54]LogPython: R2GIF clip goblin_rigged goblin_riggedIdle length=2.4000s frames=73 (t=0..72/30)
+[2026.12.14-03.19.30:231][ 54]LogPython: R2GIF clip knight_rigged knight_riggedIdle length=2.4000s frames=73 (t=0..72/30)
+[2026.12.14-03.19.30:251][ 54]LogPython: R2GIF clip knight_rigged knight_riggedScared_jump length=2.4000s frames=73 (t=0..72/30)
+[2026.12.14-03.19.31:148][ 54]LogPython: R2GIF clip snowman_rigged snowman_riggedHop_and_wave length=3.2000s frames=97 (t=0..96/30)
+[2026.12.14-03.19.31:199][ 54]LogPython: R2GIF clip snowman_rigged snowman_riggedIdle length=3.2000s frames=97 (t=0..96/30)
+[2026.12.14-03.19.32:943][ 54]LogPython: R2GIF clip spiderbot_rigged spiderbot_riggedBall length=4.8000s frames=145 (t=0..144/30)
+[2026.12.14-03.19.32:995][ 54]LogPython: R2GIF clip spiderbot_rigged spiderbot_riggedIdle length=2.4000s frames=73 (t=0..72/30)
+[2026.12.14-03.19.33:044][ 54]LogPython: R2GIF clip spiderbot_rigged spiderbot_riggedWalk length=4.8000s frames=145 (t=0..144/30)
+[2026.12.14-03.19.35:086][ 54]LogPython: R2GIF clip dragon_rigged dragon_riggedFire_breath length=4.0000s frames=121 (t=0..120/30)
+[2026.12.14-03.19.35:115][ 54]LogPython: R2GIF clip dragon_rigged dragon_riggedIdle length=2.0000s frames=61 (t=0..60/30)
+[2026.12.14-03.19.36:858][ 54]LogPython: R2GIF clip octopus_rigged octopus_riggedIdle length=3.2000s frames=97 (t=0..96/30)
+[2026.12.14-03.19.36:895][ 54]LogPython: R2GIF clip octopus_rigged octopus_riggedJet_and_ink length=3.2000s frames=97 (t=0..96/30)
+[2026.12.14-03.20.21:671][185]LogPython: R2GIF PIE world ready Untitled_1
+[2026.12.14-03.20.21:675][185]LogPython: R2GIF    -> hidden in game
+[2026.12.14-03.20.43:062][249]LogPython: R2GIF   camera for c1_one_animation_rotation c1_one_animation_rotation_Anim: centre=[0.0, 5.0, 17.5] r=69.3 dist=156.0
+[2026.12.14-03.21.44:416][432]LogPython: R2GIF done ('c1_one_animation_rotation', 'c1_one_animation_rotation_Anim'): 61 frames
+[2026.12.14-03.22.05:640][496]LogPython: R2GIF   camera for c8_facing_nose_on_plus_z c8_facing_nose_on_plus_z_Anim: centre=[5.0, 5.0, 17.5] r=77.4 dist=174.2
+[2026.12.14-03.23.07:474][679]LogPython: R2GIF done ('c8_facing_nose_on_plus_z', 'c8_facing_nose_on_plus_z_Anim'): 61 frames
+[2026.12.14-03.23.32:984][755]LogPython: R2GIF   camera for goblin_rigged goblin_riggedAttack: centre=[19.1, -2.4, 52.3] r=151.5 dist=341.1
+[2026.12.14-03.24.46:861][974]LogPython: R2GIF done ('goblin_rigged', 'goblin_riggedAttack'): 73 frames
+[2026.12.14-03.25.12:309][ 50]LogPython: R2GIF   camera for goblin_rigged goblin_riggedIdle: centre=[19.8, -2.9, 52.5] r=152.1 dist=342.5
+[2026.12.14-03.26.26:297][269]LogPython: R2GIF done ('goblin_rigged', 'goblin_riggedIdle'): 73 frames
+[2026.12.14-03.26.51:798][345]LogPython: R2GIF   camera for knight_rigged knight_riggedIdle: centre=[9.3, 0.0, 92.8] r=211.7 dist=476.8
+[2026.12.14-03.28.05:747][564]LogPython: R2GIF done ('knight_rigged', 'knight_riggedIdle'): 73 frames
+[2026.12.14-03.28.31:304][640]LogPython: R2GIF   camera for knight_rigged knight_riggedScared_jump: centre=[8.8, 0.3, 92.7] r=211.4 dist=476.0
+[2026.12.14-03.29.45:223][859]LogPython: R2GIF done ('knight_rigged', 'knight_riggedScared_jump'): 73 frames
+[2026.12.14-03.30.18:835][959]LogPython: R2GIF   camera for snowman_rigged snowman_riggedHop_and_wave: centre=[9.0, 0.0, 70.5] r=223.6 dist=503.6
+[2026.12.14-03.31.57:002][250]LogPython: R2GIF done ('snowman_rigged', 'snowman_riggedHop_and_wave'): 97 frames
+[2026.12.14-03.32.30:690][351]LogPython: R2GIF   camera for snowman_rigged snowman_riggedIdle: centre=[8.8, 1.7, 70.4] r=223.0 dist=502.2
+[2026.12.14-03.34.09:106][642]LogPython: R2GIF done ('snowman_rigged', 'snowman_riggedIdle'): 97 frames
+[2026.12.14-03.34.58:591][789]LogPython: R2GIF   camera for spiderbot_rigged spiderbot_riggedBall: centre=[5.3, 1.5, 30.4] r=200.6 dist=451.7
+[2026.12.14-03.37.25:194][224]LogPython: R2GIF done ('spiderbot_rigged', 'spiderbot_riggedBall'): 145 frames
+[2026.12.14-03.37.50:585][300]LogPython: R2GIF   camera for spiderbot_rigged spiderbot_riggedIdle: centre=[5.3, 1.5, 30.4] r=200.6 dist=451.7
+[2026.12.14-03.39.04:220][520]LogPython: R2GIF done ('spiderbot_rigged', 'spiderbot_riggedIdle'): 73 frames
+[2026.12.14-03.39.53:974][667]LogPython: R2GIF   camera for spiderbot_rigged spiderbot_riggedWalk: centre=[5.1, 1.5, 30.9] r=204.0 dist=459.4
+[2026.12.14-03.42.19:953][102]LogPython: R2GIF done ('spiderbot_rigged', 'spiderbot_riggedWalk'): 145 frames
+[2026.12.14-03.43.01:283][226]LogPython: R2GIF   camera for dragon_rigged dragon_riggedFire_breath: centre=[148.6, -3.4, 155.6] r=1013.3 dist=2281.7
+[2026.12.14-03.45.03:538][589]LogPython: R2GIF done ('dragon_rigged', 'dragon_riggedFire_breath'): 121 frames
+[2026.12.14-03.45.24:988][653]LogPython: R2GIF   camera for dragon_rigged dragon_riggedIdle: centre=[-34.4, 2.8, 136.3] r=850.4 dist=1914.8
+[2026.12.14-03.46.26:791][836]LogPython: R2GIF done ('dragon_rigged', 'dragon_riggedIdle'): 61 frames
+[2026.12.14-03.47.00:200][936]LogPython: R2GIF   camera for octopus_rigged octopus_riggedIdle: centre=[0.0, -0.2, 23.0] r=203.2 dist=457.6
+[2026.12.14-03.48.38:336][227]LogPython: R2GIF done ('octopus_rigged', 'octopus_riggedIdle'): 97 frames
+[2026.12.14-03.49.11:795][327]LogPython: R2GIF   camera for octopus_rigged octopus_riggedJet_and_ink: centre=[0.0, -0.2, 23.0] r=203.2 dist=457.6
+[2026.12.14-03.50.49:927][618]LogPython: R2GIF done ('octopus_rigged', 'octopus_riggedJet_and_ink'): 97 frames
+[2026.12.14-03.50.50:445][619]LogPython: R2GIF_DONE

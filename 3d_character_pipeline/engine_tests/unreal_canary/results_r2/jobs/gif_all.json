@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "name": "c1_one_animation_rotation",
+   "glb": "glb/c1_one_animation_rotation.glb"
+  },
+  {
+   "name": "c8_facing_nose_on_plus_z",
+   "glb": "glb/c8_facing_nose_on_plus_z.glb"
+  },
+  {
+   "name": "goblin_rigged",
+   "glb": "characters_glb/goblin/goblin_rigged.glb"
+  },
+  {
+   "name": "knight_rigged",
+   "glb": "characters_glb/knight/knight_rigged.glb"
+  },
+  {
+   "name": "snowman_rigged",
+   "glb": "characters_glb/snowman/snowman_rigged.glb"
+  },
+  {
+   "name": "spiderbot_rigged",
+   "glb": "characters_glb/spiderbot/spiderbot_rigged.glb"
+  },
+  {
+   "name": "dragon_rigged",
+   "glb": "characters_glb/dragon/dragon_rigged.glb"
+  },
+  {
+   "name": "octopus_rigged",
+   "glb": "characters_glb/octopus/octopus_rigged.glb"
+  }
+ ]
+}
