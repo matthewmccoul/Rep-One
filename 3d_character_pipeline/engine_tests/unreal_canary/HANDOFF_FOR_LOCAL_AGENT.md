@@ -24,6 +24,8 @@ real evidence, and report it literally: measured vs. inferred, "not tested" for 
 `c5_static_translucent_material`, `c6a_animated_opacity_sidecar_only` (+ `_opacity.json`), `c6b_animated_opacity_pointer` (+ `_opacity.json`), `c7_translation_channel_non_root`.
 Each is a small body with a green ball child bone (probably named `Puff`; check the real bone names). All nine pass the Khronos glTF validator (0 errors, 0 warnings) and a three.js check.
 
+> Update after round 1: visual confirmation is REQUIRED (images plus your own description of them), and the c3 scale animation is on `Tip`, not `Puff`. Round 2 instructions: `ROUND2_FOR_LOCAL_AGENT.md`.
+
 ## 4. Optional sanity checks before importing (only if cheap)
 - Re-run the validator: `reference/external_check/` (`npm install` then `node validate.js <file.glb>`; needs Node). Not required.
 - Regenerate the canaries: `python3 make_canaries.py glb` in the canary folder (needs Python 3 with numpy and Pillow; it imports `../../reference`). Not required.

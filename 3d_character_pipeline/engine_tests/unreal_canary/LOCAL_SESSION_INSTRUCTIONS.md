@@ -56,7 +56,7 @@ For every `.glb`, record:
 ## Per-file expectations (from the generator and a three.js check; these are what the file *should* contain, not what Unreal does)
 - **c1_one_animation_rotation**: 1 skeletal mesh, 1 animation `Idle`, bone rotates.
 - **c2_three_animations**: 3 animations with the right names in one file.
-- **c3_scale_channel**: bone `Puff` scale animates; about 1.8x at t=0.375 s (check the exact clip length; this is the "scale channel imports?" test).
+- **c3_scale_channel**: bone `Tip` (the red ball on the arm) scale animates; about 1.8x at t=0.375 s (check the exact clip length; this is the "scale channel imports?" test).
 - **c4a_hidden_by_scale_keys_unreal_profile**: bind scale is 1 in the file; `Puff` is hidden by scale keys (~0.001) in `Idle` and grows 0.001 -> 1 in `Appear`. Question: do the scale keys import and play?
 - **c4b_hidden_by_node_scale_gltf_profile**: the `Puff` node itself has bind scale 0.001 (micro-scale joint). Question: does import work, is the skeleton sane, does `Appear` still grow it, does `Idle` show it tiny? Expected to be the riskier one.
 - **c5_static_translucent_material**: material alpha 0.4, glTF `alphaMode BLEND`. Question: does the Unreal material come in Translucent with opacity about 0.4?
@@ -68,8 +68,8 @@ For every `.glb`, record:
 ## Step 2: second pass only if a file failed or looks wrong
 Re-import that file once with the other plausible settings (e.g. "Combine All That Use Same Skeleton", "Preserve Local Transform", import scale) and report each change and its effect. Change one setting at a time. Do not tune endlessly: one extra round per failing file, then report.
 
-## Step 3 (optional, only if it works without taking over the screen)
-Visual proof: if you can render a thumbnail/screenshot headlessly or through the editor API without touching the user's screen, save one image per canary. If not, skip it and say so. Numbers from Step 1 are the required evidence.
+## Step 3 (REQUIRED): visual proof
+These are visual assets, so numbers alone are not enough. Save images for every test (an offscreen PIE-world render worked in round 1; see `results/scripts/render_canaries.py` on branch `unreal-canary-results`) and look at them yourself: say what you actually see, not only what the numbers imply. Do not take over the user's screen.
 
 ## Report format (write it to a file and show the user)
 1. Environment (Unreal version, importer, plugins, how you drove it).

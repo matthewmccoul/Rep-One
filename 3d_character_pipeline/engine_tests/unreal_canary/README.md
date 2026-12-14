@@ -10,3 +10,6 @@ Separate from the pipeline itself: nothing in `reference/` or the docs depends o
 - Put results in `results/` (report + logs) when the test has been run.
 
 Status: built and validated (Khronos validator 0 errors/0 warnings, three.js check). **Not yet imported into Unreal.**
+
+
+Round 2 (facing canary c8 in `glb/`, six exported characters in `characters_glb/`): see `ROUND2_FOR_LOCAL_AGENT.md`.
